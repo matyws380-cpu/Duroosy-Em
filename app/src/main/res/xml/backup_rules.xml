@@ -3,5 +3,6 @@
     <include domain="database" path="duroosy_study.db" />
     <include domain="sharedpref" path="." />
     <include domain="file" path="datastore/" />
+    <include domain="file" path="curriculum/student_progress.json" />
     <exclude domain="sharedpref" path="duroosy_app_check_prefs.xml" />
 </full-backup-content>

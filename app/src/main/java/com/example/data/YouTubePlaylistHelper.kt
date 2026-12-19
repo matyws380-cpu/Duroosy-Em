@@ -156,15 +156,18 @@ object YouTubePlaylistHelper {
       if (firstSeg.startsWith("@")) {
         val decodedHandle = runCatching { java.net.URLDecoder.decode(firstSeg.removePrefix("@"), "UTF-8") }.getOrDefault(firstSeg.removePrefix("@"))
         val encodedHandle = "@" + Uri.encode(decodedHandle)
-        val html =
+        val htmlResult =
           runCatching {
             httpGetString(
               urlString = "https://www.youtube.com/$encodedHandle",
               asBrowser = true,
             )
           }
-            .getOrNull()
-            .orEmpty()
+        val html = htmlResult.getOrNull().orEmpty()
+        if (htmlResult.isFailure && html.isBlank()) {
+          val reason = htmlResult.exceptionOrNull()?.localizedMessage?.take(80).orEmpty()
+          error("تعذر الاتصال بصفحة القناة على يوتيوب${if (reason.isNotBlank()) " ($reason)" else ""} — جرّب فتحها في يوتيوب أو أدخل رابط قائمة تشغيل.")
+        }
         val channelId = extractChannelIdFromHtml(html)
         if (!channelId.isNullOrBlank()) {
           val videos =
@@ -172,11 +175,16 @@ object YouTubePlaylistHelper {
           if (videos.isNotEmpty()) return@withContext videos
           error("لم يتم العثور على فيديوهات عامة حديثة في هذه القناة.")
         }
-        error("تعذر جلب معرّف القناة حالياً من يوتيوب — جرّب فتح القناة في يوتيوب أو أدخل رابط قائمة تشغيل.")
+        error("تعذر استخراج معرّف القناة حالياً من يوتيوب — جرّب فتح القناة في يوتيوب أو أدخل رابط قائمة تشغيل.")
       }
 
       if (firstSeg == "c" || firstSeg == "user") {
-        val html = runCatching { httpGetString(trimmed, asBrowser = true) }.getOrNull().orEmpty()
+        val htmlResult = runCatching { httpGetString(trimmed, asBrowser = true) }
+        val html = htmlResult.getOrNull().orEmpty()
+        if (htmlResult.isFailure && html.isBlank()) {
+          val reason = htmlResult.exceptionOrNull()?.localizedMessage?.take(80).orEmpty()
+          error("تعذر الاتصال بصفحة القناة على يوتيوب${if (reason.isNotBlank()) " ($reason)" else ""} — جرّب فتحها في يوتيوب أو أدخل رابط قائمة تشغيل.")
+        }
         val channelId = extractChannelIdFromHtml(html)
         if (!channelId.isNullOrBlank()) {
           val videos =

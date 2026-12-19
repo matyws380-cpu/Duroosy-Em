@@ -328,14 +328,30 @@ data class LessonProgressRecord(
       }
 
   val progressPercent: Int
-    get() {
-      var pts = 0
+    get() = progressPercentFor(hasVideos = true)
+
+  fun progressPercentFor(hasVideos: Boolean): Int {
+    var pts = 0
+    if (hasVideos) {
       if (videoWatched) pts += 25
       if (explanationRead) pts += 35
       if (exercisesDone || quizCompleted) pts += 40
-      return pts.coerceIn(0, 100)
+    } else {
+      if (explanationRead) pts += 45
+      if (exercisesDone || quizCompleted) pts += 55
     }
+    return pts.coerceIn(0, 100)
+  }
 }
+
+@Immutable
+data class CurriculumPdfBookmark(
+  val assetId: String,
+  val lastPage: Int = 0,
+  val bookmarkedPages: Set<Int> = emptySet(),
+  val pageNotes: Map<Int, String> = emptyMap(),
+  val updatedAtMillis: Long = 0L,
+)
 
 @Immutable
 data class StudentCurriculumProgress(
@@ -346,7 +362,9 @@ data class StudentCurriculumProgress(
   val weakQuestionIds: Set<String> = emptySet(),
   val bookmarkedLessonIds: Set<String> = emptySet(),
   val readingFontScale: Float = 1.0f,
+  val nightReadingMode: Boolean = false,
   val lessonScrollPositions: Map<String, Int> = emptyMap(),
+  val pdfBookmarks: Map<String, CurriculumPdfBookmark> = emptyMap(),
   val lastOpenedLessonId: String? = null,
   val lastSyncedMillis: Long = 0L,
 )

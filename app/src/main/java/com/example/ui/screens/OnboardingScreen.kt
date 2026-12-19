@@ -1,5 +1,11 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -25,9 +32,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.RocketLaunch
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -38,6 +50,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -64,6 +77,8 @@ import com.example.ui.components.CosmicBookLogoArt
 import com.example.ui.components.CosmicGradientButton
 import com.example.ui.components.GlowingGlassCard
 
+private const val TOTAL_ONBOARDING_STEPS = 4
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun OnboardingScreen(
@@ -87,12 +102,16 @@ fun OnboardingScreen(
     uiDensity: UiDensityMode,
   ) -> Unit,
 ) {
-  var step by remember { mutableIntStateOf(initialStep.coerceIn(0, 4)) }
+  // Always locked to Egyptian Baccalaureate 2nd Year (2026–2027) per product scope
+  val lockedCountry = EducationCountry.EGYPT
+  val lockedStage = StudyStage.BAC_2
+
+  var step by remember { mutableIntStateOf(initialStep.coerceIn(0, TOTAL_ONBOARDING_STEPS - 1)) }
   var studentName by remember { mutableStateOf(initialStudentName.ifBlank { "أحمد" }) }
-  var country by remember { mutableStateOf(initialCountry) }
-  var stage by remember { mutableStateOf(initialStage) }
   var selectedTrack by remember {
-    mutableStateOf(if (initialTrack == BacTrack.NONE) BacTrack.EGY_BAC_MED_PHYS else initialTrack)
+    mutableStateOf(
+      if (initialTrack.name.startsWith("EGY_BAC_")) initialTrack else BacTrack.EGY_BAC_MED_PHYS
+    )
   }
   var autoAddSubjects by remember { mutableStateOf(true) }
   var dailyGoal by remember { mutableIntStateOf(3) }
@@ -102,37 +121,58 @@ fun OnboardingScreen(
   var darkMode by remember { mutableStateOf(DarkModePreference.DARK) }
   var uiDensity by remember { mutableStateOf(UiDensityMode.COMFORTABLE) }
 
+  val stepTitles = remember { listOf("التعريف", "المسار", "الخطة", "المظهر") }
+
   CosmicBackground {
     Box(
-      modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
+      modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 16.dp, vertical = 14.dp),
       contentAlignment = Alignment.Center,
     ) {
       Column(
-        modifier =
-          Modifier.widthIn(max = 600.dp)
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
+        modifier = Modifier.widthIn(max = 600.dp).fillMaxSize(),
         verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Header + sleek 4-step progress
+        Column(
+          verticalArrangement = Arrangement.spacedBy(10.dp),
+          modifier = Modifier.fillMaxWidth(),
+        ) {
           Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Text(
-              text = "دروسي • Duroosy 5.0",
-              style = MaterialTheme.typography.titleMedium,
-              fontWeight = FontWeight.ExtraBold,
-              color = MaterialTheme.colorScheme.primary,
-            )
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+              Text(
+                text = "دُرُوسي • Duroosy",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = MaterialTheme.colorScheme.primary,
+              )
+              Surface(
+                shape = RoundedCornerShape(50),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+              ) {
+                Text(
+                  text = "2026–2027",
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = MaterialTheme.colorScheme.primary,
+                  modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                )
+              }
+            }
             TextButton(
               onClick = {
                 onComplete(
                   studentName.trim().ifEmpty { "أحمد" },
-                  country,
-                  stage,
+                  lockedCountry,
+                  lockedStage,
                   BacTrack.NONE,
                   false,
                   dailyGoal,
@@ -143,75 +183,136 @@ fun OnboardingScreen(
                   uiDensity,
                 )
               },
-              modifier = Modifier.testTag("onboarding_skip_button"),
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("onboarding_skip_button"),
             ) {
               Text("تخطي الآن")
             }
           }
+
           LinearProgressIndicator(
-            progress = { (step + 1) / 5f },
-            modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
+            progress = { (step + 1) / TOTAL_ONBOARDING_STEPS.toFloat() },
+            modifier = Modifier.fillMaxWidth().height(7.dp).clip(CircleShape),
           )
-          Text(
-            text = "الخطوة ${step + 1} من 5",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-          )
+
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            stepTitles.forEachIndexed { idx, label ->
+              val active = idx == step
+              val completed = idx < step
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+              ) {
+                Box(
+                  modifier =
+                    Modifier.size(18.dp)
+                      .clip(CircleShape)
+                      .background(
+                        when {
+                          completed -> MaterialTheme.colorScheme.primary
+                          active -> MaterialTheme.colorScheme.primaryContainer
+                          else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+                        }
+                      ),
+                  contentAlignment = Alignment.Center,
+                ) {
+                  if (completed) {
+                    Icon(
+                      Icons.Filled.Check,
+                      contentDescription = null,
+                      tint = MaterialTheme.colorScheme.onPrimary,
+                      modifier = Modifier.size(12.dp),
+                    )
+                  } else {
+                    Text(
+                      text = "${idx + 1}",
+                      style = MaterialTheme.typography.labelSmall,
+                      fontWeight = FontWeight.Bold,
+                      color =
+                        if (active) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                  }
+                }
+                Text(
+                  text = label,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = if (active || completed) FontWeight.Bold else FontWeight.Normal,
+                  color =
+                    if (active) MaterialTheme.colorScheme.onSurface
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+            }
+          }
         }
 
+        // Scrollable step content with smooth transitions
         Column(
           horizontalAlignment = Alignment.CenterHorizontally,
           verticalArrangement = Arrangement.spacedBy(14.dp),
-          modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+          modifier =
+            Modifier.weight(1f)
+              .fillMaxWidth()
+              .verticalScroll(rememberScrollState())
+              .padding(vertical = 16.dp),
         ) {
-          Box(modifier = Modifier.size(84.dp), contentAlignment = Alignment.Center) {
-            CosmicBookLogoArt(modifier = Modifier.fillMaxSize())
-          }
-
-          when (step) {
-            0 -> OnboardingNameStep(studentName = studentName, onNameChange = { studentName = it })
-            1 ->
-              OnboardingRegionStep(
-                country = country,
-                stage = stage,
-                onSelectCountry = { country = it },
-                onSelectStage = { stage = it },
-              )
-            2 ->
-              OnboardingTrackStep(
-                country = country,
-                stage = stage,
-                selectedTrack = selectedTrack,
-                autoAddSubjects = autoAddSubjects,
-                onSelectTrack = { selectedTrack = it },
-                onToggleAutoAdd = { autoAddSubjects = it },
-              )
-            3 ->
-              OnboardingPlanPreferencesStep(
-                dailyGoal = dailyGoal,
-                autoPlanHours = autoPlanHours,
-                restDays = restDays,
-                onDailyGoalChange = { dailyGoal = it },
-                onAutoPlanHoursChange = { autoPlanHours = it },
-                onToggleRestDay = { idx ->
-                  restDays = if (idx in restDays) restDays - idx else restDays + idx
-                },
-              )
-            else ->
-              OnboardingAppearanceStep(
-                themeStyle = themeStyle,
-                darkMode = darkMode,
-                uiDensity = uiDensity,
-                onSelectTheme = { themeStyle = it },
-                onSelectDarkMode = { darkMode = it },
-                onSelectDensity = { uiDensity = it },
-              )
+          AnimatedContent(
+            targetState = step,
+            transitionSpec = {
+              val direction = if (targetState > initialState) -1 else 1
+              (slideInHorizontally { it * direction / 4 } + fadeIn()) togetherWith
+                (slideOutHorizontally { -it * direction / 4 } + fadeOut())
+            },
+            label = "onboarding_step",
+          ) { currentStep ->
+            Column(
+              horizontalAlignment = Alignment.CenterHorizontally,
+              verticalArrangement = Arrangement.spacedBy(14.dp),
+              modifier = Modifier.fillMaxWidth(),
+            ) {
+              when (currentStep) {
+                0 -> OnboardingNameStep(studentName = studentName, onNameChange = { studentName = it })
+                1 ->
+                  OnboardingTrackStep(
+                    selectedTrack = selectedTrack,
+                    autoAddSubjects = autoAddSubjects,
+                    onSelectTrack = { selectedTrack = it },
+                    onToggleAutoAdd = { autoAddSubjects = it },
+                  )
+                2 ->
+                  OnboardingPlanPreferencesStep(
+                    dailyGoal = dailyGoal,
+                    autoPlanHours = autoPlanHours,
+                    restDays = restDays,
+                    onDailyGoalChange = { dailyGoal = it },
+                    onAutoPlanHoursChange = { autoPlanHours = it },
+                    onToggleRestDay = { idx ->
+                      restDays = if (idx in restDays) restDays - idx else restDays + idx
+                    },
+                  )
+                else ->
+                  OnboardingAppearanceStep(
+                    themeStyle = themeStyle,
+                    darkMode = darkMode,
+                    uiDensity = uiDensity,
+                    onSelectTheme = { themeStyle = it },
+                    onSelectDarkMode = { darkMode = it },
+                    onSelectDensity = { uiDensity = it },
+                  )
+              }
+            }
           }
         }
 
+        // Bottom navigation bar
         Row(
-          modifier = Modifier.fillMaxWidth(),
+          modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
           horizontalArrangement = Arrangement.spacedBy(10.dp),
+          verticalAlignment = Alignment.CenterVertically,
         ) {
           if (step > 0) {
             OutlinedButton(
@@ -220,23 +321,23 @@ fun OnboardingScreen(
                 onStepChange(step)
               },
               shape = RoundedCornerShape(16.dp),
-              modifier = Modifier.weight(1f).height(48.dp),
+              modifier = Modifier.weight(1f).height(50.dp).testTag("onboarding_prev_button"),
             ) {
-              Text("السابق")
+              Text("السابق", fontWeight = FontWeight.Bold)
             }
           }
           CosmicGradientButton(
-            text = if (step < 4) "التالي" else "ابدأ رحلة التفوق",
-            icon = if (step < 4) Icons.AutoMirrored.Filled.ArrowForward else Icons.Filled.RocketLaunch,
+            text = if (step < TOTAL_ONBOARDING_STEPS - 1) "التالي" else "ابدأ رحلة التفوق",
+            icon = if (step < TOTAL_ONBOARDING_STEPS - 1) Icons.AutoMirrored.Filled.ArrowForward else Icons.Filled.RocketLaunch,
             onClick = {
-              if (step < 4) {
+              if (step < TOTAL_ONBOARDING_STEPS - 1) {
                 step++
                 onStepChange(step)
               } else {
                 onComplete(
                   studentName.trim().ifEmpty { "أحمد" },
-                  country,
-                  stage,
+                  lockedCountry,
+                  lockedStage,
                   selectedTrack,
                   autoAddSubjects && selectedTrack.seeds.isNotEmpty(),
                   dailyGoal,
@@ -248,7 +349,7 @@ fun OnboardingScreen(
                 )
               }
             },
-            modifier = Modifier.weight(2f).testTag("onboarding_next_button"),
+            modifier = Modifier.weight(2f).height(50.dp).testTag("onboarding_next_button"),
           )
         }
       }
@@ -258,108 +359,177 @@ fun OnboardingScreen(
 
 @Composable
 private fun OnboardingNameStep(studentName: String, onNameChange: (String) -> Unit) {
+  Box(modifier = Modifier.size(92.dp), contentAlignment = Alignment.Center) {
+    CosmicBookLogoArt(modifier = Modifier.fillMaxSize())
+  }
   Text(
-    text = "مرحباً بك في دروسي",
+    text = "مرحباً بك في دُرُوسي",
     style = MaterialTheme.typography.headlineMedium,
     fontWeight = FontWeight.ExtraBold,
     textAlign = TextAlign.Center,
   )
+  Surface(
+    shape = RoundedCornerShape(50),
+    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.75f),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f)),
+  ) {
+    Row(
+      modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+      Icon(
+        Icons.Filled.Verified,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.secondary,
+        modifier = Modifier.size(16.dp),
+      )
+      Text(
+        text = "الصف الثاني الثانوي • البكالوريا المصرية 2026–2027",
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSecondaryContainer,
+      )
+    }
+  }
   Text(
-    text = "منظمك الذكي للقضاء على المتراكم، توزيع خطة المذاكرة، والمراجعة المتباعدة مع مدرس شخصي بالذكاء الاصطناعي.",
+    text = "منصتك المتكاملة لشرح الدروس، الكتب الرسمية، بنوك الأسئلة، خطة المذاكرة الذكية، والمساعد الشخصي دُرّي.",
     style = MaterialTheme.typography.bodyMedium,
     color = MaterialTheme.colorScheme.onSurfaceVariant,
     textAlign = TextAlign.Center,
+    modifier = Modifier.padding(horizontal = 8.dp),
   )
-  GlowingGlassCard {
-    Text("ما اسمك لكي نخصص تجربتك؟", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(10.dp))
-    OutlinedTextField(
-      value = studentName,
-      onValueChange = onNameChange,
-      label = { Text("اسم الطالب") },
-      singleLine = true,
-      modifier = Modifier.fillMaxWidth().testTag("onboarding_name_input"),
-    )
-  }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun OnboardingRegionStep(
-  country: EducationCountry,
-  stage: StudyStage,
-  onSelectCountry: (EducationCountry) -> Unit,
-  onSelectStage: (StudyStage) -> Unit,
-) {
-  Text("اختر دولتك ومرحلتك الدراسية", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
-  GlowingGlassCard {
-    Text("الدولة / المنهج", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(8.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-      EducationCountry.entries.forEach { item ->
-        FilterChip(selected = country == item, onClick = { onSelectCountry(item) }, label = { Text(item.labelAr) })
+  GlowingGlassCard(modifier = Modifier.fillMaxWidth()) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        Icon(
+          Icons.Filled.Person,
+          contentDescription = null,
+          tint = MaterialTheme.colorScheme.primary,
+          modifier = Modifier.size(20.dp),
+        )
+        Text(
+          "ما اسمك لنخصص تجربتك؟",
+          style = MaterialTheme.typography.titleSmall,
+          fontWeight = FontWeight.Bold,
+        )
       }
-    }
-    Spacer(Modifier.height(14.dp))
-    Text("المرحلة الدراسية", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(8.dp))
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-      StudyStage.entries.forEach { item ->
-        val chosen = stage == item
-        Surface(
-          shape = RoundedCornerShape(14.dp),
-          color = if (chosen) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-          border = BorderStroke(1.dp, if (chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)),
-          modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onSelectStage(item) },
-        ) {
-          Row(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text(item.labelAr, fontWeight = FontWeight.SemiBold)
-            if (chosen) Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-          }
-        }
-      }
+      OutlinedTextField(
+        value = studentName,
+        onValueChange = onNameChange,
+        label = { Text("اسم الطالب") },
+        placeholder = { Text("مثال: أحمد، مريم، يوسف") },
+        singleLine = true,
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth().testTag("onboarding_name_input"),
+      )
     }
   }
 }
 
 @Composable
 private fun OnboardingTrackStep(
-  country: EducationCountry,
-  stage: StudyStage,
   selectedTrack: BacTrack,
   autoAddSubjects: Boolean,
   onSelectTrack: (BacTrack) -> Unit,
   onToggleAutoAdd: (Boolean) -> Unit,
 ) {
-  Text("حدّد مسارك وموادك الأساسية", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
-  GlowingGlassCard(contentPadding = PaddingValues(14.dp)) {
-    val trackOptions =
-      if (stage == StudyStage.BAC_2 || country == EducationCountry.EGYPT) {
-        listOf(
-          BacTrack.EGY_BAC_MED_PHYS, BacTrack.EGY_BAC_MED_MATH,
-          BacTrack.EGY_BAC_ENG_CHEM, BacTrack.EGY_BAC_ENG_CS,
-          BacTrack.EGY_BAC_BIZ_ACC, BacTrack.EGY_BAC_BIZ_MGT,
-          BacTrack.EGY_BAC_ARTS_PSY, BacTrack.EGY_BAC_ARTS_FR, BacTrack.NONE,
-        )
-      } else {
-        listOf(BacTrack.BAC_SCIENCE_EXP, BacTrack.BAC_SCIENCE_MATH, BacTrack.BAC_ARTS, BacTrack.NONE)
-      }
+  Icon(
+    Icons.Filled.School,
+    contentDescription = null,
+    tint = MaterialTheme.colorScheme.primary,
+    modifier = Modifier.size(40.dp),
+  )
+  Text(
+    "اختر مسارك في تانية بكالوريا",
+    style = MaterialTheme.typography.headlineSmall,
+    fontWeight = FontWeight.ExtraBold,
+    textAlign = TextAlign.Center,
+  )
+  Text(
+    "المواد الأساسية المشتركة ثابتة لجميع الطلاب، وتختار مادة تخصصية واحدة حسب مسارك.",
+    style = MaterialTheme.typography.bodySmall,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    textAlign = TextAlign.Center,
+  )
+  GlowingGlassCard(contentPadding = PaddingValues(14.dp), modifier = Modifier.fillMaxWidth()) {
+    val trackOptions = remember {
+      listOf(
+        BacTrack.EGY_BAC_MED_PHYS,
+        BacTrack.EGY_BAC_MED_MATH,
+        BacTrack.EGY_BAC_ENG_CHEM,
+        BacTrack.EGY_BAC_ENG_CS,
+        BacTrack.EGY_BAC_BIZ_ACC,
+        BacTrack.EGY_BAC_BIZ_MGT,
+        BacTrack.EGY_BAC_ARTS_PSY,
+        BacTrack.EGY_BAC_ARTS_FR,
+        BacTrack.NONE,
+      )
+    }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
       trackOptions.forEach { track ->
         val isSel = selectedTrack == track
         Surface(
           shape = RoundedCornerShape(14.dp),
-          color = if (isSel) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-          border = BorderStroke(1.dp, if (isSel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)),
-          modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onSelectTrack(track) },
+          color =
+            if (isSel) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f)
+            else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.32f),
+          border =
+            BorderStroke(
+              width = if (isSel) 1.5.dp else 1.dp,
+              color =
+                if (isSel) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f),
+            ),
+          modifier =
+            Modifier.fillMaxWidth()
+              .minimumInteractiveComponentSize()
+              .clip(RoundedCornerShape(14.dp))
+              .clickable { onSelectTrack(track) }
+              .testTag("onboarding_track_${track.name.lowercase()}"),
         ) {
-          Column(modifier = Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-              Icon(Icons.Filled.School, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
-              Text(track.labelAr, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+          Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            Box(
+              modifier =
+                Modifier.size(26.dp)
+                  .clip(CircleShape)
+                  .background(
+                    if (isSel) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.surfaceVariant
+                  ),
+              contentAlignment = Alignment.Center,
+            ) {
+              Icon(
+                if (isSel) Icons.Filled.Check else Icons.Filled.School,
+                contentDescription = null,
+                tint =
+                  if (isSel) MaterialTheme.colorScheme.onPrimary
+                  else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(15.dp),
+              )
             }
-            if (track.seeds.isNotEmpty()) {
-              Text(track.seeds.joinToString(" • ") { it.name }, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            Column(modifier = Modifier.weight(1f)) {
+              Text(
+                track.labelAr,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+              )
+              if (track.seeds.isNotEmpty()) {
+                Text(
+                  track.seeds.joinToString(" • ") { it.name },
+                  style = MaterialTheme.typography.labelSmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  modifier = Modifier.padding(top = 3.dp),
+                )
+              }
             }
           }
         }
@@ -367,9 +537,18 @@ private fun OnboardingTrackStep(
     }
     if (selectedTrack.seeds.isNotEmpty()) {
       Spacer(Modifier.height(10.dp))
-      Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().clickable { onToggleAutoAdd(!autoAddSubjects) }) {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+          Modifier.fillMaxWidth()
+            .minimumInteractiveComponentSize()
+            .clip(RoundedCornerShape(12.dp))
+            .clickable { onToggleAutoAdd(!autoAddSubjects) }
+            .padding(horizontal = 4.dp),
+      ) {
         Checkbox(checked = autoAddSubjects, onCheckedChange = onToggleAutoAdd)
-        Text("أضف هذه المواد تلقائياً لحسابي", style = MaterialTheme.typography.bodySmall)
+        Spacer(Modifier.width(4.dp))
+        Text("أضف مواد هذا المسار تلقائياً لحسابي", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
       }
     }
   }
@@ -385,29 +564,64 @@ private fun OnboardingPlanPreferencesStep(
   onAutoPlanHoursChange: (Int) -> Unit,
   onToggleRestDay: (Int) -> Unit,
 ) {
-  Text("ضبط إيقاع المذاكرة اليومي", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
-  GlowingGlassCard {
-    Text("هدف الدروس اليومي: $dailyGoal دروس", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(6.dp))
-    Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      listOf(2, 3, 4, 5, 6, 8).forEach { count ->
-        FilterChip(selected = dailyGoal == count, onClick = { onDailyGoalChange(count) }, label = { Text("$count دروس") })
+  Icon(
+    Icons.Filled.Schedule,
+    contentDescription = null,
+    tint = MaterialTheme.colorScheme.primary,
+    modifier = Modifier.size(40.dp),
+  )
+  Text(
+    "اضبط إيقاع مذاكرتك اليومي",
+    style = MaterialTheme.typography.headlineSmall,
+    fontWeight = FontWeight.ExtraBold,
+    textAlign = TextAlign.Center,
+  )
+  Text(
+    "يمكنك تعديل هذه الإعدادات لاحقاً في أي وقت من صفحة الإعدادات.",
+    style = MaterialTheme.typography.bodySmall,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    textAlign = TextAlign.Center,
+  )
+  GlowingGlassCard(modifier = Modifier.fillMaxWidth()) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("هدف الدروس اليومي: $dailyGoal دروس", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          listOf(2, 3, 4, 5, 6, 8).forEach { count ->
+            FilterChip(
+              selected = dailyGoal == count,
+              onClick = { onDailyGoalChange(count) },
+              label = { Text("$count دروس") },
+              modifier = Modifier.minimumInteractiveComponentSize(),
+            )
+          }
+        }
       }
-    }
-    Spacer(Modifier.height(12.dp))
-    Text("ساعات المذاكرة المتاحة في الجدول: $autoPlanHours ساعات", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(6.dp))
-    Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      listOf(2, 3, 4, 6, 8).forEach { hrs ->
-        FilterChip(selected = autoPlanHours == hrs, onClick = { onAutoPlanHoursChange(hrs) }, label = { Text("$hrs س") })
+      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("ساعات المذاكرة المتاحة يومياً: $autoPlanHours ساعات", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          listOf(2, 3, 4, 6, 8).forEach { hrs ->
+            FilterChip(
+              selected = autoPlanHours == hrs,
+              onClick = { onAutoPlanHoursChange(hrs) },
+              label = { Text("$hrs س") },
+              modifier = Modifier.minimumInteractiveComponentSize(),
+            )
+          }
+        }
       }
-    }
-    Spacer(Modifier.height(12.dp))
-    Text("أيام الراحة الأسبوعية (اختياري)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(6.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-      StudyWeekDay.entries.forEach { day ->
-        FilterChip(selected = day.index in restDays, onClick = { onToggleRestDay(day.index) }, label = { Text(day.labelAr) })
+      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("أيام الراحة الأسبوعية (اختياري)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          StudyWeekDay.entries.forEach { day ->
+            FilterChip(
+              selected = day.index in restDays,
+              onClick = { onToggleRestDay(day.index) },
+              label = { Text(day.labelAr) },
+              modifier = Modifier.minimumInteractiveComponentSize(),
+            )
+          }
+        }
       }
     }
   }
@@ -423,34 +637,83 @@ private fun OnboardingAppearanceStep(
   onSelectDarkMode: (DarkModePreference) -> Unit,
   onSelectDensity: (UiDensityMode) -> Unit,
 ) {
-  Text("اختر المظهر المريح لعينيك", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
-  GlowingGlassCard {
-    Text("السمة اللونية", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(6.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-      AppThemeStyle.entries.forEach { style ->
-        FilterChip(
-          selected = themeStyle == style,
-          onClick = { onSelectTheme(style) },
-          leadingIcon = { Box(modifier = Modifier.size(12.dp).clip(CircleShape).background(Color(style.accentPreviewHex))) },
-          label = { Text(style.labelAr) },
-        )
+  Icon(
+    Icons.Filled.Palette,
+    contentDescription = null,
+    tint = MaterialTheme.colorScheme.primary,
+    modifier = Modifier.size(40.dp),
+  )
+  Text(
+    "اختر المظهر المريح لعينيك",
+    style = MaterialTheme.typography.headlineSmall,
+    fontWeight = FontWeight.ExtraBold,
+    textAlign = TextAlign.Center,
+  )
+  Text(
+    "تجربة قراءة مريحة للمذاكرة الطويلة ليلاً ونهاراً.",
+    style = MaterialTheme.typography.bodySmall,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    textAlign = TextAlign.Center,
+  )
+  GlowingGlassCard(modifier = Modifier.fillMaxWidth()) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("السمة اللونية", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          AppThemeStyle.entries.forEach { style ->
+            FilterChip(
+              selected = themeStyle == style,
+              onClick = { onSelectTheme(style) },
+              leadingIcon = { Box(modifier = Modifier.size(12.dp).clip(CircleShape).background(Color(style.accentPreviewHex))) },
+              label = { Text(style.labelAr) },
+              modifier = Modifier.minimumInteractiveComponentSize(),
+            )
+          }
+        }
       }
-    }
-    Spacer(Modifier.height(12.dp))
-    Text("وضع الإضاءة", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(6.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      DarkModePreference.entries.forEach { mode ->
-        FilterChip(selected = darkMode == mode, onClick = { onSelectDarkMode(mode) }, label = { Text(mode.labelAr) })
+      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("وضع الإضاءة", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          DarkModePreference.entries.forEach { mode ->
+            FilterChip(
+              selected = darkMode == mode,
+              onClick = { onSelectDarkMode(mode) },
+              label = { Text(mode.labelAr) },
+              modifier = Modifier.minimumInteractiveComponentSize(),
+            )
+          }
+        }
       }
-    }
-    Spacer(Modifier.height(12.dp))
-    Text("كثافة البطاقات", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(6.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      UiDensityMode.entries.forEach { density ->
-        FilterChip(selected = uiDensity == density, onClick = { onSelectDensity(density) }, label = { Text(density.labelAr) })
+      Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("كثافة البطاقات", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          UiDensityMode.entries.forEach { density ->
+            FilterChip(
+              selected = uiDensity == density,
+              onClick = { onSelectDensity(density) },
+              label = { Text(density.labelAr) },
+              modifier = Modifier.minimumInteractiveComponentSize(),
+            )
+          }
+        }
+      }
+      Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
+        modifier = Modifier.fillMaxWidth(),
+      ) {
+        Row(
+          modifier = Modifier.padding(12.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+          Text(
+            "جاهز! اضغط «ابدأ رحلة التفوق» للدخول إلى مناهجك ومهامك فوراً.",
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+          )
+        }
       }
     }
   }

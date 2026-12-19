@@ -304,6 +304,7 @@ fun SettingsDataPrivacySection(
         Text(
           text =
             "الملازم: ${PdfToolsHelper.formatSizeMb(storageUsage.handoutsBytes)} • " +
+              "الكتب الرسمية: ${PdfToolsHelper.formatSizeMb(storageUsage.officialBooksBytes)} • " +
               "ملفات التصدير: ${PdfToolsHelper.formatSizeMb(storageUsage.exportsCacheBytes)} • " +
               "قاعدة البيانات: ${PdfToolsHelper.formatSizeMb(storageUsage.databaseBytes)}",
           style = MaterialTheme.typography.bodySmall,

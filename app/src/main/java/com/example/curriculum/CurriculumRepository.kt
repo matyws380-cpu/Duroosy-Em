@@ -18,6 +18,10 @@ object CurriculumRepository {
 
   @Volatile private var cachedCatalog: CurriculumCatalogPayload? = null
 
+  fun resetCache() {
+    cachedCatalog = null
+  }
+
   suspend fun loadCatalog(context: Context, forceReload: Boolean = false): CurriculumCatalogPayload =
     withContext(Dispatchers.IO) {
       if (!forceReload) {
@@ -28,8 +32,9 @@ object CurriculumRepository {
       if (remoteFile.exists()) {
         val remoteParsed = runCatching { parseCatalogJson(remoteFile.readText(Charsets.UTF_8)) }.getOrNull()
         if (remoteParsed != null && remoteParsed.subjects.isNotEmpty()) {
-          cachedCatalog = remoteParsed
-          return@withContext remoteParsed
+          val mergedRemote = remoteParsed.copy(subjects = mergeExternalQuestionBanks(appCtx, remoteParsed.subjects))
+          cachedCatalog = mergedRemote
+          return@withContext mergedRemote
         }
       }
 
@@ -51,14 +56,14 @@ object CurriculumRepository {
           gradeLabelAr = "الصف الثاني الثانوي — نظام البكالوريا المصرية",
           generatedAt = "2026-12-19",
           editorialDisclaimerAr =
-            "تم تنظيم المواد والمسارات وفق إعلانات وزارة التربية والتعليم للعام 2026–2027. تم فحص ومطابقة كتب اللغة العربية الأربعة الرسمية (ج1، ج2، الأداءات والتقييمات، ومن روائع الأدب العربي)؛ وتبقى المواد التي لم تُفحص ملفات PDF الخاصة بها بعد مُعلّمة صراحةً للمراجعة دون تخمين.",
+            "تم تنظيم المواد والمسارات وفق إعلانات وزارة التربية والتعليم للعام 2026–2027. تم فحص ومطابقة كتب اللغة العربية والتاريخ الرسمية المتاحة؛ وتبقى المواد التي لم تُفحص ملفات PDF الخاصة بها بعد مُعلّمة صراحةً للمراجعة دون تخمين.",
           subjects = mergedSubjects,
         )
       cachedCatalog = merged
       merged
     }
 
-  private fun mergeExternalQuestionBanks(
+  internal fun mergeExternalQuestionBanks(
     context: Context,
     subjects: List<CurriculumSubject>,
   ): List<CurriculumSubject> {

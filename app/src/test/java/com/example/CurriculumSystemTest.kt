@@ -37,16 +37,25 @@ class CurriculumSystemTest {
     assertTrue("Expected non-empty lessons", catalog.allLessons.isNotEmpty())
     assertTrue("Expected non-empty PDF catalog", catalog.allPdfAssets.isNotEmpty())
 
-    // Honest data invariants: Arabic pages verified from official 2026-2027 PDFs; others remain null until verified
+    // Honest data invariants: Arabic pages and History Term 2 pages verified from official 2026-2027 PDFs; others remain null
     catalog.allLessons.forEach { lesson ->
-      if (lesson.subjectId == "arabic") {
-        assertTrue("Arabic lesson must have verified pageStart >= 1: ${lesson.lessonId}", lesson.pageStart != null && lesson.pageStart >= 1)
-        assertTrue("Arabic lesson must have verified pageEnd >= pageStart: ${lesson.lessonId}", lesson.pageEnd != null && lesson.pageEnd >= lesson.pageStart!!)
-      } else {
-        assertNull("Page start must remain null until verified against official PDF: ${lesson.lessonId}", lesson.pageStart)
+      when (lesson.subjectId) {
+        "arabic" -> {
+          assertTrue("Arabic lesson must have verified pageStart >= 1: ${lesson.lessonId}", lesson.pageStart != null && lesson.pageStart >= 1)
+          assertTrue("Arabic lesson must have verified pageEnd >= pageStart: ${lesson.lessonId}", lesson.pageEnd != null && lesson.pageEnd >= lesson.pageStart!!)
+        }
+        "history" -> {
+          if (lesson.pageStart != null) {
+            assertTrue("History Term 2 pageStart must be >= 1: ${lesson.lessonId}", lesson.pageStart >= 1)
+            assertTrue("History Term 2 pageEnd >= pageStart: ${lesson.lessonId}", lesson.pageEnd != null && lesson.pageEnd >= lesson.pageStart)
+          }
+        }
+        else -> {
+          assertNull("Page start must remain null until verified against official PDF: ${lesson.lessonId}", lesson.pageStart)
+        }
       }
     }
-    assertEquals("Expected 4 verified direct Arabic PDFs", 4, catalog.allPdfAssets.count { it.isDirectPdf })
+    assertEquals("Expected 7 verified direct PDFs (4 Arabic + 3 History)", 7, catalog.allPdfAssets.count { it.isDirectPdf })
     catalog.allPdfAssets.forEach { asset ->
       if (asset.sourceUrl.isNotBlank()) {
         assertTrue("PDF/portal URL must be HTTPS: ${asset.assetId}", asset.sourceUrl.startsWith("https://"))
@@ -91,6 +100,9 @@ class CurriculumSystemTest {
       )
     assertEquals(LessonStudyStatus.COMPLETED, readAndQuiz.status)
     assertEquals(75, readAndQuiz.progressPercent)
+    assertEquals(100, readAndQuiz.progressPercentFor(hasVideos = false))
+    assertEquals(45, readAndQuiz.copy(quizCompleted = false, exercisesDone = false).progressPercentFor(hasVideos = false))
+    assertEquals(55, readAndQuiz.copy(explanationRead = false).progressPercentFor(hasVideos = false))
 
     val allDone = readAndQuiz.copy(videoWatched = true)
     assertEquals(LessonStudyStatus.COMPLETED, allDone.status)
@@ -121,7 +133,19 @@ class CurriculumSystemTest {
         weakQuestionIds = setOf("q_weak_1", "q_weak_2"),
         bookmarkedLessonIds = setOf("acc_u1_l1", "ar_u5_l1"),
         readingFontScale = 1.2f,
+        nightReadingMode = true,
         lessonScrollPositions = mapOf("acc_u1_l1" to 4),
+        pdfBookmarks =
+          mapOf(
+            "hist_book_term2" to
+              com.example.curriculum.CurriculumPdfBookmark(
+                assetId = "hist_book_term2",
+                lastPage = 12,
+                bookmarkedPages = setOf(4, 12),
+                pageNotes = mapOf(12 to "نقطة مراجعة مهمة"),
+                updatedAtMillis = 555L,
+              )
+          ),
         lastOpenedLessonId = "acc_u1_l1",
         lastSyncedMillis = 999L,
       )
@@ -135,6 +159,10 @@ class CurriculumSystemTest {
     assertEquals(original.weakQuestionIds, decoded.weakQuestionIds)
     assertEquals(original.bookmarkedLessonIds, decoded.bookmarkedLessonIds)
     assertEquals(1.2f, decoded.readingFontScale, 0.01f)
+    assertTrue(decoded.nightReadingMode)
+    assertEquals(12, decoded.pdfBookmarks["hist_book_term2"]?.lastPage)
+    assertEquals(setOf(4, 12), decoded.pdfBookmarks["hist_book_term2"]?.bookmarkedPages)
+    assertEquals("نقطة مراجعة مهمة", decoded.pdfBookmarks["hist_book_term2"]?.pageNotes?.get(12))
     assertEquals(4, decoded.lessonScrollPositions["acc_u1_l1"])
     assertEquals(3, decoded.lessons["acc_u1_l1"]?.attemptsCount)
     assertEquals(142, decoded.videoPositionsSeconds["vid_1"])
@@ -175,10 +203,10 @@ class CurriculumSystemTest {
 
     val lessonIds = catalog.allLessons.map { it.lessonId }
     assertEquals("Duplicate lesson IDs detected", lessonIds.size, lessonIds.toSet().size)
-    assertTrue("Expected at least 54 lessons", lessonIds.size >= 54)
+    assertTrue("Expected at least 75 lessons, found ${lessonIds.size}", lessonIds.size >= 75)
 
     val allQuestions = catalog.allLessons.flatMap { it.questions }
-    assertTrue("Expected at least 430 total questions (including modular banks), found ${allQuestions.size}", allQuestions.size >= 430)
+    assertTrue("Expected at least 543 total questions (including modular banks), found ${allQuestions.size}", allQuestions.size >= 543)
     val questionIds = allQuestions.map { it.questionId }
     assertEquals("Duplicate question IDs detected", questionIds.size, questionIds.toSet().size)
     assertFalse("No placeholder page-reminder questions allowed", allQuestions.any { it.prompt.contains("بأي صفحة تقريباً") })
@@ -201,6 +229,10 @@ class CurriculumSystemTest {
       lesson.questions.forEach { q ->
         assertTrue("Question ${q.questionId} must have modelAnswer", q.modelAnswer.isNotBlank())
         assertTrue("Question ${q.questionId} must have explanation", q.explanation.isNotBlank())
+        if (q.options.isNotEmpty()) {
+          val idx = q.correctOptionIndex
+          assertTrue("Question ${q.questionId} has invalid correctOptionIndex=$idx", idx != null && idx in q.options.indices)
+        }
       }
     }
 
@@ -211,6 +243,71 @@ class CurriculumSystemTest {
       CurriculumRepository.questionsForSubject(arabic).size == arabic.allLessons.sumOf { it.questions.size })
     val firstUnit = arabic.parts.first().units.first()
     assertEquals(firstUnit.lessons.sumOf { it.questions.size }, CurriculumRepository.questionsForUnit(firstUnit).size)
+
+    val history = CurriculumRepository.findSubject(catalog, "history")!!
+    assertEquals("History must have 24 official lessons", 24, history.allLessons.size)
+    assertTrue("Expected at least 123 History questions, found ${CurriculumRepository.questionsForSubject(history).size}",
+      CurriculumRepository.questionsForSubject(history).size >= 123)
+  }
+
+  @Test
+  fun backupManagerRoundTripsCurriculumProgressAndSupportsLegacyJson() = runBlocking {
+    val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+    val db = androidx.room.Room.inMemoryDatabaseBuilder(context, com.example.data.DuroosyDatabase::class.java)
+      .allowMainThreadQueries()
+      .build()
+    try {
+      val prefsRepo = com.example.data.StudyPreferencesRepository(context)
+      val progressRaw =
+        CurriculumProgressStore.encode(
+          StudentCurriculumProgress(
+            selectedTrack = BacTrackId.ENGINEERING,
+            nightReadingMode = true,
+            bookmarkedLessonIds = setOf("hist_t2_u1_l1"),
+          )
+        )
+      val exported = com.example.data.BackupManager.exportBackupToJson(db, prefsRepo, progressRaw)
+      val parsed = JSONObject(exported)
+      assertEquals(5, parsed.getInt("version"))
+      assertTrue(parsed.has("curriculumProgress"))
+
+      var restoredProgress: String? = null
+      com.example.data.BackupManager.restoreFromJson(
+        json = exported,
+        database = db,
+        preferencesRepository = prefsRepo,
+        onRestoreCurriculumProgress = { restoredProgress = it },
+      )
+      assertTrue(!restoredProgress.isNullOrBlank())
+      val decoded = CurriculumProgressStore.decode(restoredProgress!!)
+      assertTrue(decoded.nightReadingMode)
+      assertTrue("hist_t2_u1_l1" in decoded.bookmarkedLessonIds)
+
+      // Legacy backup without curriculumProgress must still restore cleanly
+      parsed.remove("curriculumProgress")
+      var legacyCalled = false
+      com.example.data.BackupManager.restoreFromJson(
+        json = parsed.toString(),
+        database = db,
+        preferencesRepository = prefsRepo,
+        onRestoreCurriculumProgress = { legacyCalled = true },
+      )
+      assertFalse(legacyCalled)
+    } finally {
+      db.close()
+    }
+  }
+
+  @Test
+  fun studyUiStateIncludesCurriculumProgressInXpAndBadges() {
+    val base = com.example.ui.StudyUiState()
+    val enriched =
+      base.copy(
+        curriculumCompletedLessonsCount = 2,
+        curriculumQuizAttemptsCount = 1,
+      )
+    assertEquals(base.xpPoints + (2 * 30) + 15, enriched.xpPoints)
+    assertTrue(enriched.badges.first { it.id == "exam_taker" }.unlocked)
   }
 
   @Test

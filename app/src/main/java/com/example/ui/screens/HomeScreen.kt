@@ -120,6 +120,7 @@ fun HomeScreen(
   onOpenAchievements: () -> Unit,
   onOpenNotifications: () -> Unit = {},
   onExecuteNextBestAction: (NextBestAction) -> Unit = {},
+  onContinueCurriculumLesson: (String) -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val cosmic = LocalCosmicColors.current
@@ -169,7 +170,7 @@ fun HomeScreen(
                   overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                  text = "${uiState.preferences.country.labelAr} • ${uiState.preferences.studyStage.labelAr}",
+                  text = "الصف الثاني الثانوي • البكالوريا المصرية 2026–2027",
                   style = MaterialTheme.typography.labelSmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                   maxLines = 1,
@@ -216,6 +217,94 @@ fun HomeScreen(
                   )
                 }
               }
+            }
+          }
+        }
+      }
+
+      // 1b. Quick resume banner for last opened curriculum lesson
+      uiState.lastOpenedCurriculumLessonId?.let { lastLessonId ->
+        item(key = "home_continue_curriculum") {
+          GlowingGlassCard(
+            accentColor = CosmicCyan,
+            onClick = { onContinueCurriculumLesson(lastLessonId) },
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+            modifier = Modifier.fillMaxWidth().testTag("home_continue_curriculum_card"),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+              Icon(
+                Icons.Filled.MenuBook,
+                contentDescription = null,
+                tint = CosmicCyan,
+                modifier = Modifier.size(22.dp),
+              )
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text = "استكمل المذاكرة من حيث توقفت",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                  color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                  text = "افتح آخر درس تصفحته في المنهج الرسمي",
+                  style = MaterialTheme.typography.labelSmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+              Text(
+                text = "متابعة",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = CosmicCyan,
+              )
+            }
+          }
+        }
+      }
+
+      // 1b. Quick resume banner for last opened curriculum lesson
+      uiState.lastOpenedCurriculumLessonId?.let { lastLessonId ->
+        item(key = "home_continue_curriculum") {
+          GlowingGlassCard(
+            accentColor = CosmicCyan,
+            onClick = { onContinueCurriculumLesson(lastLessonId) },
+            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
+            modifier = Modifier.fillMaxWidth().testTag("home_continue_curriculum_card"),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+              Icon(
+                Icons.Filled.MenuBook,
+                contentDescription = null,
+                tint = CosmicCyan,
+                modifier = Modifier.size(22.dp),
+              )
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text = "استكمل المذاكرة من حيث توقفت",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                  color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                  text = "افتح آخر درس تصفحته في المنهج الرسمي",
+                  style = MaterialTheme.typography.labelSmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+              Text(
+                text = "متابعة",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = CosmicCyan,
+              )
             }
           }
         }

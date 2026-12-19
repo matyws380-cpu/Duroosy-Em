@@ -290,6 +290,9 @@ fun DuroosyMainTabScaffold(
                       onOpenAchievements = { viewModel.openOverlay(AppOverlayRoute.ACHIEVEMENTS) },
                       onOpenNotifications = onOpenNotifications,
                       onExecuteNextBestAction = ::executeNextBestAction,
+                      onContinueCurriculumLesson = { lessonId ->
+                        viewModel.openCurriculumLesson(lessonId, returnRoute = AppOverlayRoute.NONE)
+                      },
                     )
                   }
 

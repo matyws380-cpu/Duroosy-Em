@@ -434,7 +434,7 @@ fun CurriculumBrowserScreen(
           val allLessons = subject.allLessons
           val avgProgress =
             if (allLessons.isEmpty()) 0
-            else allLessons.sumOf { progress.lessons[it.lessonId]?.progressPercent ?: 0 } / allLessons.size
+            else allLessons.sumOf { progress.lessons[it.lessonId]?.progressPercentFor(it.videos.isNotEmpty()) ?: 0 } / allLessons.size
           val completedCount =
             allLessons.count { progress.lessons[it.lessonId]?.status == LessonStudyStatus.COMPLETED }
           val isExpanded = expandedSubjectId == subject.subjectId
@@ -609,7 +609,7 @@ fun CurriculumBrowserScreen(
                                 color = MaterialTheme.colorScheme.onSurface,
                               )
                               Text(
-                                text = "$pageLabel • ${lesson.estimatedMinutes} د • ${lesson.questions.size} أسئلة • ${lesson.contentStage.labelAr} (${lProg?.progressPercent ?: 0}%)",
+                                text = "$pageLabel • ${lesson.estimatedMinutes} د • ${lesson.questions.size} أسئلة • ${lesson.contentStage.labelAr} (${lProg?.progressPercentFor(lesson.videos.isNotEmpty()) ?: 0}%)",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                               )

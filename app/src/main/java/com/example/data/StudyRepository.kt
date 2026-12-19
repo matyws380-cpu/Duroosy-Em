@@ -10,13 +10,17 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
+import com.example.curriculum.CurriculumProgressStore
+import com.example.curriculum.CurriculumRepository
+
 data class AppStorageUsage(
   val handoutsBytes: Long,
   val exportsCacheBytes: Long,
   val databaseBytes: Long,
+  val officialBooksBytes: Long = 0L,
 ) {
   val totalBytes: Long
-    get() = handoutsBytes + exportsCacheBytes + databaseBytes
+    get() = handoutsBytes + exportsCacheBytes + databaseBytes + officialBooksBytes
 }
 
 class StudyRepository(
@@ -582,12 +586,14 @@ class StudyRepository(
   suspend fun calculateStorageUsage(context: Context): AppStorageUsage =
     withContext(Dispatchers.IO) {
       val handoutsDir = File(context.filesDir, "handouts")
+      val officialBooksDir = File(context.filesDir, "official_books_pdf")
       val exportsDir = File(context.cacheDir, "exports")
       val dbFile = context.getDatabasePath("duroosy_study.db")
       AppStorageUsage(
         handoutsBytes = directoryBytes(handoutsDir),
         exportsCacheBytes = directoryBytes(exportsDir),
         databaseBytes = if (dbFile.exists()) dbFile.length() else 0L,
+        officialBooksBytes = directoryBytes(officialBooksDir),
       )
     }
 
@@ -618,7 +624,11 @@ class StudyRepository(
         database.reflectionNoteDao().deleteAllNotes()
       }
       preferencesRepository.clearAllPreferences()
+      CurriculumProgressStore.clearAll(context.applicationContext)
+      CurriculumRepository.resetCache()
       runCatching { File(context.filesDir, "handouts").deleteRecursively() }
+      runCatching { File(context.filesDir, "official_books_pdf").deleteRecursively() }
+      runCatching { File(context.filesDir, "curriculum").deleteRecursively() }
       runCatching { File(context.cacheDir, "exports").deleteRecursively() }
       runCatching { File(context.cacheDir, "updates").deleteRecursively() }
     }

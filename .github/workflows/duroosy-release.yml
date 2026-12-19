@@ -9,7 +9,7 @@ on:
       release_version:
         description: "Release version (e.g. 5.0)"
         required: false
-        default: "5.0"
+        default: "5.0.1"
       force_update:
         description: "Mark this update as mandatory"
         required: false
@@ -121,6 +121,25 @@ jobs:
           files: |
             ${{ steps.meta.outputs.apk_file }}
             latest.json
+
+      - name: Update latest.json on main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: latest-json-branch
+
+      - name: Publish update metadata to main
+        run: |
+          cp latest.json latest-json-branch/latest.json
+          git -C latest-json-branch config user.name "github-actions[bot]"
+          git -C latest-json-branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C latest-json-branch add latest.json
+          if git -C latest-json-branch diff --cached --quiet; then
+            echo "latest.json is already up to date."
+          else
+            git -C latest-json-branch commit -m "Update latest.json for Duroosy release"
+            git -C latest-json-branch push origin HEAD:main
+          fi
 
       - name: Always delete temporary keystore
         if: always()

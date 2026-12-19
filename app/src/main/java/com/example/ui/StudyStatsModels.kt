@@ -137,6 +137,12 @@ data class StudyUiState(
   val overlayRoute: AppOverlayRoute = AppOverlayRoute.NONE,
   val readingFile: SubjectFileEntity? = null,
   val videosSubjectId: Long? = null,
+  val videosSearchQuery: String = "",
+  val activeCurriculumLessonId: String? = null,
+  val activePdfSubjectFilter: String? = null,
+  val lastOpenedCurriculumLessonId: String? = null,
+  val curriculumCompletedLessonsCount: Int = 0,
+  val curriculumQuizAttemptsCount: Int = 0,
   val selectedSubjectId: Long? = null,
   val flashcardsSubjectId: Long? = null,
   val assistantSubjectId: Long? = null,
@@ -375,6 +381,8 @@ data class StudyUiState(
   val xpPoints: Int
     get() =
       (doneLessonsCount * 25) +
+        (curriculumCompletedLessonsCount * 30) +
+        (curriculumQuizAttemptsCount * 15) +
         (totalStudySessionMinutes * 2) +
         (allFlashcards.count { it.repetitions >= 2 } * 15) +
         (allErrorNotes.count { it.isResolved } * 20) +
@@ -416,7 +424,7 @@ data class StudyUiState(
 
   val badges: List<StudyBadge>
     get() {
-      val done = doneLessonsCount
+      val done = doneLessonsCount + curriculumCompletedLessonsCount
       val streak = longestStreakDays
       val clearedAnySubject =
         subjects.any { group -> group.totalCount > 0 && group.pendingCount == 0 }
@@ -427,7 +435,7 @@ data class StudyUiState(
         StudyBadge("streak_3", "سلسلة 3 أيام", "ذاكرت 3 أيام متتالية", streak >= 3),
         StudyBadge("streak_7", "أسبوع حديدي", "ذاكرت 7 أيام متتالية", streak >= 7),
         StudyBadge("zero_backlog", "صفر متراكم", "صفّيت متراكم مادة كاملة", clearedAnySubject),
-        StudyBadge("exam_taker", "محارب البروفات", "أكملت امتحاناً تجريبياً", allExamAttempts.isNotEmpty()),
+        StudyBadge("exam_taker", "محارب البروفات", "أكملت امتحاناً أو اختبار درس", allExamAttempts.isNotEmpty() || curriculumQuizAttemptsCount > 0),
         StudyBadge("error_crusher", "مصحح الأخطاء", "راجعت 3 أخطاء وأتقنتها", allErrorNotes.count { it.isResolved } >= 3),
         StudyBadge("focus_master", "ملك التركيز", "أكملت 60 دقيقة تركيز", totalStudySessionMinutes >= 60),
       )

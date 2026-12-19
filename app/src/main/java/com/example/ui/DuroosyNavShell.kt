@@ -105,9 +105,8 @@ fun DuroosyApp(
   var showNotificationsSheet by remember { mutableStateOf(false) }
   val scope = rememberCoroutineScope()
   var updateState by remember { mutableStateOf<UpdateState>(UpdateState.Idle) }
-  var activeCurriculumLessonId by remember { mutableStateOf<String?>(null) }
-  var activePdfSubjectFilter by remember { mutableStateOf<String?>(null) }
-  var returnToPdfLibraryAfterReader by remember { mutableStateOf(false) }
+  val activeCurriculumPdfAssetId by viewModel.activeCurriculumPdfAssetId.collectAsStateWithLifecycle()
+  val curriculumProgress by com.example.curriculum.CurriculumProgressStore.progress.collectAsStateWithLifecycle()
 
   fun completeLessonWithFeedback(lessonId: Long) {
     viewModel.setLessonStatus(lessonId, LessonStatus.DONE)
@@ -304,8 +303,8 @@ fun DuroosyApp(
       uiState.overlayRoute == AppOverlayRoute.UPDATE_CENTER -> "UPDATE_CENTER"
       uiState.overlayRoute == AppOverlayRoute.COMMUNITY || uiState.overlayRoute == AppOverlayRoute.COMMUNITY_ADMIN -> "COMMUNITY"
       uiState.overlayRoute == AppOverlayRoute.CURRICULUM_BROWSER -> "CURRICULUM_BROWSER"
-      uiState.overlayRoute == AppOverlayRoute.PDF_LIBRARY -> "PDF_LIBRARY_${activePdfSubjectFilter.orEmpty()}"
-      uiState.overlayRoute == AppOverlayRoute.LESSON_STUDY && activeCurriculumLessonId != null -> "LESSON_STUDY_${activeCurriculumLessonId}"
+      uiState.overlayRoute == AppOverlayRoute.PDF_LIBRARY -> "PDF_LIBRARY_${uiState.activePdfSubjectFilter.orEmpty()}"
+      uiState.overlayRoute == AppOverlayRoute.LESSON_STUDY && uiState.activeCurriculumLessonId != null -> "LESSON_STUDY_${uiState.activeCurriculumLessonId}"
       uiState.showExamRescue -> "EXAM_RESCUE"
       photoSolverSubject != null -> "PHOTO_SOLVER_${photoSolverSubject.subject.id}"
       mockExamSubject != null -> "MOCK_EXAM_${mockExamSubject.subject.id}"
@@ -343,28 +342,66 @@ fun DuroosyApp(
 
       targetRoute.startsWith("PDF_READER_") && readingFile != null -> {
         val subjName =
-          uiState.subjects.firstOrNull { it.subject.id == readingFile.subjectId }?.subject?.name ?: "المادة"
-        val bookmark by viewModel.observePdfBookmark(readingFile.id).collectAsStateWithLifecycle(initialValue = null)
+          uiState.subjects.firstOrNull { it.subject.id == readingFile.subjectId }?.subject?.name ?: "الكتاب الرسمي"
+        val roomBookmark by viewModel.observePdfBookmark(readingFile.id).collectAsStateWithLifecycle(initialValue = null)
+        val officialAssetId = activeCurriculumPdfAssetId
+        val officialBookmark =
+          officialAssetId?.let { assetId ->
+            curriculumProgress.pdfBookmarks[assetId]?.let { bm ->
+              val notesObj = org.json.JSONObject()
+              bm.pageNotes.forEach { (p, note) -> notesObj.put(p.toString(), note) }
+              com.example.data.PdfBookmarkEntity(
+                fileId = readingFile.id,
+                lastPage = bm.lastPage,
+                bookmarkedPagesCsv = bm.bookmarkedPages.sorted().joinToString(","),
+                pageNotesJson = notesObj.toString(),
+                updatedAt = bm.updatedAtMillis,
+              )
+            }
+          }
         PdfReaderScreen(
           file = readingFile,
           subjectName = subjName,
-          bookmark = bookmark,
+          bookmark = if (officialAssetId != null) officialBookmark else roomBookmark,
           pageAiState = pageAiState,
-          onSaveBookmark = viewModel::savePdfBookmark,
+          allowBookmarksOverride = officialAssetId != null,
+          onSaveBookmark = { updated ->
+            if (officialAssetId != null) {
+              val pages =
+                updated.bookmarkedPagesCsv
+                  .split(",")
+                  .mapNotNull { it.trim().toIntOrNull() }
+                  .toSet()
+              val notesMap = mutableMapOf<Int, String>()
+              runCatching {
+                val obj = org.json.JSONObject(updated.pageNotesJson)
+                val keys = obj.keys()
+                while (keys.hasNext()) {
+                  val k = keys.next()
+                  val page = k.toIntOrNull() ?: continue
+                  val text = obj.optString(k, "").trim()
+                  if (text.isNotEmpty()) notesMap[page] = text
+                }
+              }
+              scope.launch {
+                com.example.curriculum.CurriculumProgressStore.savePdfBookmark(
+                  context = context,
+                  assetId = officialAssetId,
+                  lastPage = updated.lastPage,
+                  bookmarkedPages = pages,
+                  pageNotes = notesMap,
+                )
+              }
+            } else {
+              viewModel.savePdfBookmark(updated)
+            }
+          },
           onExplainPageBitmap = { pageNum, bmp, q ->
             viewModel.explainPdfPageBitmap(subjName, readingFile.title, pageNum, bmp, q)
           },
           onResetPageAi = viewModel::resetPageAi,
-          onBack = {
-            if (returnToPdfLibraryAfterReader) {
-              returnToPdfLibraryAfterReader = false
-              viewModel.openOverlay(AppOverlayRoute.PDF_LIBRARY)
-            } else {
-              viewModel.closePdfReader()
-            }
-          },
+          onBack = viewModel::closePdfReader,
           onAskTutorOnPage = { file, pageNumber ->
-            viewModel.closePdfReader()
             viewModel.selectTab(BottomTab.TUTOR)
             viewModel.askTutorChat(
               context = context,
@@ -380,6 +417,7 @@ fun DuroosyApp(
         SubjectVideosScreen(
           subjects = uiState.subjects,
           initialSubjectId = videosSubjectId,
+          initialSearchQuery = uiState.videosSearchQuery,
           youtubeState = youtubeState,
           onBack = viewModel::closeSubjectVideos,
           onFetchChannelVideos = viewModel::fetchCuratedChannelVideos,
@@ -461,12 +499,10 @@ fun DuroosyApp(
       targetRoute == "CURRICULUM_BROWSER" -> {
         CurriculumBrowserScreen(
           onOpenLesson = { lessonId ->
-            activeCurriculumLessonId = lessonId
-            viewModel.openOverlay(AppOverlayRoute.LESSON_STUDY)
+            viewModel.openCurriculumLesson(lessonId, returnRoute = AppOverlayRoute.CURRICULUM_BROWSER)
           },
           onOpenPdfLibrary = { subjId ->
-            activePdfSubjectFilter = subjId
-            viewModel.openOverlay(AppOverlayRoute.PDF_LIBRARY)
+            viewModel.openPdfLibrary(subjId, returnRoute = AppOverlayRoute.CURRICULUM_BROWSER)
           },
           onBack = viewModel::closeOverlay,
         )
@@ -474,7 +510,7 @@ fun DuroosyApp(
 
       targetRoute.startsWith("PDF_LIBRARY_") -> {
         PdfLibraryScreen(
-          initialSubjectId = activePdfSubjectFilter,
+          initialSubjectId = uiState.activePdfSubjectFilter,
           onOpenDownloadedPdf = { asset, localPath, sizeBytes ->
             val transientId = -((asset.assetId.hashCode().toLong().absoluteValue) + 1L)
             val entity =
@@ -487,29 +523,31 @@ fun DuroosyApp(
                 sizeBytes = sizeBytes,
                 sourceType = "OFFICIAL_CURRICULUM_PDF",
               )
-            returnToPdfLibraryAfterReader = true
-            viewModel.openPdfReader(entity)
+            viewModel.openOfficialCurriculumPdf(asset.assetId, entity)
           },
-          onBack = {
-            activePdfSubjectFilter = null
-            viewModel.closeOverlay()
-          },
+          onBack = viewModel::navigateBackFromPdfLibrary,
         )
       }
 
-      targetRoute.startsWith("LESSON_STUDY_") && activeCurriculumLessonId != null -> {
+      targetRoute.startsWith("LESSON_STUDY_") && uiState.activeCurriculumLessonId != null -> {
         LessonStudyScreen(
-          lessonId = activeCurriculumLessonId!!,
-          onNavigateToLesson = { nextId -> activeCurriculumLessonId = nextId },
+          lessonId = requireNotNull(uiState.activeCurriculumLessonId),
+          onNavigateToLesson = { nextId -> viewModel.openCurriculumLesson(nextId, returnRoute = AppOverlayRoute.CURRICULUM_BROWSER) },
           onOpenPdfLibrary = { subjId ->
-            activePdfSubjectFilter = subjId
-            viewModel.openOverlay(AppOverlayRoute.PDF_LIBRARY)
+            viewModel.openPdfLibrary(subjId, returnRoute = AppOverlayRoute.LESSON_STUDY)
           },
-          onOpenInAppVideoSearch = { _ ->
-            val firstSid = uiState.subjects.firstOrNull()?.subject?.id ?: 0L
-            viewModel.openSubjectVideos(firstSid)
+          onOpenInAppVideoSearch = { query ->
+            val matchedSubject =
+              uiState.subjects.firstOrNull { g ->
+                query.contains(g.subject.name, ignoreCase = true) ||
+                  g.subject.name.contains(query.take(6), ignoreCase = true)
+              } ?: uiState.subjects.firstOrNull()
+            viewModel.openSubjectVideos(matchedSubject?.subject?.id ?: 0L, initialQuery = query)
           },
-          onBack = { viewModel.openOverlay(AppOverlayRoute.CURRICULUM_BROWSER) },
+          onAskDorry = { subjectTitle, lessonTitle, summaryHint ->
+            viewModel.askDorryAboutLesson(context, subjectTitle, lessonTitle, summaryHint)
+          },
+          onBack = viewModel::navigateBackFromCurriculumLesson,
         )
       }
 

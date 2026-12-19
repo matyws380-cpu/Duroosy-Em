@@ -17,12 +17,13 @@ import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import com.example.curriculum.CurriculumProgressStore
 import org.json.JSONArray
 import org.json.JSONObject
 
 object BackupManager {
 
-  const val BACKUP_FORMAT_VERSION = 4
+  const val BACKUP_FORMAT_VERSION = 5
   private const val ENTRY_MANIFEST = "manifest.json"
   private const val ENTRY_DATA_JSON = "backup.json"
   private const val HANDOUTS_PREFIX = "handouts/"
@@ -85,6 +86,7 @@ object BackupManager {
   suspend fun exportBackupToJson(
     database: DuroosyDatabase,
     preferencesRepository: StudyPreferencesRepository,
+    curriculumProgressJson: String? = null,
   ): String =
     withContext(Dispatchers.IO) {
       val subjects = database.subjectDao().getAllSubjectsSnapshot()
@@ -107,6 +109,9 @@ object BackupManager {
       root.put("version", BACKUP_FORMAT_VERSION)
       root.put("appVersion", "5.0")
       root.put("exportedAt", System.currentTimeMillis())
+      if (!curriculumProgressJson.isNullOrBlank()) {
+        runCatching { root.put("curriculumProgress", JSONObject(curriculumProgressJson)) }
+      }
 
       val prefsObj =
         JSONObject().apply {
@@ -437,7 +442,14 @@ object BackupManager {
     preferencesRepository: StudyPreferencesRepository,
   ) =
     withContext(Dispatchers.IO) {
-      val jsonBytes = exportBackupToJson(database, preferencesRepository).toByteArray(Charsets.UTF_8)
+      CurriculumProgressStore.load(context.applicationContext)
+      val curriculumJson = CurriculumProgressStore.exportJson()
+      val jsonBytes =
+        exportBackupToJson(
+          database = database,
+          preferencesRepository = preferencesRepository,
+          curriculumProgressJson = curriculumJson,
+        ).toByteArray(Charsets.UTF_8)
       val checksums = JSONObject()
       checksums.put(ENTRY_DATA_JSON, sha256Hex(jsonBytes))
 
@@ -490,7 +502,13 @@ object BackupManager {
       val wantsJson = uri.toString().endsWith(".json", ignoreCase = true)
       context.contentResolver.openOutputStream(uri)?.use { stream ->
         if (wantsJson) {
-          val json = exportBackupToJson(database, preferencesRepository)
+          CurriculumProgressStore.load(context.applicationContext)
+          val json =
+            exportBackupToJson(
+              database = database,
+              preferencesRepository = preferencesRepository,
+              curriculumProgressJson = CurriculumProgressStore.exportJson(),
+            )
           stream.write(json.toByteArray(Charsets.UTF_8))
         } else {
           exportBundleToZipStream(context, stream, database, preferencesRepository)
@@ -504,6 +522,7 @@ object BackupManager {
     preferencesRepository: StudyPreferencesRepository,
     handoutsBaseDir: File? = null,
     restoredHandoutFiles: Map<String, File> = emptyMap(),
+    onRestoreCurriculumProgress: (suspend (String) -> Unit)? = null,
   ): RestoreSummary =
     withContext(Dispatchers.IO) {
       val root = JSONObject(json)
@@ -933,6 +952,14 @@ object BackupManager {
         }
       }
 
+      root.optJSONObject("curriculumProgress")?.let { cp ->
+        onRestoreCurriculumProgress?.invoke(cp.toString())
+      }
+
+      root.optJSONObject("curriculumProgress")?.let { cp ->
+        onRestoreCurriculumProgress?.invoke(cp.toString())
+      }
+
       RestoreSummary(
         subjectsCount = restoredSubjects,
         lessonsCount = restoredLessons,
@@ -1050,6 +1077,9 @@ object BackupManager {
           preferencesRepository = preferencesRepository,
           handoutsBaseDir = handoutsDir,
           restoredHandoutFiles = extractedFiles,
+          onRestoreCurriculumProgress = { cpJson ->
+            runCatching { CurriculumProgressStore.importJson(context.applicationContext, cpJson) }
+          },
         )
       } finally {
         runCatching { stagingDir.deleteRecursively() }
@@ -1077,7 +1107,14 @@ object BackupManager {
         val json =
           context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
             ?: error("تعذر قراءة ملف النسخة الاحتياطية")
-        restoreFromJson(json, database, preferencesRepository)
+        restoreFromJson(
+          json = json,
+          database = database,
+          preferencesRepository = preferencesRepository,
+          onRestoreCurriculumProgress = { cpJson ->
+            runCatching { CurriculumProgressStore.importJson(context.applicationContext, cpJson) }
+          },
+        )
       }
     }
 }

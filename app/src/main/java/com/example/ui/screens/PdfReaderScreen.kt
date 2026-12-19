@@ -109,6 +109,7 @@ fun PdfReaderScreen(
   onResetPageAi: () -> Unit = {},
   onBack: () -> Unit,
   onAskTutorOnPage: ((file: SubjectFileEntity, pageNumber1Based: Int) -> Unit)? = null,
+  allowBookmarksOverride: Boolean = false,
 ) {
   BackHandler(onBack = onBack)
 
@@ -124,7 +125,7 @@ fun PdfReaderScreen(
   var showAiSheet by remember { mutableStateOf(false) }
   var nightMode by remember { mutableStateOf(false) }
   var fullscreen by remember { mutableStateOf(false) }
-  val canBookmark = file.id > 0L
+  val canBookmark = file.id > 0L || allowBookmarksOverride
 
   val nightInvertFilter =
     remember {

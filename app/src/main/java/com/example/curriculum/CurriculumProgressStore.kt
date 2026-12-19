@@ -126,6 +126,36 @@ object CurriculumProgressStore {
     }
   }
 
+  suspend fun setNightReadingMode(context: Context, enabled: Boolean) {
+    updateAndPersist(context) { cur ->
+      cur.copy(nightReadingMode = enabled)
+    }
+  }
+
+  suspend fun savePdfBookmark(
+    context: Context,
+    assetId: String,
+    lastPage: Int,
+    bookmarkedPages: Set<Int>,
+    pageNotes: Map<Int, String>,
+  ) {
+    if (assetId.isBlank()) return
+    updateAndPersist(context) { cur ->
+      val bookmark =
+        CurriculumPdfBookmark(
+          assetId = assetId,
+          lastPage = lastPage.coerceAtLeast(0),
+          bookmarkedPages = bookmarkedPages.filter { it >= 0 }.toSet(),
+          pageNotes = pageNotes.filter { it.key >= 0 && it.value.isNotBlank() },
+          updatedAtMillis = System.currentTimeMillis(),
+        )
+      cur.copy(
+        pdfBookmarks = cur.pdfBookmarks + (assetId to bookmark),
+        lastSyncedMillis = System.currentTimeMillis(),
+      )
+    }
+  }
+
   suspend fun saveLessonScrollPosition(context: Context, lessonId: String, itemIndex: Int) {
     if (lessonId.isBlank() || itemIndex < 0) return
     updateAndPersist(context) { cur ->
@@ -145,6 +175,30 @@ object CurriculumProgressStore {
   suspend fun recordLastOpenedLesson(context: Context, lessonId: String) {
     updateAndPersist(context) { cur ->
       cur.copy(lastOpenedLessonId = lessonId)
+    }
+  }
+
+  fun exportJson(): String = encode(_progress.value)
+
+  suspend fun importJson(context: Context, rawJson: String) {
+    val parsed = decode(rawJson)
+    _progress.value = parsed
+    loaded = true
+    withContext(Dispatchers.IO) {
+      runCatching {
+        val target = progressFile(context)
+        val tmp = File(target.parentFile, "$FILE_NAME.tmp")
+        tmp.writeText(encode(parsed), Charsets.UTF_8)
+        tmp.renameTo(target)
+      }
+    }
+  }
+
+  suspend fun clearAll(context: Context) {
+    _progress.value = StudentCurriculumProgress()
+    loaded = true
+    withContext(Dispatchers.IO) {
+      runCatching { File(context.applicationContext.filesDir, DIR_NAME).deleteRecursively() }
     }
   }
 
@@ -211,6 +265,23 @@ object CurriculumProgressStore {
     state.lessonScrollPositions.forEach { (k, v) -> scrollObj.put(k, v) }
     root.put("lessonScrollPositions", scrollObj)
 
+    val pdfBookmarksObj = JSONObject()
+    state.pdfBookmarks.forEach { (assetId, bm) ->
+      val pagesArr = JSONArray()
+      bm.bookmarkedPages.sorted().forEach { pagesArr.put(it) }
+      val notesObj = JSONObject()
+      bm.pageNotes.forEach { (p, note) -> notesObj.put(p.toString(), note) }
+      pdfBookmarksObj.put(
+        assetId,
+        JSONObject()
+          .put("lastPage", bm.lastPage)
+          .put("bookmarkedPages", pagesArr)
+          .put("pageNotes", notesObj)
+          .put("updatedAtMillis", bm.updatedAtMillis),
+      )
+    }
+    root.put("pdfBookmarks", pdfBookmarksObj)
+
     val weakArr = JSONArray()
     state.weakQuestionIds.forEach { weakArr.put(it) }
     root.put("weakQuestionIds", weakArr)
@@ -220,6 +291,7 @@ object CurriculumProgressStore {
     root.put("bookmarkedLessonIds", bookmarkArr)
 
     root.put("readingFontScale", state.readingFontScale.toDouble())
+    root.put("nightReadingMode", state.nightReadingMode)
 
     return root.toString()
   }
@@ -272,6 +344,43 @@ object CurriculumProgressStore {
       }
     }
 
+    val pdfBookmarks = mutableMapOf<String, CurriculumPdfBookmark>()
+    val pdfBmObj = root.optJSONObject("pdfBookmarks")
+    if (pdfBmObj != null) {
+      val keys = pdfBmObj.keys()
+      while (keys.hasNext()) {
+        val assetId = keys.next()
+        val item = pdfBmObj.optJSONObject(assetId) ?: continue
+        val pages = mutableSetOf<Int>()
+        val pagesArr = item.optJSONArray("bookmarkedPages")
+        if (pagesArr != null) {
+          for (i in 0 until pagesArr.length()) {
+            val p = pagesArr.optInt(i, -1)
+            if (p >= 0) pages.add(p)
+          }
+        }
+        val notes = mutableMapOf<Int, String>()
+        val notesObj = item.optJSONObject("pageNotes")
+        if (notesObj != null) {
+          val nKeys = notesObj.keys()
+          while (nKeys.hasNext()) {
+            val nk = nKeys.next()
+            val page = nk.toIntOrNull() ?: continue
+            val text = notesObj.optString(nk, "").trim()
+            if (page >= 0 && text.isNotEmpty()) notes[page] = text
+          }
+        }
+        pdfBookmarks[assetId] =
+          CurriculumPdfBookmark(
+            assetId = assetId,
+            lastPage = item.optInt("lastPage", 0).coerceAtLeast(0),
+            bookmarkedPages = pages,
+            pageNotes = notes,
+            updatedAtMillis = item.optLong("updatedAtMillis", 0L),
+          )
+      }
+    }
+
     val weak = mutableSetOf<String>()
     val weakArr = root.optJSONArray("weakQuestionIds")
     if (weakArr != null) {
@@ -291,6 +400,7 @@ object CurriculumProgressStore {
     }
 
     val fontScale = root.optDouble("readingFontScale", 1.0).toFloat().coerceIn(0.85f, 1.35f)
+    val nightMode = root.optBoolean("nightReadingMode", false)
 
     return StudentCurriculumProgress(
       selectedTrack = track,
@@ -300,7 +410,9 @@ object CurriculumProgressStore {
       weakQuestionIds = weak,
       bookmarkedLessonIds = bookmarks,
       readingFontScale = fontScale,
+      nightReadingMode = nightMode,
       lessonScrollPositions = scrollPositions,
+      pdfBookmarks = pdfBookmarks,
       lastOpenedLessonId = lastOpened,
       lastSyncedMillis = lastSynced,
     )

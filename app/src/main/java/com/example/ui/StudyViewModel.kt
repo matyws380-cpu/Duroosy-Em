@@ -15,6 +15,9 @@ import com.example.ai.ExtractedStudyPack
 import com.example.ai.GeneratedQuizQuestion
 import com.example.ai.QuizDifficultyAr
 import com.example.ai.TutorHistoryTurn
+import com.example.curriculum.CurriculumProgressStore
+import com.example.curriculum.LessonStudyStatus
+import com.example.curriculum.StudentCurriculumProgress
 import com.example.data.AiTutorLevel
 import com.example.data.AppLanguage
 import com.example.data.AppNotificationEntity
@@ -73,7 +76,14 @@ private data class NavAndFilterState(
   val activeTab: BottomTab = BottomTab.HOME,
   val overlayRoute: AppOverlayRoute = AppOverlayRoute.NONE,
   val readingFile: SubjectFileEntity? = null,
+  val activeCurriculumPdfAssetId: String? = null,
+  val returnToPdfLibraryAfterReader: Boolean = false,
+  val pdfLibraryReturnRoute: AppOverlayRoute = AppOverlayRoute.NONE,
+  val lessonReturnRoute: AppOverlayRoute = AppOverlayRoute.CURRICULUM_BROWSER,
+  val activeCurriculumLessonId: String? = null,
+  val activePdfSubjectFilter: String? = null,
   val videosSubjectId: Long? = null,
+  val videosSearchQuery: String = "",
   val selectedSubjectId: Long? = null,
   val flashcardsSubjectId: Long? = null,
   val assistantSubjectId: Long? = null,
@@ -121,6 +131,7 @@ private data class LiveSessionBundle(
   val streamingTutor: LiveTutorStream?,
   val isTutorReplying: Boolean,
   val tutorErrorMessage: String?,
+  val curriculumProgress: StudentCurriculumProgress = StudentCurriculumProgress(),
 )
 
 class StudyViewModel(
@@ -164,6 +175,9 @@ class StudyViewModel(
   val pageAiState: StateFlow<PageAiExplanationState> = aiCoordinator.pageAiState
 
   init {
+    if (appContext != null) {
+      viewModelScope.launch { CurriculumProgressStore.load(appContext.applicationContext) }
+    }
     viewModelScope.launch {
       combine(preferencesRepository.preferences, repository.allLessonsWithSubjects) { prefs, lessons ->
         prefs to lessons
@@ -207,13 +221,18 @@ class StudyViewModel(
 
   private val liveBundle =
     combine(
-      focusController.focusState,
-      aiCoordinator.aiState,
-      aiCoordinator.streamingTutor,
-      aiCoordinator.isTutorReplying,
-      aiCoordinator.tutorErrorMessage,
-    ) { focus, ai, streaming, replying, errorMsg ->
-      LiveSessionBundle(focus, ai, streaming, replying, errorMsg)
+      combine(
+        focusController.focusState,
+        aiCoordinator.aiState,
+        aiCoordinator.streamingTutor,
+        aiCoordinator.isTutorReplying,
+        aiCoordinator.tutorErrorMessage,
+      ) { focus, ai, streaming, replying, errorMsg ->
+        LiveSessionBundle(focus, ai, streaming, replying, errorMsg)
+      },
+      CurriculumProgressStore.progress,
+    ) { session, curriculumProgress ->
+      session.copy(curriculumProgress = curriculumProgress)
     }
 
   val uiState: StateFlow<StudyUiState> =
@@ -257,6 +276,14 @@ class StudyViewModel(
           overlayRoute = nav.overlayRoute,
           readingFile = nav.readingFile,
           videosSubjectId = nav.videosSubjectId,
+          videosSearchQuery = nav.videosSearchQuery,
+          activeCurriculumLessonId = nav.activeCurriculumLessonId,
+          activePdfSubjectFilter = nav.activePdfSubjectFilter,
+          lastOpenedCurriculumLessonId = live.curriculumProgress.lastOpenedLessonId,
+          curriculumCompletedLessonsCount =
+            live.curriculumProgress.lessons.values.count { it.status == LessonStudyStatus.COMPLETED },
+          curriculumQuizAttemptsCount =
+            live.curriculumProgress.lessons.values.sumOf { it.attemptsCount },
           selectedSubjectId = nav.selectedSubjectId,
           flashcardsSubjectId = nav.flashcardsSubjectId,
           assistantSubjectId = nav.assistantSubjectId,
@@ -325,30 +352,130 @@ class StudyViewModel(
     }
   }
 
+  val activeCurriculumPdfAssetId: StateFlow<String?> =
+    MutableStateFlow<String?>(null).also { stateFlow ->
+      viewModelScope.launch {
+        navAndFilter.collect { stateFlow.value = it.activeCurriculumPdfAssetId }
+      }
+    }
+
   fun openPdfReader(file: SubjectFileEntity) {
     aiCoordinator.resetPageAi()
-    navAndFilter.update { it.copy(overlayRoute = AppOverlayRoute.PDF_READER, readingFile = file) }
+    navAndFilter.update {
+      it.copy(
+        overlayRoute = AppOverlayRoute.PDF_READER,
+        readingFile = file,
+        activeCurriculumPdfAssetId = null,
+        returnToPdfLibraryAfterReader = false,
+      )
+    }
+  }
+
+  fun openOfficialCurriculumPdf(assetId: String, file: SubjectFileEntity) {
+    aiCoordinator.resetPageAi()
+    navAndFilter.update {
+      it.copy(
+        overlayRoute = AppOverlayRoute.PDF_READER,
+        readingFile = file,
+        activeCurriculumPdfAssetId = assetId,
+        returnToPdfLibraryAfterReader = true,
+      )
+    }
   }
 
   fun closePdfReader() {
     aiCoordinator.resetPageAi()
     navAndFilter.update {
+      val backToLibrary = it.returnToPdfLibraryAfterReader
       it.copy(
         overlayRoute =
-          if (it.assistantSubjectId != null) AppOverlayRoute.NONE else AppOverlayRoute.GLOBAL_AI_LIBRARY,
+          when {
+            backToLibrary -> AppOverlayRoute.PDF_LIBRARY
+            it.assistantSubjectId != null -> AppOverlayRoute.NONE
+            else -> AppOverlayRoute.GLOBAL_AI_LIBRARY
+          },
         readingFile = null,
+        activeCurriculumPdfAssetId = null,
+        returnToPdfLibraryAfterReader = false,
       )
     }
   }
 
-  fun openSubjectVideos(subjectId: Long) {
+  fun openCurriculumLesson(lessonId: String, returnRoute: AppOverlayRoute = AppOverlayRoute.CURRICULUM_BROWSER) {
+    navAndFilter.update {
+      it.copy(
+        overlayRoute = AppOverlayRoute.LESSON_STUDY,
+        activeCurriculumLessonId = lessonId,
+        lessonReturnRoute = returnRoute,
+      )
+    }
+  }
+
+  fun navigateBackFromCurriculumLesson() {
+    navAndFilter.update {
+      val target = it.lessonReturnRoute
+      it.copy(
+        overlayRoute = if (target == AppOverlayRoute.LESSON_STUDY) AppOverlayRoute.CURRICULUM_BROWSER else target,
+        activeCurriculumLessonId = if (target == AppOverlayRoute.NONE) null else it.activeCurriculumLessonId,
+      )
+    }
+  }
+
+  fun openPdfLibrary(subjectId: String?, returnRoute: AppOverlayRoute = AppOverlayRoute.NONE) {
+    navAndFilter.update {
+      it.copy(
+        overlayRoute = AppOverlayRoute.PDF_LIBRARY,
+        activePdfSubjectFilter = subjectId,
+        pdfLibraryReturnRoute = returnRoute,
+      )
+    }
+  }
+
+  fun navigateBackFromPdfLibrary() {
+    navAndFilter.update {
+      val target = it.pdfLibraryReturnRoute
+      it.copy(
+        overlayRoute = target,
+        activePdfSubjectFilter = null,
+        pdfLibraryReturnRoute = AppOverlayRoute.NONE,
+      )
+    }
+  }
+
+  fun openSubjectVideos(subjectId: Long, initialQuery: String = "") {
     examCoordinator.resetYouTubeImport()
-    navAndFilter.update { it.copy(overlayRoute = AppOverlayRoute.SUBJECT_VIDEOS, videosSubjectId = subjectId) }
+    navAndFilter.update {
+      it.copy(
+        overlayRoute = AppOverlayRoute.SUBJECT_VIDEOS,
+        videosSubjectId = subjectId,
+        videosSearchQuery = initialQuery,
+      )
+    }
   }
 
   fun closeSubjectVideos() {
     examCoordinator.resetYouTubeImport()
-    navAndFilter.update { it.copy(overlayRoute = AppOverlayRoute.NONE, videosSubjectId = null) }
+    navAndFilter.update {
+      val returnToLesson = it.activeCurriculumLessonId != null && it.videosSearchQuery.isNotBlank()
+      it.copy(
+        overlayRoute = if (returnToLesson) AppOverlayRoute.LESSON_STUDY else AppOverlayRoute.NONE,
+        videosSubjectId = null,
+        videosSearchQuery = "",
+      )
+    }
+  }
+
+  fun askDorryAboutLesson(context: Context, subjectTitle: String, lessonTitle: String, summaryHint: String) {
+    val prompt =
+      buildString {
+        append("اشرح لي درس «").append(lessonTitle).append("» من مادة ").append(subjectTitle)
+        append(" بأسلوب بسيط ومنظم مع مثال محلول وسؤالين للتدريب.")
+        if (summaryHint.isNotBlank()) {
+          append("\nملخص سريع للدرس: ").append(summaryHint.take(400))
+        }
+      }
+    selectTab(BottomTab.TUTOR)
+    askTutorChat(context = context, subjectName = subjectTitle, question = prompt, file = null)
   }
 
   fun openSubject(subjectId: Long) {

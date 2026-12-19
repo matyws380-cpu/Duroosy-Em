@@ -665,31 +665,23 @@ fun SettingsAndProfileScreen(
           item {
             GlowingGlassCard {
               SettingsCardHeader(
-                title = "المنهج والدولة والشعبة",
+                title = "النظام الدراسي والشعبة",
                 icon = Icons.Filled.School,
                 accent = CosmicGold,
               )
               Spacer(Modifier.height(10.dp))
-              Text("الدولة:", style = MaterialTheme.typography.labelMedium)
-              FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                EducationCountry.entries.forEach { country ->
-                  FilterChip(
-                    selected = prefs.country == country,
-                    onClick = { onSetCurriculumRegion(country, prefs.studyStage) },
-                    label = { Text(country.labelAr) },
-                  )
-                }
-              }
-              Spacer(Modifier.height(8.dp))
-              Text("المرحلة:", style = MaterialTheme.typography.labelMedium)
-              FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                StudyStage.entries.forEach { stage ->
-                  FilterChip(
-                    selected = prefs.studyStage == stage,
-                    onClick = { onSetCurriculumRegion(prefs.country, stage) },
-                    label = { Text(stage.labelAr) },
-                  )
-                }
+              Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                modifier = Modifier.fillMaxWidth(),
+              ) {
+                Text(
+                  text = "الصف الثاني الثانوي — نظام البكالوريا المصرية (2026–2027)",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                  color = MaterialTheme.colorScheme.onPrimaryContainer,
+                  modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                )
               }
               Spacer(Modifier.height(10.dp))
               OutlinedButton(onClick = onOpenTrackSelector, modifier = Modifier.fillMaxWidth()) {

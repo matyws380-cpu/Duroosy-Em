@@ -148,7 +148,7 @@ class DuroosyV5Test {
         preferencesRepository = prefs,
       )
 
-    assertEquals(4, summary.formatVersion)
+    assertEquals(BackupManager.BACKUP_FORMAT_VERSION, summary.formatVersion)
     assertEquals(1, summary.subjectsCount)
     assertEquals(1, summary.lessonsCount)
     assertEquals(1, summary.flashcardsCount)
