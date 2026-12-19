@@ -1,0 +1,25 @@
+{
+  "_comment": "Template schema only. Do NOT put fake URLs or hashes in production. This file is automatically overwritten by .github/workflows/duroosy-release.yml when publishing a GitHub Release tag (e.g. v5.0).",
+  "versionName": "5.0",
+  "versionCode": 5,
+  "apkUrl": "",
+  "sha256": "",
+  "sizeBytes": 0,
+  "minSupportedVersionCode": 1,
+  "forceUpdate": false,
+  "releaseDate": "2026-12-18",
+  "changelogAr": [
+    "هوية بصرية جديدة بالكامل مع شخصية دُرّي (10 تعبيرات) وأيقونة تطبيق جديدة",
+    "دُرّي AI بذاكرة محادثة متعددة الأدوار، 8 أساليب شرح، إدخال صوتي وقراءة صوتية",
+    "نسخ احتياطي v4 بصيغة ZIP يشمل ملفات PDF وفحص SHA-256 مع دعم النسخ القديمة",
+    "أدوات جديدة: مساعد الحفظ، تدبر وفهم، وبنك الأسئلة المجمّع",
+    "نظام تحقق وتحديث تلقائي عبر GitHub Releases"
+  ],
+  "changelogEn": [
+    "Redesigned visual identity with 10-expression Dorry mascot and new launcher icon",
+    "Dorry AI with multi-turn memory, 8 explanation styles, voice input and TTS",
+    "Backup v4 ZIP bundle including PDFs and SHA-256 verification with legacy JSON support",
+    "New study tools: Memorization Helper, Reflections, and personal Question Bank",
+    "Automated GitHub Releases updater with SHA-256 verification"
+  ]
+}

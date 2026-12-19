@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-19",
+  "owner": "DUROOSY",
+  "note": "Mirrored in-app copy of root image_assets_manifest.json.",
+  "assets": [
+    {"imageId": "subj_cover_arabic", "subjectId": "arabic", "drawable": "img_subj_arabic", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_english", "subjectId": "english", "drawable": "img_subj_english", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_history", "subjectId": "history", "drawable": "img_subj_history", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_physics", "subjectId": "physics", "drawable": "img_subj_physics", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_mathematics", "subjectId": "mathematics", "drawable": "img_subj_mathematics", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_chemistry", "subjectId": "chemistry", "drawable": "img_subj_chemistry", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_programming", "subjectId": "programming_ai", "drawable": "img_subj_programming", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_accounting", "subjectId": "accounting", "drawable": "img_subj_accounting", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_business", "subjectId": "business_admin", "drawable": "img_subj_business", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_psychology", "subjectId": "psychology", "drawable": "img_subj_psychology", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_second_lang", "subjectId": "second_language", "drawable": "img_subj_second_lang", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_financial", "subjectId": "financial_literacy", "drawable": "img_subj_financial", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "subj_cover_pe", "subjectId": "physical_education", "drawable": "img_subj_pe", "usage": "subject_cover", "sourceType": "generated_by_duroosy"},
+    {"imageId": "app_hero_study", "subjectId": null, "drawable": "img_study_hero", "usage": "hero_banner", "sourceType": "bundled_existing_duroosy"},
+    {"imageId": "app_ai_assistant", "subjectId": null, "drawable": "img_ai_assistant", "usage": "ai_tutor", "sourceType": "bundled_existing_duroosy"},
+    {"imageId": "app_dorry_mascot", "subjectId": null, "drawable": "img_dorry_mascot", "usage": "mascot", "sourceType": "bundled_existing_duroosy"},
+    {"imageId": "app_empty_backlog", "subjectId": null, "drawable": "img_empty_backlog", "usage": "empty_state", "sourceType": "bundled_existing_duroosy"}
+  ]
+}

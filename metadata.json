@@ -1,0 +1,6 @@
+{
+  "name": "دروسي",
+  "description": "تطبيق ذكي لتنظيم المواد الدراسية ومتابعة الدروس المنجزة والمتراكمة بسهولة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

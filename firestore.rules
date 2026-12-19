@@ -1,0 +1,346 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        ('email' in request.auth.token &&
+          request.auth.token.email == 'matyws380@gmail.com' &&
+          request.auth.token.get('email_verified', false) == true)
+      );
+    }
+
+    function isValidTimestamp(val) {
+      return val is timestamp && val <= request.time;
+    }
+
+    function isValidStatus(status) {
+      return status in ['NEW', 'REVIEWING', 'PLANNED', 'IN_PROGRESS', 'DONE', 'WONT_FIX'];
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isOptionalString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidRating(data, userId) {
+      return data.keys().hasAll([
+          'authorUid', 'authorDisplayName', 'stars', 'section', 'comment', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'authorUid', 'authorDisplayName', 'stars', 'section', 'comment', 'createdAt', 'updatedAt'
+        ]) &&
+        data.authorUid is string && data.authorUid == userId &&
+        isNonEmptyString(data.authorDisplayName, 60) &&
+        data.stars is int && data.stars >= 1 && data.stars <= 5 &&
+        isOptionalString(data.section, 40) &&
+        isOptionalString(data.comment, 600) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidOpinion(data, uid) {
+      return data.keys().hasAll([
+          'authorUid', 'authorDisplayName', 'likedText', 'dislikedText', 'improvementText',
+          'section', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'authorUid', 'authorDisplayName', 'likedText', 'dislikedText', 'improvementText',
+          'section', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.authorUid is string && data.authorUid == uid &&
+        isNonEmptyString(data.authorDisplayName, 60) &&
+        isOptionalString(data.likedText, 600) &&
+        isOptionalString(data.dislikedText, 600) &&
+        isOptionalString(data.improvementText, 600) &&
+        (data.likedText.size() > 0 || data.dislikedText.size() > 0 || data.improvementText.size() > 0) &&
+        isOptionalString(data.section, 40) &&
+        data.likesCount is int && data.likesCount == 0 &&
+        data.commentsCount is int && data.commentsCount == 0 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSuggestion(data, uid) {
+      return data.keys().hasAll([
+          'authorUid', 'authorDisplayName', 'title', 'description', 'section',
+          'votesCount', 'status', 'adminReply', 'mergedIntoId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'authorUid', 'authorDisplayName', 'title', 'description', 'section',
+          'votesCount', 'status', 'adminReply', 'mergedIntoId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.authorUid is string && data.authorUid == uid &&
+        isNonEmptyString(data.authorDisplayName, 60) &&
+        isNonEmptyString(data.title, 120) &&
+        isNonEmptyString(data.description, 1200) &&
+        isOptionalString(data.section, 40) &&
+        data.votesCount is int && data.votesCount == 0 &&
+        data.status == 'NEW' &&
+        data.adminReply == '' &&
+        data.mergedIntoId == '' &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBugReport(data, uid) {
+      return data.keys().hasAll([
+          'authorUid', 'referenceCode', 'category', 'description', 'appVersion',
+          'deviceModel', 'androidVersion', 'attachmentNote', 'status', 'adminReply',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'authorUid', 'referenceCode', 'category', 'description', 'appVersion',
+          'deviceModel', 'androidVersion', 'attachmentNote', 'status', 'adminReply',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.authorUid is string && data.authorUid == uid &&
+        isNonEmptyString(data.referenceCode, 32) &&
+        isNonEmptyString(data.category, 60) &&
+        isNonEmptyString(data.description, 1500) &&
+        isOptionalString(data.appVersion, 32) &&
+        isOptionalString(data.deviceModel, 80) &&
+        isOptionalString(data.androidVersion, 32) &&
+        isOptionalString(data.attachmentNote, 200) &&
+        data.status == 'NEW' &&
+        data.adminReply == '' &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    // Admin allowlist (read own doc to verify admin status safely without listing others)
+    match /admins/{uid} {
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // App ratings: public read to signed-in users, 1 editable doc per account
+    match /app_ratings/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId) && isValidRating(request.resource.data, userId);
+      allow update: if isOwner(userId) &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['authorDisplayName', 'stars', 'section', 'comment', 'updatedAt']) &&
+        isValidRating(request.resource.data, userId) &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // Community opinions
+    match /community_opinions/{opinionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidOpinion(request.resource.data, request.auth.uid);
+      allow update: if isSignedIn() && (
+        // Owner can edit their own text fields
+        (resource.data.authorUid == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['likedText', 'dislikedText', 'improvementText', 'section', 'updatedAt']) &&
+          isOptionalString(request.resource.data.likedText, 600) &&
+          isOptionalString(request.resource.data.dislikedText, 600) &&
+          isOptionalString(request.resource.data.improvementText, 600) &&
+          (request.resource.data.likedText.size() > 0 ||
+            request.resource.data.dislikedText.size() > 0 ||
+            request.resource.data.improvementText.size() > 0) &&
+          isValidTimestamp(request.resource.data.updatedAt)) ||
+        // Any signed-in user may bump likesCount by exactly +/-1
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount']) &&
+          request.resource.data.likesCount is int &&
+          request.resource.data.likesCount >= 0 &&
+          (request.resource.data.likesCount == resource.data.likesCount + 1 ||
+            request.resource.data.likesCount == resource.data.likesCount - 1)) ||
+        // Any signed-in user may bump commentsCount by exactly +/-1
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['commentsCount']) &&
+          request.resource.data.commentsCount is int &&
+          request.resource.data.commentsCount >= 0 &&
+          (request.resource.data.commentsCount == resource.data.commentsCount + 1 ||
+            request.resource.data.commentsCount == resource.data.commentsCount - 1))
+      );
+      allow delete: if (isSignedIn() && resource.data.authorUid == request.auth.uid) || isAdmin();
+
+      match /likes/{userId} {
+        allow read: if isSignedIn();
+        allow create: if isOwner(userId) &&
+          request.resource.data.keys().hasAll(['userUid', 'createdAt']) &&
+          request.resource.data.keys().hasOnly(['userUid', 'createdAt']) &&
+          request.resource.data.userUid == userId &&
+          isValidTimestamp(request.resource.data.createdAt);
+        allow delete: if isOwner(userId) || isAdmin();
+        allow update: if false;
+      }
+
+      match /comments/{commentId} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn() &&
+          request.resource.data.keys().hasAll(['authorUid', 'authorDisplayName', 'text', 'createdAt']) &&
+          request.resource.data.keys().hasOnly(['authorUid', 'authorDisplayName', 'text', 'createdAt']) &&
+          request.resource.data.authorUid == request.auth.uid &&
+          isNonEmptyString(request.resource.data.authorDisplayName, 60) &&
+          isNonEmptyString(request.resource.data.text, 500) &&
+          isValidTimestamp(request.resource.data.createdAt);
+        allow delete: if (isSignedIn() && resource.data.authorUid == request.auth.uid) || isAdmin();
+        allow update: if false;
+      }
+    }
+
+    // Feature suggestions
+    match /feature_suggestions/{suggestionId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidSuggestion(request.resource.data, request.auth.uid);
+      allow update: if isSignedIn() && (
+        // Voting counter +/-1 by signed-in users
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votesCount']) &&
+          request.resource.data.votesCount is int &&
+          request.resource.data.votesCount >= 0 &&
+          (request.resource.data.votesCount == resource.data.votesCount + 1 ||
+            request.resource.data.votesCount == resource.data.votesCount - 1)) ||
+        // Author can edit title/description while still NEW
+        (resource.data.authorUid == request.auth.uid &&
+          resource.data.status == 'NEW' &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['title', 'description', 'section', 'updatedAt']) &&
+          isNonEmptyString(request.resource.data.title, 120) &&
+          isNonEmptyString(request.resource.data.description, 1200) &&
+          isOptionalString(request.resource.data.section, 40) &&
+          isValidTimestamp(request.resource.data.updatedAt)) ||
+        // Admin lifecycle updates, replies, and vote-preserving merges
+        (isAdmin() &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'adminReply', 'mergedIntoId', 'votesCount', 'updatedAt']) &&
+          isValidStatus(request.resource.data.status) &&
+          isOptionalString(request.resource.data.adminReply, 800) &&
+          isOptionalString(request.resource.data.mergedIntoId, 128) &&
+          request.resource.data.votesCount is int && request.resource.data.votesCount >= 0 &&
+          isValidTimestamp(request.resource.data.updatedAt))
+      );
+      allow delete: if (isSignedIn() && resource.data.authorUid == request.auth.uid && resource.data.status == 'NEW') || isAdmin();
+
+      match /votes/{userId} {
+        allow read: if isSignedIn();
+        allow create: if isOwner(userId) &&
+          request.resource.data.keys().hasAll(['userUid', 'createdAt']) &&
+          request.resource.data.keys().hasOnly(['userUid', 'createdAt']) &&
+          request.resource.data.userUid == userId &&
+          isValidTimestamp(request.resource.data.createdAt);
+        allow delete: if isOwner(userId) || isAdmin();
+        allow update: if false;
+      }
+    }
+
+    // Bug reports (private to reporter + admins)
+    match /bug_reports/{reportId} {
+      allow get: if isSignedIn() && (resource.data.authorUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.authorUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidBugReport(request.resource.data, request.auth.uid);
+      allow update: if isAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'adminReply', 'updatedAt']) &&
+        isValidStatus(request.resource.data.status) &&
+        isOptionalString(request.resource.data.adminReply, 800) &&
+        isValidTimestamp(request.resource.data.updatedAt);
+      allow delete: if isAdmin();
+    }
+
+    // Abuse reports (admin read, signed-in create)
+    match /content_reports/{reportId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn() &&
+        request.resource.data.keys().hasAll(['reporterUid', 'targetType', 'targetId', 'parentId', 'reason', 'createdAt']) &&
+        request.resource.data.keys().hasOnly(['reporterUid', 'targetType', 'targetId', 'parentId', 'reason', 'createdAt']) &&
+        request.resource.data.reporterUid == request.auth.uid &&
+        request.resource.data.targetType in ['OPINION', 'COMMENT', 'SUGGESTION'] &&
+        isNonEmptyString(request.resource.data.targetId, 128) &&
+        isOptionalString(request.resource.data.parentId, 128) &&
+        isNonEmptyString(request.resource.data.reason, 400) &&
+        isValidTimestamp(request.resource.data.createdAt);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Per-user status change notifications
+    match /user_notifications/{userId}/items/{notifId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAdmin() &&
+        request.resource.data.keys().hasAll(['title', 'message', 'status', 'read', 'createdAt']) &&
+        request.resource.data.keys().hasOnly(['title', 'message', 'status', 'read', 'createdAt']) &&
+        isNonEmptyString(request.resource.data.title, 120) &&
+        isNonEmptyString(request.resource.data.message, 400) &&
+        isValidStatus(request.resource.data.status) &&
+        request.resource.data.read == false &&
+        isValidTimestamp(request.resource.data.createdAt);
+      allow update: if isOwner(userId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']) &&
+        request.resource.data.read == true;
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // Read-only official curriculum CMS collections (admin-only writes)
+    match /curriculum_manifest/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /curriculum_lessons/{lessonId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /subjects/{subjectId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /learning_paths/{pathId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /video_resources/{videoId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /pdf_resources/{assetId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /quizzes/{quizId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /questions/{questionId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /image_assets/{imageId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /app_config/{configId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Default deny fallback
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

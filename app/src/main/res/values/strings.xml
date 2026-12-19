@@ -1,0 +1,97 @@
+<resources>
+    <string name="app_name">دروسي</string>
+    <string name="app_tagline">Duroosy 5.0 • رحلتك نحو التفوق تبدأ هنا</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_today">الجدول</string>
+    <string name="nav_backlog">المتراكم</string>
+    <string name="nav_tutor">المساعد</string>
+    <string name="nav_progress">الإحصائيات</string>
+
+    <string name="hero_title">نظّم مذاكرتك، وتفوّق بثقة</string>
+    <string name="hero_subtitle">دروسك، خطتك الذكية، وبطاقات المراجعة المتباعدة في مكان واحد</string>
+    <string name="total_done">مُنجز</string>
+    <string name="total_backlog">متراكم</string>
+    <string name="total_in_progress">جاري المذاكرة</string>
+
+    <string name="catch_up_section_title">ابدأ بدول دلوقتي</string>
+    <string name="catch_up_section_subtitle">مرتبة حسب الامتحان والأولوية</string>
+    <string name="subjects_section_title">المواد الدراسية</string>
+    <string name="add_subject_btn">إضافة مادة</string>
+    <string name="add_lesson_btn">إضافة درس</string>
+    <string name="batch_add_btn">إضافة عدة دروس</string>
+
+    <string name="empty_subjects_title">أضف موادك الدراسية</string>
+    <string name="empty_subjects_desc">اختر من المواد الجاهزة تحت أو أضف مادة باسمك عشان تبدأ تسجّل الدروس المنجزة والمتراكمة.</string>
+    <string name="empty_backlog_title">مافيش دروس متراكمة!</string>
+    <string name="empty_backlog_desc">عاش! جدولك نضيف دلوقتي. لو تراكم عليك أي درس جديد سجّله فوراً عشان ما تنساهوش.</string>
+
+    <string name="label_subject_name">اسم المادة</string>
+    <string name="hint_subject_name">مثال: الفيزياء، الرياضيات...</string>
+    <string name="label_subject_note">هدف أو ملاحظة (اختياري)</string>
+    <string name="hint_subject_note">مثال: المنهج كامل حتى الباب الرابع</string>
+    <string name="label_subject_exam">موعد الامتحان (اختياري)</string>
+    <string name="label_subject_color">لون المادة</string>
+    <string name="label_subject_icon">أيقونة المادة</string>
+
+    <string name="label_lesson_title">اسم الدرس أو الوحدة</string>
+    <string name="hint_lesson_title">مثال: الباب التاني - التيار الكهربي</string>
+    <string name="label_lesson_notes">ملاحظات المذاكرة (اختياري)</string>
+    <string name="hint_lesson_notes">مثال: حل تمارين الكتاب ص 45 ومراجعة القوانين</string>
+    <string name="label_lesson_url">رابط الشرح (فيديو أو ملف — اختياري)</string>
+    <string name="hint_lesson_url">https://youtube.com/...</string>
+    <string name="label_lesson_page">رقم الصفحة / اسم الملزمة (اختياري)</string>
+    <string name="hint_lesson_page">مثال: ملزمة الباب التاني ص 14</string>
+    <string name="label_lesson_status">حالة الدرس</string>
+    <string name="label_lesson_priority">الأولوية</string>
+    <string name="label_lesson_difficulty">الصعوبة</string>
+    <string name="label_estimated_minutes">الوقت المتوقع (دقيقة)</string>
+
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_mark_done">خلصته ✓</string>
+    <string name="action_start_focus">جلسة تركيز</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_open_resource">فتح الشرح</string>
+
+    <string name="focus_session_title">جلسة تركيز</string>
+    <string name="focus_start">ابدأ</string>
+    <string name="focus_pause">إيقاف مؤقت</string>
+    <string name="focus_reset">إعادة</string>
+    <string name="focus_complete_lesson">خلصت الدرس! سجّله مُنجز</string>
+
+    <string name="flashcards_title">بطاقات المراجعة</string>
+    <string name="schedule_title">جدول الحصص الأسبوعي</string>
+
+    <string name="search_backlog_hint">ابحث في الدروس المتراكمة...</string>
+    <string name="filter_all">الكل</string>
+    <string name="progress_overview_title">ملخص إنجازاتك</string>
+    <string name="cd_hero_banner">رسم توضيحي لمكتب مذاكرة منظم</string>
+    <string name="cd_empty_backlog">رسم توضيحي لمكتب مرتب بدون دروس متراكمة</string>
+    <string name="cd_add_subject">إضافة مادة دراسية جديدة</string>
+    <string name="cd_add_lesson">إضافة درس جديد</string>
+    <string name="cd_back">العودة للشاشة السابقة</string>
+    <string name="cd_delete_subject">حذف المادة</string>
+
+    <string name="assistant_title">المساعد الذكي والملازم</string>
+    <string name="error_log_title">دفتر أخطائي</string>
+    <string name="btn_images_to_pdf">صور إلى PDF (حتى 10)</string>
+    <string name="btn_trim_pdf">استيراد / قص PDF (حتى 50 صفحة)</string>
+    <string name="error_offline_network">لا يوجد اتصال بالإنترنت حالياً. تحقق من الشبكة ثم حاول مجدداً.</string>
+    <string name="error_generic_action">حدث خطأ غير متوقع، يرجى المحاولة لاحقاً.</string>
+    <string name="splash_subtitle">رحلتك نحو التفوق تبدأ هنا</string>
+    <string name="dorry_ai_name">دُرّي AI</string>
+    <string name="dorry_ai_subtitle">مدرسك الذكي وصديقك في المذاكرة</string>
+    <string name="cd_dorry_mascot">شخصية دُرّي رفيق المذاكرة</string>
+    <string name="cd_voice_input">التحدث إلى دُرّي بالصوت</string>
+    <string name="cd_voice_output">الاستماع إلى الإجابة</string>
+    <string name="check_updates_title">التحقق من وجود تحديث</string>
+    <string name="update_available_title">يوجد تحديث جديد لدروسي</string>
+    <string name="memorization_helper_title">مساعد الحفظ</string>
+    <string name="reflection_notes_title">تدبر وفهم</string>
+    <string name="question_bank_title">بنك الأسئلة</string>
+    <string name="dynamic_color_label">ألوان ديناميكية (Android 12+)</string>
+</resources>

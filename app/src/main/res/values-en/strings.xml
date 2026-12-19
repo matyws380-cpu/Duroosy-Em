@@ -1,0 +1,97 @@
+<resources>
+    <string name="app_name">Duroosy</string>
+    <string name="app_tagline">Duroosy 5.0 • Your journey to excellence starts here</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_today">Schedule</string>
+    <string name="nav_backlog">Backlog</string>
+    <string name="nav_tutor">AI Tutor</string>
+    <string name="nav_progress">Stats</string>
+
+    <string name="hero_title">Organize your study, excel with confidence</string>
+    <string name="hero_subtitle">Lessons, smart planning, and spaced repetition in one place</string>
+    <string name="total_done">Done</string>
+    <string name="total_backlog">Backlog</string>
+    <string name="total_in_progress">In Progress</string>
+
+    <string name="catch_up_section_title">Start with these now</string>
+    <string name="catch_up_section_subtitle">Sorted by exam countdown and priority</string>
+    <string name="subjects_section_title">Subjects</string>
+    <string name="add_subject_btn">Add Subject</string>
+    <string name="add_lesson_btn">Add Lesson</string>
+    <string name="batch_add_btn">Batch Add Lessons</string>
+
+    <string name="empty_subjects_title">Add your subjects</string>
+    <string name="empty_subjects_desc">Choose from preset subjects below or add a custom subject to track completed and backlog lessons.</string>
+    <string name="empty_backlog_title">Zero backlog lessons!</string>
+    <string name="empty_backlog_desc">Great work! Your schedule is clear right now. Log new backlog lessons as soon as they appear.</string>
+
+    <string name="label_subject_name">Subject Name</string>
+    <string name="hint_subject_name">e.g. Physics, Mathematics...</string>
+    <string name="label_subject_note">Goal or Note (optional)</string>
+    <string name="hint_subject_note">e.g. Full curriculum through Chapter 4</string>
+    <string name="label_subject_exam">Exam Date (optional)</string>
+    <string name="label_subject_color">Subject Color</string>
+    <string name="label_subject_icon">Subject Icon</string>
+
+    <string name="label_lesson_title">Lesson or Unit Title</string>
+    <string name="hint_lesson_title">e.g. Chapter 2 - Electric Current</string>
+    <string name="label_lesson_notes">Study Notes (optional)</string>
+    <string name="hint_lesson_notes">e.g. Solve textbook problems p.45</string>
+    <string name="label_lesson_url">Resource Link (Video or File — optional)</string>
+    <string name="hint_lesson_url">https://youtube.com/...</string>
+    <string name="label_lesson_page">Page / Handout Reference (optional)</string>
+    <string name="hint_lesson_page">e.g. Chapter 2 Notes p.14</string>
+    <string name="label_lesson_status">Lesson Status</string>
+    <string name="label_lesson_priority">Priority</string>
+    <string name="label_lesson_difficulty">Difficulty</string>
+    <string name="label_estimated_minutes">Estimated Time (minutes)</string>
+
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_mark_done">Done ✓</string>
+    <string name="action_start_focus">Focus Session</string>
+    <string name="action_back">Back</string>
+    <string name="action_open_resource">Open Resource</string>
+
+    <string name="focus_session_title">Focus Session</string>
+    <string name="focus_start">Start</string>
+    <string name="focus_pause">Pause</string>
+    <string name="focus_reset">Reset</string>
+    <string name="focus_complete_lesson">Finish &amp; Mark Lesson Done</string>
+
+    <string name="flashcards_title">Flashcards</string>
+    <string name="schedule_title">Weekly Schedule</string>
+
+    <string name="search_backlog_hint">Search backlog lessons...</string>
+    <string name="filter_all">All</string>
+    <string name="progress_overview_title">Progress Summary</string>
+    <string name="cd_hero_banner">Organized study desk illustration</string>
+    <string name="cd_empty_backlog">Clean desk illustration with zero backlog</string>
+    <string name="cd_add_subject">Add new subject</string>
+    <string name="cd_add_lesson">Add new lesson</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_delete_subject">Delete subject</string>
+
+    <string name="assistant_title">AI Tutor &amp; Handouts</string>
+    <string name="error_log_title">Mistake Log</string>
+    <string name="btn_images_to_pdf">Images to PDF (up to 10)</string>
+    <string name="btn_trim_pdf">Import / Trim PDF (up to 50 pages)</string>
+    <string name="error_offline_network">No internet connection right now. Check your network and try again.</string>
+    <string name="error_generic_action">Something went wrong. Please try again.</string>
+    <string name="splash_subtitle">Your journey to excellence starts here</string>
+    <string name="dorry_ai_name">Dorry AI</string>
+    <string name="dorry_ai_subtitle">Your smart study tutor and companion</string>
+    <string name="cd_dorry_mascot">Dorry study mascot</string>
+    <string name="cd_voice_input">Speak to Dorry</string>
+    <string name="cd_voice_output">Listen to reply</string>
+    <string name="check_updates_title">Check for Updates</string>
+    <string name="update_available_title">A new Duroosy update is available</string>
+    <string name="memorization_helper_title">Memorization Helper</string>
+    <string name="reflection_notes_title">Reflections &amp; Notes</string>
+    <string name="question_bank_title">Question Bank</string>
+    <string name="dynamic_color_label">Dynamic Color (Android 12+)</string>
+</resources>

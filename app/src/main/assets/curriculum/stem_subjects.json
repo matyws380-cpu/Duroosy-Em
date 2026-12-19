@@ -1,0 +1,1325 @@
+{
+  "schema_version": 1,
+  "academic_year": "2026-2027",
+  "grade_label_ar": "الصف الثاني الثانوي — نظام البكالوريا المصرية",
+  "generated_at": "2026-12-19",
+  "subjects": [
+    {
+      "subject_id": "physics",
+      "title_ar": "الفيزياء",
+      "subtitle_ar": "مسار الطب وعلوم الحياة (تختار الفيزياء أو الرياضيات) — 100 درجة",
+      "track": "medicine",
+      "is_mandatory_in_track": false,
+      "is_excluded_from_total": false,
+      "max_grade": 100,
+      "available_languages": [
+        "العربية",
+        "الإنجليزية",
+        "الفرنسية"
+      ],
+      "color_hex": "#2563EB",
+      "verification_status": "toc_extracted",
+      "verification_note": "تم التحقق من موضوعات الميكانيكا في الوحدة الأولى (السرعة النسبية، المقذوفات، الديناميكا، كمية التحرك، الحركة الدائرية، الجاذبية). أرقام الصفحات والتجارب التفصيلية تنتظر فحص الكتاب الرسمي.",
+      "pdf_assets": [
+        {
+          "asset_id": "phys_part1",
+          "title": "الفيزياء — كتاب الطالب (الجزء الأول)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        },
+        {
+          "asset_id": "phys_assessments",
+          "title": "الفيزياء — كتاب التقييمات",
+          "doc_type": "assessments",
+          "language": "العربية",
+          "source_url": "https://darvieg.com/books/baccalaureate-2/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        },
+        {
+          "asset_id": "phys_darvi_portal",
+          "title": "صفحة كتب الفيزياء (فهرس مساعد)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://darvieg.com/books/baccalaureate-2/physics/",
+          "is_direct_pdf": false,
+          "source_name": "فهرس دارڤي المساعد لكتب وزارة التربية والتعليم (البكالوريا 2)",
+          "size_bytes": null,
+          "version_tag": "2026-2027",
+          "last_updated": "2026-12-19",
+          "verification_status": "link_found_only",
+          "notes": "تجمع روابط كتاب الطالب العربي واللغات وكتاب التقييمات على خوادم الوزارة."
+        }
+      ],
+      "sources": [
+        {
+          "title": "مكتبة وزارة التربية والتعليم — البكالوريا المصرية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "الجزء الأول — الميكانيكا والحركة",
+          "units": [
+            {
+              "unit_id": "phys_u1",
+              "title": "الوحدة الأولى: الحركة والقوى (الميكانيكا)",
+              "lessons": [
+                {
+                  "lesson_id": "phys_u1_l1",
+                  "order_index": 1,
+                  "title": "متجهات السرعة والسرعة النسبية",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "التمييز بين الكمية القياسية والكمية المتجهة.",
+                    "تحليل متجه السرعة إلى مركبتين أفقية ورأسية.",
+                    "حساب السرعة النسبية لجسم بالنسبة لمراقب متحرك في نفس الاتجاه أو عكسه."
+                  ],
+                  "prerequisites": [
+                    "الدوال المثلثية (sin, cos).",
+                    "معادلات الحركة بعجلة منتظمة."
+                  ],
+                  "intro": "عندما تركب قطاراً وترى قطاراً آخر بجانبك، تبدو لك سرعته مختلفة عن سرعته الحقيقية بالنسبة للأرض — هذه هي فكرة السرعة النسبية.",
+                  "explanation_sections": [
+                    {
+                      "heading": "تحليل متجه السرعة",
+                      "body": "أي سرعة (v) تصنع زاوية (θ) مع المحور الأفقي تُحلَّل إلى مركبتين متعامدتين:\n• المركبة الأفقية: vx = v cos(θ)\n• المركبة الرأسية: vy = v sin(θ)"
+                    },
+                    {
+                      "heading": "السرعة النسبية (Relative Velocity)",
+                      "body": "السرعة النسبية للجسم (A) بالنسبة للمراقب (B) تُعطى بالفرق المتجهي: v(A/B) = vA − vB.\n• إذا تحركا في نفس الاتجاه نطرح المقدارين.\n• إذا تحركا في اتجاهين متضادين نجمع المقدارين."
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "السرعة النسبية",
+                      "definition": "سرعة جسم مقاسة بالنسبة لإطار مرجعي أو مراقب آخر قد يكون ساكناً أو متحركاً.",
+                      "english_term": "Relative Velocity"
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "قطاران في اتجاهين متضادين",
+                      "problem": "سيارة (A) تسير شرقاً بسرعة 80 km/h وسيارة (B) تسير غرباً بسرعة 60 km/h. احسب سرعة (A) بالنسبة لسائق (B).",
+                      "steps": [
+                        "نختار اتجاه الشرق موجباً: vA = +80، vB = −60.",
+                        "نطبق القانون: v(A/B) = vA − vB = 80 − (−60) = 140 km/h شرقاً."
+                      ],
+                      "final_answer": "140 km/h شرقاً.",
+                      "is_real_life": true
+                    }
+                  ],
+                  "formulas_or_rules": [
+                    "vx = v cos(θ)",
+                    "vy = v sin(θ)",
+                    "v(A/B) = vA − vB"
+                  ],
+                  "common_mistakes": [
+                    "إهمال إشارة الاتجاه عند طرح المتجهات في اتجاهين متضادين."
+                  ],
+                  "summary_points": [
+                    "السرعة النسبية في نفس الاتجاه = طرح، وفي اتجاهين متعاكسين = جمع."
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "متجهات السرعة والسرعة النسبية فيزياء تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "phys_part1",
+                    "phys_assessments"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "phys_u1_l1_q1",
+                      "type": "numeric",
+                      "prompt": "سيارتان تسيران في نفس الاتجاه بسرعتي 90 km/h و 65 km/h. احسب مقدار السرعة النسبية للأولى بالنسبة للثانية.",
+                      "model_answer": "25 km/h في نفس الاتجاه.",
+                      "explanation": "بما أنهما في نفس الاتجاه نطرح: v(1/2) = 90 − 65 = 25 km/h.",
+                      "difficulty": "سهل",
+                      "skill": "التطبيق العددي",
+                      "marks": 2
+                    },
+                    {
+                      "question_id": "phys_u1_l1_q2",
+                      "type": "mcq",
+                      "prompt": "جسم يتحرك بسرعة 10 m/s بزاوية 60° مع الأفقي. مقدار المركبة الأفقية vx يساوي:",
+                      "options": [
+                        "5 m/s",
+                        "8.66 m/s",
+                        "10 m/s",
+                        "0 m/s"
+                      ],
+                      "correct_index": 0,
+                      "model_answer": "5 m/s",
+                      "explanation": "vx = v cos(60°) = 10 × 0.5 = 5 m/s.",
+                      "difficulty": "سهل",
+                      "skill": "تحليل المتجهات",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "phys_u1_l1_q3",
+                      "type": "numeric",
+                      "prompt": "قطار يسير شرقاً بسرعة 70 km/h وآخر غرباً بسرعة 50 km/h. احسب السرعة النسبية للأول بالنسبة للثاني.",
+                      "model_answer": "120 km/h شرقاً",
+                      "explanation": "بما أنهما في اتجاهين متضادين نجمع: v(1/2) = 70 − (−50) = 120 km/h.",
+                      "difficulty": "سهل",
+                      "skill": "السرعة النسبية",
+                      "marks": 2
+                    },
+                    {
+                      "question_id": "phys_u1_l1_q4",
+                      "type": "true_false",
+                      "prompt": "تكون المركبة الرأسية vy مساوية لصفر عندما يتحرك الجسم أفقياً تماماً (θ = 0°).",
+                      "options": [
+                        "صح",
+                        "خطأ"
+                      ],
+                      "correct_index": 0,
+                      "model_answer": "صح",
+                      "explanation": "لأن sin(0°) = 0 فتنعدم المركبة الرأسية.",
+                      "difficulty": "سهل",
+                      "skill": "الدوال المثلثية في الفيزياء",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                },
+                {
+                  "lesson_id": "phys_u1_l2",
+                  "order_index": 2,
+                  "title": "كمية التحرك والدفع وحفظ كمية الحركة",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "حساب كمية التحرك p = m·v.",
+                    "الربط بين الدفع والتغير في كمية التحرك.",
+                    "تطبيق قانون حفظ كمية الحركة في التصادمات."
+                  ],
+                  "prerequisites": [
+                    "قانون نيوتن الثاني F = m·a."
+                  ],
+                  "intro": "لماذا يكون إيقاف شاحنة ثقيلة أصعب من إيقاف دراجة تسير بنفس السرعة؟ لأن كمية تحركها أكبر بكثير.",
+                  "explanation_sections": [
+                    {
+                      "heading": "كمية التحرك الخطية (Momentum)",
+                      "body": "حاصل ضرب الكتلة في السرعة المتجهة: p = m·v، ووحدتها kg·m/s وهي كمية متجهة في اتجاه السرعة."
+                    },
+                    {
+                      "heading": "الدفع (Impulse) وقانون الحفظ",
+                      "body": "الدفع J = F·Δt = Δp = m(vf − vi). وفي أي نظام معزول تكون محصلة القوى الخارجية صفراً، لذا تظل كمية التحرك الكلية ثابتة قبل التصادم وبعده."
+                    }
+                  ],
+                  "formulas_or_rules": [
+                    "p = m · v",
+                    "J = F · Δt = Δp",
+                    "m1·u1 + m2·u2 = m1·v1 + m2·v2"
+                  ],
+                  "common_mistakes": [
+                    "نسيان أن السرعة كمية متجهة فتُعوض سالبة عند الارتداد."
+                  ],
+                  "summary_points": [
+                    "زيادة زمن التصادم (مثل الوسادة الهوائية) تقلل القوة المؤثرة لنفس التغير في كمية التحرك."
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "كمية التحرك والدفع فيزياء تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "phys_part1"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "phys_u1_l2_q1",
+                      "type": "mcq",
+                      "prompt": "الوسادة الهوائية في السيارة تحمي الراكب لأنها:",
+                      "options": [
+                        "تزيد من التغير في كمية التحرك",
+                        "تطيل زمن التصادم فتقلل القوة المتوسطة",
+                        "تزيد سرعة التوقف",
+                        "تلغي كتلة الراكب"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "تطيل زمن التصادم فتقلل القوة المتوسطة",
+                      "explanation": "من العلاقة F = Δp / Δt، كلما زاد الزمن Δt قلّت القوة F لنفس Δp.",
+                      "difficulty": "سهل",
+                      "skill": "الفهم التطبيقي",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "phys_u1_l2_q2",
+                      "type": "numeric",
+                      "prompt": "جسم كتلته 4 kg يتحرك بسرعة 6 m/s. احسب كمية تحركه.",
+                      "model_answer": "24 kg·m/s",
+                      "explanation": "p = m·v = 4 × 6 = 24 kg·m/s.",
+                      "difficulty": "سهل",
+                      "skill": "حساب كمية التحرك",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "phys_u1_l2_q3",
+                      "type": "numeric",
+                      "prompt": "أثرت قوة ثابتة مقدارها 50 N على جسم لمدة 0.4 s. احسب الدفع المؤثر عليه.",
+                      "model_answer": "20 N·s",
+                      "explanation": "J = F·Δt = 50 × 0.4 = 20 N·s.",
+                      "difficulty": "سهل",
+                      "skill": "حساب الدفع",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "phys_u1_l2_q4",
+                      "type": "explain_why",
+                      "prompt": "علل: يرتد المدفع إلى الخلف عند إطلاق قذيفة للأمام.",
+                      "model_answer": "تطبيقاً لقانون حفظ كمية التحرك في نظام معزول؛ فتكتسب القذيفة كمية تحرك أمامية ويكتسب المدفع كمية تحرك خلفية مساوية في المقدار ومضادة في الاتجاه.",
+                      "explanation": "مجموع كميتي التحرك قبل الإطلاق = صفر = بعد الإطلاق.",
+                      "difficulty": "متوسط",
+                      "skill": "حفظ كمية التحرك",
+                      "marks": 2
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                }
+              ]
+            },
+            {
+              "unit_id": "phys_u2",
+              "title": "محور مراجعة: خواص الموائع الساكنة والمتحركة",
+              "lessons": [
+                {
+                  "lesson_id": "phys_u2_l1",
+                  "title": "الضغط في باطن سائل ومعادلة الاستمرارية (مراجعة تأسيسية)",
+                  "order_index": 1,
+                  "estimated_minutes": 30,
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "objectives": [
+                    "حساب الضغط عند نقطة في باطن سائل باستخدام P = Pa + ρgh.",
+                    "تطبيق معادلة الاستمرارية A₁v₁ = A₂v₂ في السريان الهادئ."
+                  ],
+                  "prerequisites": [
+                    "معرفة وحدات القياس الأساسية (m, kg, s, Pa)"
+                  ],
+                  "intro": "تشرح قوانين الموائع كيف يتغيّر ضغط السائل مع العمق وكيف تتسارع المياه عندما يضيق الأنبوب.",
+                  "explanation_sections": [
+                    {
+                      "heading": "1. الضغط عند نقطة في باطن سائل",
+                      "body": "P = ρ g h (وإذا كان السطح معرضاً للهواء يُضاف الضغط الجوي Pa). الرموز: ρ الكثافة (kg/m³)، g عجلة الجاذبية (m/s²)، h العمق الرأسي (m). الوحدة: باسكال (Pa = N/m²).",
+                      "is_official": false
+                    },
+                    {
+                      "heading": "2. معادلة الاستمرارية (السريان الهادئ)",
+                      "body": "للسوائل غير القابلة للانضغاط: A₁ v₁ = A₂ v₂. كلما قلّت مساحة مقطع الأنبوب (A)، زادت سرعة السريان (v) ليظل معدل التدفق الحجمي ثابتاً.",
+                      "is_official": false
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "الضغط",
+                      "definition": "القوة العمودية المؤثرة على وحدة المساحات.",
+                      "en": "Pressure"
+                    },
+                    {
+                      "term": "معدل السريان الحجمي",
+                      "definition": "حجم السائل المار عبر مقطع معين في الثانية الواحدة (Qv = A × v).",
+                      "en": "Volume Flow Rate"
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "مسألة حسابية خطوة بخطوة: معادلة الاستمرارية",
+                      "problem": "يجري ماء داخل أنبوب مساحة مقطعه 0.04 m² بسرعة 2 m/s، ثم يضيق إلى 0.01 m². احسب سرعة الماء في الجزء الضيق.",
+                      "steps": [
+                        "المعطيات: A₁ = 0.04 m² ، v₁ = 2 m/s ، A₂ = 0.01 m²",
+                        "المطلوب: v₂",
+                        "القانون: A₁ v₁ = A₂ v₂",
+                        "التعويض: 0.04 × 2 = 0.01 × v₂",
+                        "الحساب: v₂ = 0.08 / 0.01 = 8 m/s",
+                        "التحقق المنطقي: المساحة قلّت للربع فتضاعفت السرعة 4 مرات ✓"
+                      ],
+                      "final_answer": "v₂ = 8 m/s",
+                      "is_real_life": true
+                    }
+                  ],
+                  "formulas_or_rules": [
+                    "P = Pa + ρgh",
+                    "A₁v₁ = A₂v₂"
+                  ],
+                  "common_mistakes": [
+                    "استخدام الطول المائل بدلاً من العمق الرأسي h.",
+                    "نسيان توحيد وحدات المساحة (تحويل cm² إلى m² بالضرب في 10⁻⁴)."
+                  ],
+                  "summary_points": [
+                    "الضغط يتناسب طردياً مع الكثافة والعمق.",
+                    "السرعة تتناسب عكسياً مع مساحة المقطع في السريان المستقر."
+                  ],
+                  "memorize_points": [
+                    "1 Pa = 1 N/m² • Qv = A v"
+                  ],
+                  "suggested_video_search_query": "فيزياء تانية ثانوي الضغط في باطن سائل ومعادلة الاستمرارية",
+                  "questions": [
+                    {
+                      "question_id": "phys_u2_l1_q1",
+                      "type": "mcq",
+                      "prompt": "إذا تضاعف عمق نقطة في باطن سائل متجانس (بإهمال الضغط الجوي)، فإن ضغط السائل عندها:",
+                      "options": [
+                        "يقل للنصف",
+                        "يظل ثابتاً",
+                        "يتضاعف",
+                        "يصبح صفراً"
+                      ],
+                      "correct_index": 2,
+                      "model_answer": "يتضاعف",
+                      "explanation": "من العلاقة P = ρgh يتناسب الضغط طردياً مع العمق h عند ثبوت ρ و g.",
+                      "difficulty": "سهل",
+                      "skill": "العلاقات الطردية"
+                    },
+                    {
+                      "question_id": "phys_u2_l1_q2",
+                      "type": "numeric",
+                      "prompt": "احسب ضغط ماء كثافته 1000 kg/m³ عند عمق 5 m (g = 10 m/s²، بإهمال الضغط الجوي).",
+                      "model_answer": "50,000 Pa (أو 50 kPa)",
+                      "explanation": "P = ρgh = 1000 × 10 × 5 = 50,000 Pa.",
+                      "difficulty": "متوسط",
+                      "skill": "التعويض الحسابي"
+                    },
+                    {
+                      "question_id": "phys_u2_l1_q3",
+                      "type": "mcq",
+                      "prompt": "عند ضيق أنبوب يجري فيه سائل سرياناً هادئاً إلى نصف مساحة مقطعه، فإن سرعة السريان:",
+                      "options": [
+                        "تقل للنصف",
+                        "تتضاعف",
+                        "لا تتغير",
+                        "تزيد 4 مرات"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "تتضاعف",
+                      "explanation": "حسب A₁v₁ = A₂v₂ تتناسب السرعة عكسياً مع المساحة.",
+                      "difficulty": "متوسط",
+                      "skill": "تطبيق معادلة الاستمرارية"
+                    }
+                  ],
+                  "editorial_note": "قيد التحقق النهائي مقابل فهرس كتاب الفيزياء الرسمي للبكالوريا 2026–2027 (ملاحظة: قد يختلف ترتيب الفصول عن الثانوية التقليدية)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "mathematics",
+      "title_ar": "الرياضيات",
+      "subtitle_ar": "مسار الطب وعلوم الحياة (تختار الفيزياء أو الرياضيات) — 100 درجة",
+      "track": "medicine",
+      "is_mandatory_in_track": false,
+      "is_excluded_from_total": false,
+      "max_grade": 100,
+      "available_languages": [
+        "العربية",
+        "الإنجليزية",
+        "الفرنسية"
+      ],
+      "color_hex": "#4F46E5",
+      "verification_status": "cover_verified",
+      "verification_note": "تم التحقق من إدراج الرياضيات بمسار الطب وعلوم الحياة ووجود نسخ عربي/إنجليزي/فرنسي. البنود الفرعية للجزأين وأرقام الصفحات تنتظر فحص PDF الرسمي.",
+      "pdf_assets": [
+        {
+          "asset_id": "math_part1",
+          "title": "الرياضيات — كتاب الطالب (الجزء الأول)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://darvieg.com/books/baccalaureate-2/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        },
+        {
+          "asset_id": "math_assessments",
+          "title": "الرياضيات — كتاب التقييمات",
+          "doc_type": "assessments",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        },
+        {
+          "asset_id": "math_darvi_portal",
+          "title": "صفحة كتب الرياضيات (فهرس مساعد)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://darvieg.com/books/baccalaureate-2/math/",
+          "is_direct_pdf": false,
+          "source_name": "فهرس دارڤي المساعد لكتب وزارة التربية والتعليم (البكالوريا 2)",
+          "size_bytes": null,
+          "version_tag": "2026-2027",
+          "last_updated": "2026-12-19",
+          "verification_status": "link_found_only",
+          "notes": "تجمع روابط كتاب الطالب والتقييمات بالعربية واللغات."
+        }
+      ],
+      "sources": [
+        {
+          "title": "مكتبة وزارة التربية والتعليم — البكالوريا المصرية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "أساسيات الجبر والدوال (قيد مطابقة الفهرس الرسمي)",
+          "units": [
+            {
+              "unit_id": "math_u1",
+              "title": "الدوال الحقيقية وخصائصها",
+              "lessons": [
+                {
+                  "lesson_id": "math_u1_l1",
+                  "order_index": 1,
+                  "title": "تحديد المجال والمدى للدوال الحقيقية",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "إيجاد مجال الدوال كثيرة الحدود والكسرية والجذرية.",
+                    "التمييز بين المجال والمدى من التمثيل البياني."
+                  ],
+                  "prerequisites": [
+                    "حل المتباينات الخطية والتربيعية."
+                  ],
+                  "intro": "المجال هو جميع قيم (x) المسموح بالتعويض بها داخل الدالة لإنتاج قيمة حقيقية معرفة.",
+                  "explanation_sections": [
+                    {
+                      "heading": "قواعد المجال الثلاث الذهبية",
+                      "body": "1) كثيرة الحدود: مجالها R.\n2) الكسرية P(x)/Q(x): مجالها R − {أصفار المقام}.\n3) الجذر الزوجي √g(x): نشترط g(x) ≥ 0 (وإذا كان في المقام نشترط g(x) > 0)."
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "مجال دالة جذرية في مقام",
+                      "problem": "أوجد مجال f(x) = 1 / √(x − 3)",
+                      "steps": [
+                        "الدالة جذر تربيعي داخل مقام.",
+                        "إذن ما تحت الجذر يجب أن يكون موجباً تماماً: x − 3 > 0.",
+                        "إذن x > 3."
+                      ],
+                      "final_answer": "المجال هو الفترة المفتوحة (3, ∞).",
+                      "is_real_life": false
+                    }
+                  ],
+                  "formulas_or_rules": [
+                    "√g(x) في البسط ⇒ g(x) ≥ 0",
+                    "√g(x) في المقام ⇒ g(x) > 0"
+                  ],
+                  "common_mistakes": [
+                    "إغلاق الفترة عند الصفر عندما يكون الجذر في المقام مما يؤدي لقسمة على صفر."
+                  ],
+                  "summary_points": [
+                    "احذر دائماً من صفر المقام وسالب ما تحت الجذر الزوجي."
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "المجال والمدى رياضيات تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "math_part1"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "math_u1_l1_q1",
+                      "type": "mcq",
+                      "prompt": "مجال الدالة f(x) = √(x − 5) هو:",
+                      "options": [
+                        "(5, ∞)",
+                        "[5, ∞)",
+                        "(-∞, 5]",
+                        "R − {5}"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "[5, ∞)",
+                      "explanation": "الجذر في البسط لذا يُسمح بالصفر: x − 5 ≥ 0 ⇒ x ≥ 5.",
+                      "difficulty": "سهل",
+                      "skill": "إيجاد المجال",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "math_u1_l1_q2",
+                      "type": "mcq",
+                      "prompt": "مجال الدالة الكسرية f(x) = (x + 2) / (x − 4) هو:",
+                      "options": [
+                        "R",
+                        "R − {−2}",
+                        "R − {4}",
+                        "(4, ∞)"
+                      ],
+                      "correct_index": 2,
+                      "model_answer": "R − {4}",
+                      "explanation": "نستبعد أصفار المقام فقط: x − 4 = 0 ⇒ x = 4.",
+                      "difficulty": "سهل",
+                      "skill": "مجال الدوال الكسرية",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "math_u1_l1_q3",
+                      "type": "mcq",
+                      "prompt": "مجال الدالة f(x) = 1 / √(x − 2) هو:",
+                      "options": [
+                        "[2, ∞)",
+                        "(2, ∞)",
+                        "(−∞, 2)",
+                        "R − {2}"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "(2, ∞)",
+                      "explanation": "الجذر الزوجي في المقام يشترط موجباً تماماً: x − 2 > 0 ⇒ x > 2.",
+                      "difficulty": "متوسط",
+                      "skill": "المجال الجذري في المقام",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "math_u1_l1_q4",
+                      "type": "numeric",
+                      "prompt": "أوجد مدى الدالة f(x) = √(x − 3) على مجالها.",
+                      "model_answer": "[0, ∞)",
+                      "explanation": "قيمة الجذر التربيعي الموجب دائماً أكبر من أو تساوي الصفر.",
+                      "difficulty": "متوسط",
+                      "skill": "إيجاد المدى",
+                      "marks": 2
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "chemistry",
+      "title_ar": "الكيمياء",
+      "subtitle_ar": "مسار الهندسة وعلوم الحاسب (تختار الكيمياء أو البرمجة) — 100 درجة",
+      "track": "engineering",
+      "is_mandatory_in_track": false,
+      "is_excluded_from_total": false,
+      "max_grade": 100,
+      "available_languages": [
+        "العربية",
+        "الإنجليزية",
+        "الفرنسية"
+      ],
+      "color_hex": "#059669",
+      "verification_status": "cover_verified",
+      "verification_note": "تحذير تدقيقي: تم استبعاد أي ملفات تقييمات ملتبسة العنوان حتى يتم فحص الغلاف والمحتوى الفعلي لكتاب كيمياء البكالوريا 2026–2027.",
+      "pdf_assets": [
+        {
+          "asset_id": "chem_part1",
+          "title": "الكيمياء — كتاب الطالب (الجزء الأول)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        },
+        {
+          "asset_id": "chem_assessments",
+          "title": "الكيمياء — كتاب التقييمات (قيد التحقق من تطابق المحتوى)",
+          "doc_type": "assessments",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "not_found",
+          "notes": "بسبب بلاغ سابق عن ملف تقييمات غير مطابق للمادة، لم يُربط رابط خارجي غير مفحوص."
+        }
+      ],
+      "sources": [
+        {
+          "title": "مكتبة وزارة التربية والتعليم — البكالوريا المصرية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "بنية الذرة والتوزيع الإلكتروني",
+          "units": [
+            {
+              "unit_id": "chem_u1",
+              "title": "التركيب الذري الحديث",
+              "lessons": [
+                {
+                  "lesson_id": "chem_u1_l1",
+                  "order_index": 1,
+                  "title": "أعداد الكم ومبدأ البناء التصاعدي وقاعدة هوند",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "وصف أعداد الكم الأربعة (n, l, ml, ms).",
+                    "تطبيق مبدأ البناء التصاعدي وقاعدة هوند في التوزيع الإلكتروني."
+                  ],
+                  "prerequisites": [
+                    "العدد الذري ومستويات الطاقة الرئيسية."
+                  ],
+                  "intro": "لفهم الروابط الكيميائية وسلوك العناصر في الجدول الدوري، يجب أولاً معرفة مكان وطاقة كل إلكترون داخل الذرة باستخدام أعداد الكم.",
+                  "explanation_sections": [
+                    {
+                      "heading": "أعداد الكم الأربعة",
+                      "body": "• عدد الكم الرئيسي (n): يحدد مستوى الطاقة وحجم السحابة.\n• الثانوي (l): يحدد شكل المستوى الفرعي (s=0, p=1, d=2, f=3).\n• المغناطيسي (ml): يحدد اتجاه الأوربيتال (−l إلى +l).\n• المغزلي (ms): يحدد اتجاه دوران الإلكترون (+½ أو −½)."
+                    },
+                    {
+                      "heading": "مبدأ البناء التصاعدي وقاعدة هوند",
+                      "body": "تُملأ المستويات الفرعية الأقل طاقة أولاً (1s, 2s, 2p, 3s, 3p, 4s, 3d...). وعند ملء أوربيتالات نفس المستوى الفرعي تُوزّع الإلكترونات فرادى أولاً قبل حدوث الازدواج (قاعدة هوند)."
+                    }
+                  ],
+                  "formulas_or_rules": [
+                    "أقصى عدد إلكترونات في المستوى الرئيسي = 2n²",
+                    "عدد الأوربيتالات في المستوى الرئيسي = n²"
+                  ],
+                  "common_mistakes": [
+                    "ملء 3d قبل 4s — الصواب أن طاقة 4s أقل من 3d فيُملأ أولاً."
+                  ],
+                  "summary_points": [
+                    "لا يوجد إلكترونان في نفس الذرة لهما نفس أعداد الكم الأربعة (مبدأ الاستبعاد لباولي)."
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "أعداد الكم ومبدأ البناء التصاعدي كيمياء تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "chem_part1"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "chem_u1_l1_q1",
+                      "type": "mcq",
+                      "prompt": "أي مستوى فرعي يُملأ أولاً بالإلكترونات وفق مبدأ البناء التصاعدي؟",
+                      "options": [
+                        "3d",
+                        "4s",
+                        "4p",
+                        "3d و4s متساويان"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "4s",
+                      "explanation": "مجموع (n + l) للمستوى 4s يساوي 4+0=4 بينما لـ 3d يساوي 3+2=5، إذن 4s أقل طاقة ويُملأ أولاً.",
+                      "difficulty": "متوسط",
+                      "skill": "قواعد التوزيع الإلكتروني",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "chem_u1_l1_q2",
+                      "type": "numeric",
+                      "prompt": "احسب أقصى عدد من الإلكترونات يستوعبه مستوى الطاقة الرئيسي الثالث (n = 3).",
+                      "model_answer": "18 إلكتروناً",
+                      "explanation": "2n² = 2 × (3)² = 2 × 9 = 18.",
+                      "difficulty": "سهل",
+                      "skill": "قاعدة 2n²",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "chem_u1_l1_q3",
+                      "type": "mcq",
+                      "prompt": "كم عدد الأوربيتالات في المستوى الفرعي (d) حيث l = 2؟",
+                      "options": [
+                        "1",
+                        "3",
+                        "5",
+                        "7"
+                      ],
+                      "correct_index": 2,
+                      "model_answer": "5",
+                      "explanation": "عدد الأوربيتالات = 2l + 1 = 2(2) + 1 = 5 (قيم ml من −2 إلى +2).",
+                      "difficulty": "سهل",
+                      "skill": "أعداد الكم",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "chem_u1_l1_q4",
+                      "type": "true_false",
+                      "prompt": "وفق قاعدة هوند تُزدوج الإلكترونات داخل أول أوربيتال في المستوى الفرعي (p) قبل ملء الثاني والثالث.",
+                      "options": [
+                        "صح",
+                        "خطأ"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "خطأ",
+                      "explanation": "تُوزّع الإلكترونات فرادى أولاً في جميع أوربيتالات نفس المستوى الفرعي بنفس اتجاه الغزل قبل حدوث الازدواج.",
+                      "difficulty": "سهل",
+                      "skill": "قاعدة هوند",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "programming_ai",
+      "title_ar": "البرمجة والذكاء الاصطناعي",
+      "subtitle_ar": "مسار الهندسة وعلوم الحاسب (تختار الكيمياء أو البرمجة) — 100 درجة",
+      "track": "engineering",
+      "is_mandatory_in_track": false,
+      "is_excluded_from_total": false,
+      "max_grade": 100,
+      "available_languages": [
+        "العربية",
+        "الإنجليزية"
+      ],
+      "color_hex": "#7C3AED",
+      "verification_status": "toc_extracted",
+      "verification_note": "تم التحقق من الوحدات الأربع للفصل الأول 2026–2027 (تكنولوجيا المعلومات والمجتمع، الأمن السيبراني، تطبيقات الويب، تصميم الويب والوسائط). أرقام الصفحات تنتظر فحص الكتاب الرسمي.",
+      "pdf_assets": [
+        {
+          "asset_id": "prog_part1",
+          "title": "البرمجة والذكاء الاصطناعي — كتاب الطالب (الجزء الأول)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        },
+        {
+          "asset_id": "prog_assessments",
+          "title": "البرمجة والذكاء الاصطناعي — كتاب التقييمات",
+          "doc_type": "assessments",
+          "language": "العربية",
+          "source_url": "https://trackademi.com/books/sec-2-baccalaureate",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        },
+        {
+          "asset_id": "prog_darvi_portal",
+          "title": "صفحة كتب البرمجة والذكاء الاصطناعي (فهرس مساعد)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://darvieg.com/books/baccalaureate-2/programming-ai/",
+          "is_direct_pdf": false,
+          "source_name": "فهرس دارڤي المساعد لكتب وزارة التربية والتعليم (البكالوريا 2)",
+          "size_bytes": null,
+          "version_tag": "2026-2027",
+          "last_updated": "2026-12-19",
+          "verification_status": "link_found_only",
+          "notes": "تجمع روابط أجزاء كتاب الطالب العربي والإنجليزي والتقييمات من خوادم الوزارة."
+        }
+      ],
+      "sources": [
+        {
+          "title": "مكتبة وزارة التربية والتعليم — البكالوريا المصرية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "الجزء الأول — الوحدات 1 إلى 4",
+          "units": [
+            {
+              "unit_id": "prog_u1",
+              "title": "الوحدة الأولى: تكنولوجيا المعلومات والمجتمع",
+              "lessons": [
+                {
+                  "lesson_id": "prog_u1_l1",
+                  "order_index": 1,
+                  "title": "تطور تكنولوجيا المعلومات والتحول الاجتماعي",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "تتبع محطات تطور الحاسب من ENIAC إلى الحوسبة السحابية.",
+                    "فهم قانون مور وأثره في تسارع التقنية.",
+                    "تحليل أثر التحول الرقمي على التعليم والعمل والمجتمع."
+                  ],
+                  "prerequisites": [
+                    "مفهوم الأجهزة والبرمجيات والشبكات."
+                  ],
+                  "intro": "خلال عقود قليلة انتقل الحاسب من آلات ضخمة تملأ غرفاً كاملة إلى أجهزة ذكية في أيدينا متصلة بسحابة عالمية.",
+                  "explanation_sections": [
+                    {
+                      "heading": "أبرز محطات التطور التاريخي",
+                      "body": "• الأربعينيات: الحواسيب الصمامية (مثل ENIAC).\n• الخمسينيات والستينيات: الترانزستور والدوائر المتكاملة.\n• السبعينيات والثمانينيات: المعالجات الدقيقة والحواسيب الشخصية.\n• التسعينيات والألفينيات: الإنترنت والهواتف الذكية والحوسبة السحابية (Cloud Computing) والذكاء الاصطناعي."
+                    },
+                    {
+                      "heading": "قانون مور (Moore's Law)",
+                      "body": "ملاحظة تاريخية تفيد بأن عدد الترانزستورات داخل الشريحة الواحدة يتضاعف تقريباً كل عامين، مما يرفع القدرة الحسابية ويخفض التكلفة النسبية."
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "الحوسبة السحابية",
+                      "definition": "تقديم خدمات التخزين والمعالجة والبرمجيات عبر الإنترنت حسب الطلب.",
+                      "english_term": "Cloud Computing"
+                    },
+                    {
+                      "term": "التحول الرقمي",
+                      "definition": "دمج التكنولوجيا الرقمية في جميع مجالات العمل والمجتمع لتحسين الكفاءة.",
+                      "english_term": "Digital Transformation"
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "مثال حياتي للتحول الرقمي",
+                      "problem": "قارن بين طريقة تسجيل طالب لامتحان قديماً والآن.",
+                      "steps": [
+                        "قديماً: استمارات ورقية وتصحيح يدوي يستغرق أسابيع.",
+                        "حالياً: منصة إلكترونية، حفظ سحابي، ونتائج أسرع وأقل خطأً."
+                      ],
+                      "final_answer": "تقليص الوقت والتكلفة ورفع دقة حفظ البيانات.",
+                      "is_real_life": true
+                    }
+                  ],
+                  "common_mistakes": [
+                    "الاعتقاد بأن قانون مور قانون فيزيائي ثابت إلى الأبد، بينما هو ملاحظة تجريبية صناعية تتأثر بحدود الفيزياء والتكلفة."
+                  ],
+                  "summary_points": [
+                    "تطور الحاسب قاد لتحول اجتماعي شامل في التعليم والصحة والاقتصاد."
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "تطور تكنولوجيا المعلومات والتحول الاجتماعي برمجة تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "prog_part1",
+                    "prog_assessments"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "prog_u1_l1_q1",
+                      "type": "mcq",
+                      "prompt": "ينص قانون مور بصورة تقريبية على أن عدد الترانزستورات في الشريحة الواحدة:",
+                      "options": [
+                        "ينقص للنصف كل عام",
+                        "يتضاعف تقريباً كل عامين",
+                        "يبقى ثابتاً منذ السبعينيات",
+                        "يعتمد فقط على سرعة الإنترنت"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "يتضاعف تقريباً كل عامين",
+                      "explanation": "ملاحظة غوردون مور الصناعية تصف تضاعف كثافة الترانزستورات كل سنتين تقريباً.",
+                      "difficulty": "سهل",
+                      "skill": "المفاهيم التأسيسية",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "prog_u1_l1_q2",
+                      "type": "mcq",
+                      "prompt": "من أمثلة الحوسبة السحابية التي يستخدمها الطالب يومياً:",
+                      "options": [
+                        "تخزين ملف داخل Google Drive",
+                        "كتابة ملاحظة في دفتر ورقي",
+                        "تشغيل مصباح كهربائي",
+                        "طباعة صورة بالألوان"
+                      ],
+                      "correct_index": 0,
+                      "model_answer": "تخزين ملف داخل Google Drive",
+                      "explanation": "الحوسبة السحابية تتيح حفظ الملفات والوصول إليها عبر الإنترنت من أي جهاز.",
+                      "difficulty": "سهل",
+                      "skill": "الحوسبة السحابية",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "prog_u1_l1_q3",
+                      "type": "true_false",
+                      "prompt": "ظهرت الحواسيب الشخصية والمعالجات الدقيقة قبل الحواسيب الصمامية مثل ENIAC.",
+                      "options": [
+                        "صح",
+                        "خطأ"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "خطأ",
+                      "explanation": "ENIAC ظهر في الأربعينيات، بينما المعالجات الدقيقة والحواسيب الشخصية في السبعينيات والثمانينيات.",
+                      "difficulty": "سهل",
+                      "skill": "التسلسل التاريخي للحاسب",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                },
+                {
+                  "lesson_id": "prog_u1_l2",
+                  "order_index": 2,
+                  "title": "كيف يعمل الذكاء الاصطناعي وأخلاقياته",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "شرح العلاقة بين البيانات وتعلم الآلة والنماذج.",
+                    "تحديد أهم القضايا الأخلاقية للذكاء الاصطناعي (التحيز، الخصوصية، المساءلة)."
+                  ],
+                  "prerequisites": [
+                    "تطور تكنولوجيا المعلومات."
+                  ],
+                  "intro": "الذكاء الاصطناعي لا يقرأ الأفكار؛ بل يتعلم أنماطاً إحصائية من كميات كبيرة من البيانات لاتخاذ تنبؤات أو توليد مخرجات.",
+                  "explanation_sections": [
+                    {
+                      "heading": "خطوات بناء نظام تعلم آلة (ML)",
+                      "body": "1) جمع وتنظيف البيانات.\n2) تقسيم البيانات (تدريب/اختبار).\n3) تدريب النموذج لاكتشاف الأنماط.\n4) التقييم وقياس الدقة والانحياز.\n5) النشر والمراقبة المستمرة."
+                    },
+                    {
+                      "heading": "أخلاقيات الذكاء الاصطناعي",
+                      "body": "تشمل: الخصوصية وحماية البيانات، تجنب التحيز (Bias) الناتج عن بيانات غير متوازنة، الشفافية، والمساءلة البشرية عند الأخطاء."
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "التحيز الخوارزمي",
+                      "definition": "ميل النظام لإصدار قرارات غير عادلة نتيجة تمثيل ناقص أو منحاز في بيانات التدريب.",
+                      "english_term": "Algorithmic Bias"
+                    }
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "كيف يعمل الذكاء الاصطناعي برمجة تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "prog_part1"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "prog_u1_l2_q1",
+                      "type": "case_analysis",
+                      "prompt": "إذا درّبت شركة نموذج توظيف على بيانات موظفين أغلبهم من فئة واحدة فقط، فما المشكلة الأخلاقية المتوقعة؟",
+                      "model_answer": "تحيز خوارزمي (Algorithmic Bias) يؤدي لظلم المتقدمين من الفئات الأخرى، والحل هو تنويع البيانات ومراجعة القرارات بشرياً.",
+                      "explanation": "جودة وعدالة النموذج تعتمدان مباشرةً على توازن وتمثيل بيانات التدريب.",
+                      "difficulty": "متوسط",
+                      "skill": "التحليل الأخلاقي",
+                      "marks": 2
+                    },
+                    {
+                      "question_id": "prog_u1_l2_q2",
+                      "type": "mcq",
+                      "prompt": "لماذا تُقسَّم البيانات إلى مجموعة تدريب ومجموعة اختبار؟",
+                      "options": [
+                        "لتصغير حجم القرص فقط",
+                        "لقياس أداء النموذج على بيانات جديدة لم يرها أثناء التدريب",
+                        "لإلغاء الحاجة للتنظيف",
+                        "لجعل النموذج متحيزاً"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "لقياس أداء النموذج على بيانات جديدة لم يرها أثناء التدريب",
+                      "explanation": "التقييم العادل يتطلب بيانات اختبار منفصلة لكشف الحفظ الأعمى (Overfitting).",
+                      "difficulty": "متوسط",
+                      "skill": "أساسيات تعلم الآلة",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "prog_u1_l2_q3",
+                      "type": "true_false",
+                      "prompt": "يمكن الاستغناء عن المساءلة البشرية تماماً إذا كانت دقة نموذج الذكاء الاصطناعي مرتفعة.",
+                      "options": [
+                        "صح",
+                        "خطأ"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "خطأ",
+                      "explanation": "القرارات الحساسة (الطب، التعليم، التوظيف) تتطلب دائماً إشرافاً ومساءلة بشرية.",
+                      "difficulty": "سهل",
+                      "skill": "أخلاقيات الذكاء الاصطناعي",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                }
+              ]
+            },
+            {
+              "unit_id": "prog_u2",
+              "title": "الوحدة الثانية: الأمن السيبراني",
+              "lessons": [
+                {
+                  "lesson_id": "prog_u2_l1",
+                  "order_index": 1,
+                  "title": "التشفير والمصادقة وحماية الشبكات",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "التمييز بين التشفير المتماثل وغير المتماثل.",
+                    "فهم المصادقة الثنائية (2FA) وثالوث الحماية CIA."
+                  ],
+                  "prerequisites": [
+                    "أساسيات الإنترنت وبروتوكول HTTPS."
+                  ],
+                  "intro": "أمن البيانات يرتكز على السرية (Confidentiality) والسلامة (Integrity) والتوافر (Availability) — وتُسمى مثلث CIA.",
+                  "explanation_sections": [
+                    {
+                      "heading": "التشفير المتماثل وغير المتماثل",
+                      "body": "• المتماثل (Symmetric): مفتاح واحد للتشفير وفك التشفير (سريع لكن توزيع المفتاح تحدٍ).\n• غير المتماثل (Asymmetric): مفتاح عام للتشفير ومفتاح خاص سري لفك التشفير (أساس شهادات HTTPS)."
+                    }
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "التشفير والمصادقة الأمن السيبراني تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "prog_part1"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "prog_u2_l1_q1",
+                      "type": "coding",
+                      "prompt": "اشرح عملياً لماذا يُفضّل استخدام المصادقة الثنائية (2FA) حتى مع وجود كلمة مرور قوية.",
+                      "model_answer": "لأنها تضيف عاملاً مستقلاً (مثل رمز مؤقت على الهاتف)، فإذا سُرقت كلمة المرور وحدها يظل الحساب محمياً.",
+                      "explanation": "الدفاع متعدد الطبقات يقلل خطر اختراق الحسابات بشكل كبير.",
+                      "difficulty": "متوسط",
+                      "skill": "الأمن التطبيقي",
+                      "marks": 2
+                    },
+                    {
+                      "question_id": "prog_u2_l1_q2",
+                      "type": "mcq",
+                      "prompt": "أي عنصر في مثلث CIA يضمن عدم تعديل البيانات أثناء انتقالها أو تخزينها دون إذن؟",
+                      "options": [
+                        "Confidentiality (السرية)",
+                        "Integrity (السلامة)",
+                        "Availability (التوافر)",
+                        "Speed (السرعة)"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "Integrity (السلامة)",
+                      "explanation": "السلامة (Integrity) تعني بقاء البيانات دقيقة وسليمة دون عبث.",
+                      "difficulty": "سهل",
+                      "skill": "مفاهيم الأمن السيبراني",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "prog_u2_l1_q3",
+                      "type": "mcq",
+                      "prompt": "التشفير الذي يستخدم مفتاحاً عاماً للتشفير ومفتاحاً خاصاً لفك التشفير يُسمى:",
+                      "options": [
+                        "المتماثل (Symmetric)",
+                        "غير المتماثل (Asymmetric)",
+                        "الضغط (Compression)",
+                        "التخزين المؤقت (Caching)"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "غير المتماثل (Asymmetric)",
+                      "explanation": "هذا هو أساس التشفير الآمن على الويب عبر بروتوكول HTTPS.",
+                      "difficulty": "متوسط",
+                      "skill": "التشفير",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                }
+              ]
+            },
+            {
+              "unit_id": "prog_u3",
+              "title": "الوحدة الثالثة: تطوير تطبيقات الويب",
+              "lessons": [
+                {
+                  "lesson_id": "prog_u3_l1",
+                  "title": "بنية تطبيقات الويب والواجهة الأمامية (HTML / CSS / JS)",
+                  "order_index": 1,
+                  "estimated_minutes": 30,
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "code_language": "HTML / JavaScript",
+                  "code_snippet": "<!-- هيكل بسيط لبطاقة طالب -->\n<div id=\"card\">\n  <h2>مرحباً يا طالب البكالوريا</h2>\n  <button onclick=\"greet()\">اضغط هنا</button>\n  <p id=\"msg\"></p>\n</div>\n<script>\n  function greet() {\n    document.getElementById('msg').innerText = 'تم تشغيل التفاعل بنجاح!';\n  }\n</script>",
+                  "objectives": [
+                    "التمييز بين دور العميل (Client) والخادم (Server) في تطبيقات الويب.",
+                    "تحديد وظيفة كل من HTML وCSS وJavaScript في الواجهة الأمامية."
+                  ],
+                  "prerequisites": [
+                    "فهم أساسيات الإنترنت والمتصفح"
+                  ],
+                  "intro": "يعمل كل تطبيق ويب حديث عبر تواصل مستمر بين واجهة يراها المستخدم (العميل) وخادم يعالج البيانات ويعيد الاستجابة.",
+                  "explanation_sections": [
+                    {
+                      "heading": "1. نموذج العميل والخادم (Client-Server)",
+                      "body": "يرسل المتصفح طلباً (HTTP/HTTPS Request) إلى الخادم، فيعالج الخادم الطلب (غالباً بمساعدة قاعدة بيانات) ويرجع استجابة (Response) يعرضها المتصفح.",
+                      "is_official": false
+                    },
+                    {
+                      "heading": "2. مثلث الواجهة الأمامية",
+                      "body": "• HTML: تبني الهيكل والعناصر.\n• CSS: تضبط الألوان والخطوط وتنسيق التخطيط.\n• JavaScript: تضيف التفاعل والحركة ومنطق الواجهة.",
+                      "is_official": false
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "HTTP / HTTPS",
+                      "definition": "بروتوكول نقل صفحات الويب؛ والنسخة HTTPS مشفّرة لحماية البيانات.",
+                      "en": "HyperText Transfer Protocol Secure"
+                    },
+                    {
+                      "term": "Frontend",
+                      "definition": "الجزء المرئي من تطبيق الويب الذي يتفاعل معه المستخدم مباشرة.",
+                      "en": "Frontend"
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "تتبّع تنفيذ كود البطاقة التفاعلية",
+                      "problem": "ماذا يحدث عند الضغط على زر «اضغط هنا» في الكود أعلاه؟",
+                      "steps": [
+                        "المتصفح يربط حدث onclick بالدالة greet()",
+                        "الدالة تبحث عن العنصر ذي المعرّف msg",
+                        "تُحدّث نص الفقرة داخل الصفحة دون إعادة تحميلها"
+                      ],
+                      "final_answer": "يظهر النص: «تم تشغيل التفاعل بنجاح!»",
+                      "is_real_life": true
+                    }
+                  ],
+                  "formulas_or_rules": [
+                    "HTML = هيكل • CSS = مظهر • JS = تفاعل"
+                  ],
+                  "common_mistakes": [
+                    "الخلط بين وظيفة CSS وJavaScript في إنشاء التفاعل البرمجي."
+                  ],
+                  "summary_points": [
+                    "تطبيق الويب يفصل بين الواجهة الأمامية والخلفية لتسهيل الصيانة والأمان."
+                  ],
+                  "memorize_points": [
+                    "Request → Server → Database → Response"
+                  ],
+                  "suggested_video_search_query": "البرمجة والذكاء الاصطناعي البكالوريا المصرية تطوير تطبيقات الويب",
+                  "questions": [
+                    {
+                      "question_id": "prog_u3_l1_q1",
+                      "type": "mcq",
+                      "prompt": "أيُّ تقنية مسؤولة أساساً عن إضافة التفاعل الفوري داخل صفحة الويب دون إعادة تحميلها؟",
+                      "options": [
+                        "HTML",
+                        "CSS",
+                        "JavaScript",
+                        "JPG"
+                      ],
+                      "correct_index": 2,
+                      "model_answer": "JavaScript",
+                      "explanation": "JavaScript تتحكم في الأحداث وتعديل عناصر الصفحة ديناميكياً.",
+                      "difficulty": "سهل",
+                      "skill": "التمييز التقني"
+                    },
+                    {
+                      "question_id": "prog_u3_l1_q2",
+                      "type": "true_false",
+                      "prompt": "استخدام بروتوكول HTTPS يشفّر الاتصال بين المتصفح والخادم مقارنةً بـ HTTP.",
+                      "options": [
+                        "صح",
+                        "خطأ"
+                      ],
+                      "correct_index": 0,
+                      "model_answer": "صح",
+                      "explanation": "حرف S يرمز إلى Secure أي اتصال مشفر عبر TLS.",
+                      "difficulty": "سهل",
+                      "skill": "أمن الويب"
+                    },
+                    {
+                      "question_id": "prog_u3_l1_q3",
+                      "type": "coding",
+                      "prompt": "في المثال أعلاه، ما اسم الدالة التي تُنفّذ عند النقر على الزر وما المعرّف الذي تعدّل نصه؟",
+                      "model_answer": "الدالة greet() وتعدّل العنصر الذي يحمل المعرّف id=\"msg\".",
+                      "explanation": "السطر onclick=\"greet()\" يستدعي الدالة التي تستخدم getElementById('msg').",
+                      "difficulty": "متوسط",
+                      "skill": "قراءة وتتبّع الكود"
+                    }
+                  ],
+                  "editorial_note": "مرتبط بوحدة تطوير تطبيقات الويب لمنهج البرمجة والذكاء الاصطناعي 2026–2027 — قيد مطابقة الصفحات الرسمية."
+                }
+              ]
+            },
+            {
+              "unit_id": "prog_u4",
+              "title": "الوحدة الرابعة: تصميم وتخطيط وتحسين مواقع الويب",
+              "lessons": [
+                {
+                  "lesson_id": "prog_u4_l1",
+                  "title": "أساسيات تجربة المستخدم (UX) وتصميم الواجهات (UI) والتحسين التكراري",
+                  "order_index": 1,
+                  "estimated_minutes": 20,
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "objectives": [
+                    "التفريق الدقيق بين UX (تجربة المستخدم) وUI (واجهة المستخدم).",
+                    "فهم خطوات دورة التحسين التكراري للموقع الإلكتروني."
+                  ],
+                  "prerequisites": [
+                    "معرفة بنية صفحات الويب"
+                  ],
+                  "intro": "لا يكفي أن يعمل الموقع تقنياً؛ يجب أن يكون سهل الاستخدام وواضح التنقل ومريحاً للعين على الهاتف والحاسوب.",
+                  "explanation_sections": [
+                    {
+                      "heading": "1. الفرق بين UX و UI",
+                      "body": "• UX (تجربة المستخدم): تركّز على سهولة الرحلة، سرعة الوصول للمعلومة، وبنية المعلومات.\n• UI (واجهة المستخدم): تركّز على الألوان، الخطوط، التباين، الأزرار، والتناسق البصري.",
+                      "is_official": false
+                    },
+                    {
+                      "heading": "2. دورة التحسين التكراري",
+                      "body": "تخطيط ← تصميم نموذج مبدئي ← اختبار مع مستخدمين حقيقيين ← جمع الملاحظات ← تحسين وإعادة الاختبار.",
+                      "is_official": false
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "Wireframe",
+                      "definition": "مخطط هيكلي مبدئي بالأبيض والأسود لتوزيع عناصر الصفحة قبل التلوين.",
+                      "en": "Wireframe"
+                    }
+                  ],
+                  "examples": [],
+                  "formulas_or_rules": [],
+                  "common_mistakes": [
+                    "استخدام ألوان منخفضة التباين تُصعّب قراءة النصوص."
+                  ],
+                  "summary_points": [
+                    "UX تجيب عن سؤال: كيف يعمل الموقع بسهولة؟ وUI تجيب عن: كيف يبدو بوضوح وجمال؟"
+                  ],
+                  "memorize_points": [
+                    "التباين الواضح والتصميم المتجاوب للهاتف أساسان في UI."
+                  ],
+                  "suggested_video_search_query": "تصميم وتخطيط وتحسين مواقع الويب البكالوريا المصرية UX UI",
+                  "questions": [
+                    {
+                      "question_id": "prog_u4_l1_q1",
+                      "type": "mcq",
+                      "prompt": "اختيار ترتيب القوائم لتقليل عدد النقرات للوصول إلى الدرس يُعدّ من صميم:",
+                      "options": [
+                        "تجربة المستخدم (UX)",
+                        "ضغط الصور",
+                        "تشفير كلمات المرور",
+                        "الاستضافة"
+                      ],
+                      "correct_index": 0,
+                      "model_answer": "تجربة المستخدم (UX)",
+                      "explanation": "UX تهتم بسهولة التنقل وكفاءة رحلة المستخدم.",
+                      "difficulty": "سهل",
+                      "skill": "التفريق المفاهيمي"
+                    },
+                    {
+                      "question_id": "prog_u4_l1_q2",
+                      "type": "mcq",
+                      "prompt": "ما الغرض من المخطط الهيكلي المبدئي (Wireframe)؟",
+                      "options": [
+                        "كتابة قاعدة البيانات",
+                        "تجربة توزيع العناصر قبل التصميم النهائي والألوان",
+                        "شراء اسم النطاق",
+                        "حذف أخطاء الخادم"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "تجربة توزيع العناصر قبل التصميم النهائي والألوان",
+                      "explanation": "يوفّر الوقت ويساعد على تحسين البنية مبكراً.",
+                      "difficulty": "متوسط",
+                      "skill": "التخطيط الهندسي"
+                    }
+                  ],
+                  "editorial_note": "قيد مطابقة الصفحات الرسمية لمنهج البرمجة والذكاء الاصطناعي 2026–2027."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

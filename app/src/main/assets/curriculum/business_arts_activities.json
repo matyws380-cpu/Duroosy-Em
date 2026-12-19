@@ -1,0 +1,863 @@
+{
+  "schema_version": 1,
+  "academic_year": "2026-2027",
+  "grade_label_ar": "الصف الثاني الثانوي — نظام البكالوريا المصرية",
+  "generated_at": "2026-12-19",
+  "subjects": [
+    {
+      "subject_id": "accounting",
+      "title_ar": "المحاسبة",
+      "subtitle_ar": "مسار الأعمال (تختار المحاسبة أو إدارة الأعمال) — 100 درجة",
+      "track": "business",
+      "is_mandatory_in_track": false,
+      "is_excluded_from_total": false,
+      "max_grade": 100,
+      "available_languages": [
+        "العربية",
+        "الإنجليزية"
+      ],
+      "color_hex": "#0F766E",
+      "verification_status": "cover_verified",
+      "verification_note": "ملاحظة مراجعة صريحة: فهرس الجزء الأول من كتاب المحاسبة يحتاج إلى مطابقة مباشرة صفحةً بصفحة مع كتاب الطالب الرسمي 2026–2027. المحتوى الحالي تأسيسي أصلي فقط.",
+      "pdf_assets": [
+        {
+          "asset_id": "acc_part1",
+          "title": "المحاسبة — كتاب الطالب (الجزء الأول)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        },
+        {
+          "asset_id": "acc_assessments",
+          "title": "المحاسبة — كتاب التقييمات",
+          "doc_type": "assessments",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        }
+      ],
+      "sources": [
+        {
+          "title": "مكتبة وزارة التربية والتعليم — البكالوريا المصرية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "مبادئ المحاسبة المالية (قيد مطابقة الفهرس الرسمي)",
+          "units": [
+            {
+              "unit_id": "acc_u1",
+              "title": "معادلة الميزانية والقيد المزدوج",
+              "lessons": [
+                {
+                  "lesson_id": "acc_u1_l1",
+                  "order_index": 1,
+                  "title": "المعادلة المحاسبية وتصنيف الحسابات (أصول / التزامات / حقوق ملكية)",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "تطبيق المعادلة المحاسبية الأساسية بدقة.",
+                    "تحليل أثر العمليات المالية على توازن الميزانية."
+                  ],
+                  "prerequisites": [
+                    "العمليات الحسابية الأساسية."
+                  ],
+                  "intro": "تعتمد كل المحاسبة المالية في العالم على معادلة بسيطة ومتوازنة دائماً: ما تملكه المنشأة يساوي مصادر تمويله.",
+                  "explanation_sections": [
+                    {
+                      "heading": "المعادلة المحاسبية",
+                      "body": "الأصول (Assets) = الالتزامات (Liabilities) + حقوق الملكية (Owner's Equity).\n• الأصول: ممتلكات المنشأة (نقدية، مخزون، معدات).\n• الالتزامات: ديون للغير (قروض، دائنون).\n• حقوق الملكية: رأس المال مضافاً إليه الأرباح ومطروحاً منه المسحوبات."
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "شراء معدات نقداً",
+                      "problem": "اشترت شركة جهاز حاسب نقداً بقيمة 20,000 جنيه. ما أثر ذلك على المعادلة؟",
+                      "steps": [
+                        "المعدات (أصل) زادت بمقدار +20,000.",
+                        "النقدية (أصل) نقصت بمقدار −20,000."
+                      ],
+                      "final_answer": "يبقى إجمالي الأصول ثابتاً وتظل المعادلة متوازنة.",
+                      "is_real_life": true
+                    }
+                  ],
+                  "formulas_or_rules": [
+                    "الأصول = الالتزامات + حقوق الملكية",
+                    "الجانب المدين = الجانب الدائن دائماً"
+                  ],
+                  "common_mistakes": [
+                    "الخلط بين الإيراد وحقوق الملكية أو تسجيل شراء الأصول كمصروف مباشر."
+                  ],
+                  "summary_points": [
+                    "كل عملية مالية تؤثر على حسابين على الأقل مع بقاء المعادلة متوازنة."
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "المعادلة المحاسبية تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "acc_part1",
+                    "acc_assessments"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "acc_u1_l1_q1",
+                      "type": "numeric",
+                      "prompt": "إذا بلغت أصول منشأة 150,000 جنيه والالتزامات 60,000 جنيه، فكم تبلغ حقوق الملكية؟",
+                      "model_answer": "90,000 جنيه.",
+                      "explanation": "حقوق الملكية = الأصول − الالتزامات = 150,000 − 60,000 = 90,000.",
+                      "difficulty": "سهل",
+                      "skill": "التوازن المحاسبي",
+                      "marks": 2
+                    },
+                    {
+                      "question_id": "acc_u1_l1_q2",
+                      "type": "numeric",
+                      "prompt": "منشأة التزاماتها 45,000 جنيه وحقوق ملكيتها 85,000 جنيه. احسب إجمالي الأصول.",
+                      "model_answer": "130,000 جنيه",
+                      "explanation": "الأصول = الالتزامات + حقوق الملكية = 45,000 + 85,000 = 130,000.",
+                      "difficulty": "سهل",
+                      "skill": "المعادلة المحاسبية",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "acc_u1_l1_q3",
+                      "type": "mcq",
+                      "prompt": "أي مما يلي يُصنَّف ضمن الالتزامات (Liabilities)؟",
+                      "options": [
+                        "النقدية في الصندوق",
+                        "معدات المكتب",
+                        "قرض بنكي مستحق السداد",
+                        "رأس مال المالك"
+                      ],
+                      "correct_index": 2,
+                      "model_answer": "قرض بنكي مستحق السداد",
+                      "explanation": "القرض البنكي دين على المنشأة لصالح الغير.",
+                      "difficulty": "سهل",
+                      "skill": "تصنيف الحسابات",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "acc_u1_l1_q4",
+                      "type": "true_false",
+                      "prompt": "شراء أثاث نقداً يزيد إجمالي الأصول بنفس قيمة الأثاث.",
+                      "options": [
+                        "صح",
+                        "خطأ"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "خطأ",
+                      "explanation": "زاد أصل (الأثاث) ونقص أصل آخر (النقدية) بنفس القيمة، فيظل إجمالي الأصول ثابتاً.",
+                      "difficulty": "متوسط",
+                      "skill": "تحليل العمليات المالية",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "business_admin",
+      "title_ar": "إدارة الأعمال",
+      "subtitle_ar": "مسار الأعمال (تختار المحاسبة أو إدارة الأعمال) — 100 درجة",
+      "track": "business",
+      "is_mandatory_in_track": false,
+      "is_excluded_from_total": false,
+      "max_grade": 100,
+      "available_languages": [
+        "العربية",
+        "الإنجليزية",
+        "الفرنسية"
+      ],
+      "color_hex": "#0369A1",
+      "verification_status": "cover_verified",
+      "verification_note": "متاحة رسمياً باللغات العربية والإنجليزية والفرنسية. ترتيب الوحدات الفرعية يحتاج مراجعة نهائية مقابل كتاب الطالب الرسمي.",
+      "pdf_assets": [
+        {
+          "asset_id": "ba_part1",
+          "title": "إدارة الأعمال — كتاب الطالب (الجزء الأول)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        }
+      ],
+      "sources": [
+        {
+          "title": "مكتبة وزارة التربية والتعليم — البكالوريا المصرية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "أساسيات الإدارة والمنظمات",
+          "units": [
+            {
+              "unit_id": "ba_u1",
+              "title": "وظائف الإدارة الأربع",
+              "lessons": [
+                {
+                  "lesson_id": "ba_u1_l1",
+                  "order_index": 1,
+                  "title": "التخطيط، التنظيم، التوجيه والقيادة، والرقابة",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "تعريف الوظائف الأربع للعملية الإدارية.",
+                    "التمييز بين الكفاءة (Efficiency) والفعالية (Effectiveness)."
+                  ],
+                  "prerequisites": [
+                    "مفهوم العمل الجماعي والمشروع."
+                  ],
+                  "intro": "نجاح أي شركة أو فريق عمل يعتمد على أربع ركائز مترابطة تشكّل العملية الإدارية الحديثة.",
+                  "explanation_sections": [
+                    {
+                      "heading": "الوظائف الأربع للإدارة",
+                      "body": "1) التخطيط (Planning): تحديد الأهداف وكيفية تحقيقها.\n2) التنظيم (Organizing): توزيع المهام والصلاحيات والموارد.\n3) التوجيه والقيادة (Leading): تحفيز الفريق والتواصل معه.\n4) الرقابة (Controlling): قياس الأداء الفعلي ومقارنته بالمخطط وتصحيح الانحرافات."
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "الكفاءة",
+                      "definition": "إنجاز العمل بأقل موارد وتكلفة ممكنة (فعل الأشياء بطريقة صحيحة).",
+                      "english_term": "Efficiency"
+                    },
+                    {
+                      "term": "الفعالية",
+                      "definition": "تحقيق الأهداف المخططة فعلياً (فعل الأشياء الصحيحة).",
+                      "english_term": "Effectiveness"
+                    }
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "وظائف الإدارة إدارة الأعمال تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "ba_part1"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "ba_u1_l1_q1",
+                      "type": "mcq",
+                      "prompt": "أي وظيفة إدارية تختص بمقارنة الأداء الفعلي بالمعايير المخططة وتصحيح الانحرافات؟",
+                      "options": [
+                        "التخطيط",
+                        "التنظيم",
+                        "التوجيه",
+                        "الرقابة"
+                      ],
+                      "correct_index": 3,
+                      "model_answer": "الرقابة",
+                      "explanation": "الرقابة تتأكد من أن العمل يسير وفق الخطة وتعالج أي انحراف.",
+                      "difficulty": "سهل",
+                      "skill": "المفاهيم الإدارية",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "ba_u1_l1_q2",
+                      "type": "mcq",
+                      "prompt": "تحقيق الأهداف المخططة حتى لو ارتفعت التكلفة نسبياً يُعبّر أساساً عن:",
+                      "options": [
+                        "الكفاءة",
+                        "الفعالية",
+                        "الرقابة",
+                        "التخطيط"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "الفعالية",
+                      "explanation": "الفعالية = إنجاز الهدف الصحيح، أما الكفاءة = أقل موارد وتكلفة.",
+                      "difficulty": "متوسط",
+                      "skill": "الكفاءة مقابل الفعالية",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "ba_u1_l1_q3",
+                      "type": "true_false",
+                      "prompt": "وظيفة التنظيم تعني توزيع المهام والصلاحيات وتحديد علاقات العمل بين الأفراد.",
+                      "options": [
+                        "صح",
+                        "خطأ"
+                      ],
+                      "correct_index": 0,
+                      "model_answer": "صح",
+                      "explanation": "التنظيم هو بناء الهيكل وتوزيع المسؤوليات والموارد.",
+                      "difficulty": "سهل",
+                      "skill": "وظائف الإدارة",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "psychology",
+      "title_ar": "علم النفس",
+      "subtitle_ar": "مسار الآداب والفنون (تختار علم النفس أو اللغة الثانية) — 100 درجة",
+      "track": "arts",
+      "is_mandatory_in_track": false,
+      "is_excluded_from_total": false,
+      "max_grade": 100,
+      "available_languages": [
+        "العربية"
+      ],
+      "color_hex": "#BE185D",
+      "verification_status": "toc_extracted",
+      "verification_note": "تم التحقق من الموضوعات الرئيسية (نشأة علم النفس، الدوافع والانفعالات، العمليات المعرفية، نظريات التعلم). مطابقة الفهرس صفحةً بصفحة مع كتاب الوزارة ما زالت قيد المراجعة.",
+      "pdf_assets": [
+        {
+          "asset_id": "psy_part1",
+          "title": "علم النفس — كتاب الطالب (الجزء الأول)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        }
+      ],
+      "sources": [
+        {
+          "title": "مكتبة وزارة التربية والتعليم — البكالوريا المصرية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "الجزء الأول — أساسيات علم النفس",
+          "units": [
+            {
+              "unit_id": "psy_u1",
+              "title": "نشأة علم النفس وتطوره",
+              "lessons": [
+                {
+                  "lesson_id": "psy_u1_l1",
+                  "order_index": 1,
+                  "title": "مراحل تطور علم النفس وأهم مدارسه",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "تتبع انتقال علم النفس من الفلسفة إلى العلم التجريبي.",
+                    "المقارنة بين المدارس البنائية والوظيفية والسلوكية والمعرفية والتحليل النفسي."
+                  ],
+                  "prerequisites": [
+                    "مفهوم المنهج العلمي والملاحظة والتجربة."
+                  ],
+                  "intro": "استقل علم النفس كعلم تجريبي رسمي عام 1879 على يد ولهلم فونت حين أسس أول معمل لعلم النفس في ألمانيا.",
+                  "explanation_sections": [
+                    {
+                      "heading": "المراحل الثلاث",
+                      "body": "1) المرحلة الفلسفية: دراسة النفس والروح تأملياً.\n2) المرحلة الفسيولوجية: تأسيس فونت لأول معمل تجريبي (1879).\n3) مرحلة الاستقلال: دراسة السلوك الظاهري والعمليات العقلية بمناهج علمية."
+                    },
+                    {
+                      "heading": "أبرز المدارس النفسية",
+                      "body": "• السلوكية (واطسون/سكينر): تركز على السلوك الظاهري القابل للملاحظة.\n• التحليل النفسي (فرويد): تركز على اللاشعور وخبرات الطفولة.\n• المعرفية: تركز على العمليات العقلية كالانتباه والذاكرة والتفكير."
+                    }
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "نشأة علم النفس وتطوره تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "psy_part1"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "psy_u1_l1_q1",
+                      "type": "mcq",
+                      "prompt": "المدرسة التي تركز أساساً على دراسة السلوك الظاهري القابل للملاحظة والقياس هي:",
+                      "options": [
+                        "التحليل النفسي",
+                        "السلوكية",
+                        "البنائية",
+                        "الفلسفية"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "السلوكية",
+                      "explanation": "رفضت المدرسة السلوكية الاعتماد على الاستبطان وركزت على المثير والاستجابة الظاهرين.",
+                      "difficulty": "سهل",
+                      "skill": "التمييز بين المدارس",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "psy_u1_l1_q2",
+                      "type": "mcq",
+                      "prompt": "مؤسس أول معمل تجريبي لعلم النفس عام 1879 في ألمانيا هو:",
+                      "options": [
+                        "سيغموند فرويد",
+                        "ولهلم فونت",
+                        "جون واطسون",
+                        "سكينر"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "ولهلم فونت",
+                      "explanation": "تأسيس فونت لمعمل لايبزج عام 1879 مثّل الاستقلال الرسمي لعلم النفس كعلم تجريبي.",
+                      "difficulty": "سهل",
+                      "skill": "تاريخ علم النفس",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "psy_u1_l1_q3",
+                      "type": "compare",
+                      "prompt": "قارن بإيجاز بين محور اهتمام المدرسة السلوكية والمدرسة المعرفية.",
+                      "model_answer": "السلوكية تركز على السلوك الظاهري القابل للملاحظة والقياس، بينما المعرفية تهتم بالعمليات العقلية الداخلية كالانتباه والذاكرة والتفكير.",
+                      "explanation": "كلا المدرستين أسهمتا في تفسير التعلم البشري بطرق متكاملة.",
+                      "difficulty": "متوسط",
+                      "skill": "المقارنة العلمية",
+                      "marks": 2
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "second_language",
+      "title_ar": "اللغة الأجنبية الثانية",
+      "subtitle_ar": "مسار الآداب والفنون (تختار علم النفس أو اللغة الثانية) — فرنسي / ألماني / إسباني / إيطالي / صيني",
+      "track": "arts",
+      "is_mandatory_in_track": false,
+      "is_excluded_from_total": false,
+      "max_grade": 100,
+      "available_languages": [
+        "الفرنسية",
+        "الألمانية",
+        "الإسبانية",
+        "الإيطالية",
+        "الصينية",
+        "الإنجليزية"
+      ],
+      "color_hex": "#6D28D9",
+      "verification_status": "cover_verified",
+      "verification_note": "تختلف اللغة وفق اختيار الطالب الرسمي في المدرسة. يتم ربط فهرس كل لغة فور التحقق من الكتاب الرسمي المختار.",
+      "pdf_assets": [
+        {
+          "asset_id": "lang2_portal",
+          "title": "كتب اللغات الأجنبية الثانية — البوابة الرسمية",
+          "doc_type": "student_part1",
+          "language": "متعددة",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        }
+      ],
+      "sources": [
+        {
+          "title": "مكتبة وزارة التربية والتعليم — البكالوريا المصرية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "مهارات التواصل الأساسية باللغة الثانية",
+          "units": [
+            {
+              "unit_id": "lang2_u1",
+              "title": "التعارف والحياة اليومية (إطار تأسيسي)",
+              "lessons": [
+                {
+                  "lesson_id": "lang2_u1_l1",
+                  "order_index": 1,
+                  "title": "التحية وتقديم النفس وبناء الجمل اليومية القصيرة",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "cover_verified",
+                  "objectives": [
+                    "توظيف عبارات التحية الرسمية وغير الرسمية.",
+                    "تقديم الاسم والعمر والمدرسة في جمل سليمة."
+                  ],
+                  "intro": "أياً كانت لغتك الثانية (فرنسي/ألماني/إسباني/إيطالي/صيني)، ابدأ بإتقان التعريف بالنفس، الأرقام، وأدوات الاستفهام اليومية.",
+                  "explanation_sections": [
+                    {
+                      "heading": "قاعدة المذاكرة الذكية للغة الثانية",
+                      "body": "اربط كل مفردة جديدة بمثال قصير وتدرب على نطقها بصوت مسموع، ثم راجعها بالبطاقات المتباعدة داخل دروسي يومياً لمدة 10 دقائق."
+                    }
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "شرح اللغة الأجنبية الثانية تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "lang2_portal"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "lang2_u1_l1_q1",
+                      "type": "mcq",
+                      "prompt": "أي استراتيجية تُعد الأكثر فعالية لحفظ مفردات اللغة الأجنبية الثانية يومياً؟",
+                      "options": [
+                        "حفظ 100 كلمة ليلة الامتحان فقط",
+                        "ربط الكلمة بجملة قصيرة ومراجعتها بالمراجعة المتباعدة يومياً",
+                        "تجاهل النطق والاكتفاء بالنسخ",
+                        "الترجمة الحرفية للجمل الطويلة دون سياق"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "ربط الكلمة بجملة قصيرة ومراجعتها بالمراجعة المتباعدة يومياً",
+                      "explanation": "التكرار المتباعد مع السياق يثبّت المفردات في الذاكرة طويلة المدى.",
+                      "difficulty": "سهل",
+                      "skill": "مهارات تعلّم اللغة",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "lang2_u1_l1_q2",
+                      "type": "true_false",
+                      "prompt": "التدرب على التحدث بصوت مسموع يساعد على تثبيت النطق وبناء الثقة في التواصل.",
+                      "options": [
+                        "صح",
+                        "خطأ"
+                      ],
+                      "correct_index": 0,
+                      "model_answer": "صح",
+                      "explanation": "الممارسة الصوتية تُفعّل الذاكرة السمعية والعضلية معاً.",
+                      "difficulty": "سهل",
+                      "skill": "التواصل الشفهي",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18",
+                  "editorial_note": "محتوى إرشادي عام — يُستكمل تفصيل كل لغة حسب النسخة المعتمدة."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "financial_literacy",
+      "title_ar": "الثقافة المالية",
+      "subtitle_ar": "نشاط/مادة أساسية لجميع المسارات — خارج المجموع الكلي",
+      "track": "activities",
+      "is_mandatory_in_track": true,
+      "is_excluded_from_total": true,
+      "max_grade": 0,
+      "available_languages": [
+        "العربية",
+        "الإنجليزية"
+      ],
+      "color_hex": "#D97706",
+      "verification_status": "toc_extracted",
+      "verification_note": "تم التحقق من محاور الثقافة المالية (النقود، الموازنة، الادخار، الائتمان، ريادة الأعمال، الاستثمار) وتوافرها بالعربية والإنجليزية خارج المجموع.",
+      "pdf_assets": [
+        {
+          "asset_id": "fin_part1",
+          "title": "الثقافة المالية — كتاب الطالب",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "is_direct_pdf": false,
+          "verification_status": "link_found_only"
+        }
+      ],
+      "sources": [
+        {
+          "title": "مكتبة وزارة التربية والتعليم — الثقافة المالية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "أساسيات الوعي المالي",
+          "units": [
+            {
+              "unit_id": "fin_u1",
+              "title": "الموازنة والادخار والتخطيط المالي الشخصي",
+              "lessons": [
+                {
+                  "lesson_id": "fin_u1_l1",
+                  "order_index": 1,
+                  "title": "إعداد الموازنة الشخصية وقاعدة (الاحتياجات مقابل الرغبات)",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "التمييز بين الاحتياجات الضرورية والرغبات.",
+                    "توزيع الدخل باستخدام قاعدة 50/30/20."
+                  ],
+                  "intro": "الثقافة المالية تساعدك على اتخاذ قرارات واعية بالمال قبل دخول الجامعة وسوق العمل.",
+                  "explanation_sections": [
+                    {
+                      "heading": "قاعدة الموازنة 50 / 30 / 20",
+                      "body": "• 50% للاحتياجات الأساسية (مواصلات، طعام، دراسة).\n• 30% للرغبات الشخصية.\n• 20% للادخار والطوارئ."
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "توزيع مصروف شهري",
+                      "problem": "إذا كان دخلك الشهري 1,000 جنيه، كيف توزّعه وفق قاعدة 50/30/20؟",
+                      "steps": [
+                        "50% احتياجات = 500 جنيه",
+                        "30% رغبات = 300 جنيه",
+                        "20% ادخار = 200 جنيه"
+                      ],
+                      "final_answer": "500 احتياجات / 300 رغبات / 200 ادخار.",
+                      "is_real_life": true
+                    }
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "الثقافة المالية تانية بكالوريا 2027",
+                  "linked_pdf_ids": [
+                    "fin_part1"
+                  ],
+                  "questions": [
+                    {
+                      "question_id": "fin_u1_l1_q1",
+                      "type": "mcq",
+                      "prompt": "وفق قاعدة 50/30/20، النسبة المخصصة للادخار والطوارئ هي:",
+                      "options": [
+                        "10%",
+                        "20%",
+                        "30%",
+                        "50%"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "20%",
+                      "explanation": "تُخصص 50% للاحتياجات، 30% للرغبات، و20% للادخار.",
+                      "difficulty": "سهل",
+                      "skill": "التخطيط المالي",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "fin_u1_l1_q2",
+                      "type": "numeric",
+                      "prompt": "إذا كان مصروفك الشهري 2,000 جنيه، فكم تبلغ حصة الاحتياجات (50%) وحصة الادخار (20%) وفق قاعدة 50/30/20؟",
+                      "model_answer": "1,000 جنيه للاحتياجات و 400 جنيه للادخار",
+                      "explanation": "50% من 2000 = 1000، و20% من 2000 = 400 (والمتبقي 600 للرغبات).",
+                      "difficulty": "سهل",
+                      "skill": "تطبيق الموازنة",
+                      "marks": 2
+                    },
+                    {
+                      "question_id": "fin_u1_l1_q3",
+                      "type": "mcq",
+                      "prompt": "أي مما يلي يُعد (احتياجاً أساسياً) لا (رغبة كمالية)؟",
+                      "options": [
+                        "ترقية هاتف يعمل جيداً",
+                        "المواصلات اليومية إلى المدرسة",
+                        "اشتراك لعبة فيديو إضافي",
+                        "شراء حذاء فاخر لمناسبة واحدة"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "المواصلات اليومية إلى المدرسة",
+                      "explanation": "المواصلات للتعليم ضرورة أساسية لاستمرار الدراسة.",
+                      "difficulty": "سهل",
+                      "skill": "الاحتياجات مقابل الرغبات",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                },
+                {
+                  "lesson_id": "fin_u1_l2",
+                  "title": "دور النقود ونظام المقايضة وعيوبه",
+                  "order_index": 2,
+                  "estimated_minutes": 18,
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "objectives": [
+                    "تفسير كيف عمل نظام المقايضة ولماذا ظهرت النقود.",
+                    "تعداد الوظائف الأساسية للنقود في الاقتصاد الحديث."
+                  ],
+                  "prerequisites": [
+                    "التمييز بين الدخل والمصروف"
+                  ],
+                  "intro": "قبل اختراع النقود كان الناس يبادلون السلع مباشرةً فيما يُعرف بنظام المقايضة، لكنه واجه صعوبات عملية كبيرة.",
+                  "explanation_sections": [
+                    {
+                      "heading": "1. عيوب نظام المقايضة",
+                      "body": "• صعوبة توافق الرغبات بين الطرفين في الوقت نفسه.\n• صعوبة تجزئة بعض السلع.\n• غياب مقياس موحّد للقيمة.\n• صعوبة تخزين السلع القابلة للتلف لفترات طويلة.",
+                      "is_official": false
+                    },
+                    {
+                      "heading": "2. الوظائف الأساسية للنقود",
+                      "body": "وسيط للتبادل، مقياس للقيمة، ومخزن للقيمة.",
+                      "is_official": false
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "المقايضة",
+                      "definition": "مبادلة سلعة أو خدمة بسلعة أو خدمة أخرى مباشرة دون استخدام النقود.",
+                      "en": "Barter"
+                    }
+                  ],
+                  "examples": [],
+                  "formulas_or_rules": [],
+                  "common_mistakes": [
+                    "الاعتقاد أن النقود تقتصر على الأوراق النقدية فقط دون وسائل الدفع الرقمية."
+                  ],
+                  "summary_points": [
+                    "النقود حلت مشكلة توافق الرغبات وأتاحت الادخار والتسعير الدقيق."
+                  ],
+                  "memorize_points": [
+                    "وظائف النقود الثلاث: وسيط للتبادل • مقياس للقيمة • مخزن للقيمة."
+                  ],
+                  "suggested_video_search_query": "الثقافة المالية البكالوريا المصرية دور النقود والمقايضة",
+                  "questions": [
+                    {
+                      "question_id": "fin_u1_l2_q1",
+                      "type": "mcq",
+                      "prompt": "أيُّ مما يلي يُعدّ من أبرز عيوب نظام المقايضة؟",
+                      "options": [
+                        "سهولة التسعير",
+                        "صعوبة توافق الرغبات بين الطرفين",
+                        "ثبات القيمة للأبد",
+                        "سهولة حمل السلع الثقيلة"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "صعوبة توافق الرغبات بين الطرفين",
+                      "explanation": "قد يمتلك شخص سلعة لا يحتاجها الآخر في اللحظة نفسها.",
+                      "difficulty": "سهل",
+                      "skill": "الفهم الاقتصادي"
+                    },
+                    {
+                      "question_id": "fin_u1_l2_q2",
+                      "type": "mcq",
+                      "prompt": "عندما تستخدم النقود لمعرفة سعر كتاب ومقارنته بسعر حقيبة، فهذه وظيفة:",
+                      "options": [
+                        "مقياس للقيمة",
+                        "مقايضة مباشرة",
+                        "انكماش مالي",
+                        "تلف السلع"
+                      ],
+                      "correct_index": 0,
+                      "model_answer": "مقياس للقيمة",
+                      "explanation": "التسعير والمقارنة بين قيم السلع تمثل وظيفة النقود كمقياس للقيمة.",
+                      "difficulty": "سهل",
+                      "skill": "التطبيق الاقتصادي"
+                    }
+                  ],
+                  "editorial_note": "مستمد من محور أساسيات النقود والتمويل بالثقافة المالية (2026–2027) — قيد مطابقة الصفحات الرسمية."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "physical_education",
+      "title_ar": "التربية الرياضية",
+      "subtitle_ar": "نشاط عملي إجباري لجميع المسارات — خارج المجموع الكلي",
+      "track": "activities",
+      "is_mandatory_in_track": true,
+      "is_excluded_from_total": true,
+      "max_grade": 0,
+      "available_languages": [
+        "العربية"
+      ],
+      "color_hex": "#16A34A",
+      "verification_status": "cover_verified",
+      "verification_note": "نشاط إجباري خارج المجموع يُقيّم عملياً في المدرسة.",
+      "pdf_assets": [],
+      "sources": [
+        {
+          "title": "قرارات وزارة التربية والتعليم — أنشطة البكالوريا المصرية",
+          "url": "https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/",
+          "priority": 1,
+          "verified_date": "2026-12-18"
+        }
+      ],
+      "parts": [
+        {
+          "part_number": 1,
+          "title": "اللياقة البدنية والصحية للطلاب",
+          "units": [
+            {
+              "unit_id": "pe_u1",
+              "title": "النشاط البدني وإدارة التوتر أثناء المذاكرة",
+              "lessons": [
+                {
+                  "lesson_id": "pe_u1_l1",
+                  "order_index": 1,
+                  "title": "أهمية الإحماء والحركة اليومية للتركيز والذاكرة",
+                  "page_start": null,
+                  "page_end": null,
+                  "content_status": "content_reviewed",
+                  "objectives": [
+                    "تطبيق روتين إحماء آمن.",
+                    "تنظيم فواصل الحركة بين جلسات المذاكرة."
+                  ],
+                  "intro": "ممارسة 20–30 دقيقة من النشاط البدني يومياً ترفع تدفق الأكسجين للدماغ وتحسن جودة النوم والذاكرة.",
+                  "explanation_sections": [
+                    {
+                      "heading": "روتين سريع بين جلسات المذاكرة",
+                      "body": "كل 45–50 دقيقة مذاكرة، قف لمدة 5 دقائق ومارس تمارين إطالة للرقبة والكتفين وتنفس عميق (4 ثوانٍ شهيق – 4 ثوانٍ حبس – 6 ثوانٍ زفير)."
+                    }
+                  ],
+                  "videos": [],
+                  "suggested_video_search_query": "تمارين إطالة وتنفس للمذاكرة",
+                  "linked_pdf_ids": [],
+                  "questions": [
+                    {
+                      "question_id": "pe_u1_l1_q1",
+                      "type": "mcq",
+                      "prompt": "أفضل توقيت لعمل تمارين إطالة وتنفس عميق خفيفة أثناء المذاكرة هو:",
+                      "options": [
+                        "مرة واحدة كل 6 ساعات متواصلة",
+                        "لمدة 5 دقائق كل 45–50 دقيقة مذاكرة",
+                        "أثناء حل الامتحان فقط",
+                        "تجنب الحركة تماماً"
+                      ],
+                      "correct_index": 1,
+                      "model_answer": "لمدة 5 دقائق كل 45–50 دقيقة مذاكرة",
+                      "explanation": "الفواصل الحركية القصيرة تجدد تدفق الدم للدماغ وتحمي الظهر والرقبة وتزيد التركيز.",
+                      "difficulty": "سهل",
+                      "skill": "الصحة الدراسية",
+                      "marks": 1
+                    },
+                    {
+                      "question_id": "pe_u1_l1_q2",
+                      "type": "true_false",
+                      "prompt": "الإحماء الخفيف قبل النشاط الرياضي يقلل خطر الإصابات العضلية.",
+                      "options": [
+                        "صح",
+                        "خطأ"
+                      ],
+                      "correct_index": 0,
+                      "model_answer": "صح",
+                      "explanation": "يرفع الإحماء حرارة العضلات وتدفق الدم فيها تدريجياً.",
+                      "difficulty": "سهل",
+                      "skill": "السلامة الرياضية",
+                      "marks": 1
+                    }
+                  ],
+                  "last_verified": "2026-12-18"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Server-side allowlisted administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "description": "Optional display label for the administrator" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "AppRating": {
+      "title": "AppRating",
+      "description": "One editable rating per authenticated account.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "stars": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "section": { "type": "string" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorDisplayName", "stars", "section", "comment", "createdAt", "updatedAt"]
+    },
+    "CommunityOpinion": {
+      "title": "CommunityOpinion",
+      "description": "User feedback post with liked, disliked, and needs-improvement fields.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "likedText": { "type": "string" },
+        "dislikedText": { "type": "string" },
+        "improvementText": { "type": "string" },
+        "section": { "type": "string" },
+        "likesCount": { "type": "integer", "minimum": 0 },
+        "commentsCount": { "type": "integer", "minimum": 0 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorDisplayName", "likedText", "dislikedText", "improvementText", "section", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "OpinionLike": {
+      "title": "OpinionLike",
+      "description": "Per-user like marker preventing duplicate likes on an opinion.",
+      "type": "object",
+      "properties": {
+        "userUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userUid", "createdAt"]
+    },
+    "OpinionComment": {
+      "title": "OpinionComment",
+      "description": "Reply or comment on a community opinion.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorDisplayName", "text", "createdAt"]
+    },
+    "FeatureSuggestion": {
+      "title": "FeatureSuggestion",
+      "description": "User feature proposal with voting, status lifecycle, admin reply, and merge target.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "section": { "type": "string" },
+        "votesCount": { "type": "integer", "minimum": 0 },
+        "status": { "type": "string", "enum": ["NEW", "REVIEWING", "PLANNED", "IN_PROGRESS", "DONE", "WONT_FIX"] },
+        "adminReply": { "type": "string" },
+        "mergedIntoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorDisplayName", "title", "description", "section", "votesCount", "status", "adminReply", "mergedIntoId", "createdAt", "updatedAt"]
+    },
+    "SuggestionVote": {
+      "title": "SuggestionVote",
+      "description": "Per-user vote marker preventing duplicate votes on a suggestion.",
+      "type": "object",
+      "properties": {
+        "userUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userUid", "createdAt"]
+    },
+    "BugReport": {
+      "title": "BugReport",
+      "description": "Private bug report visible to its owner and administrators.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "referenceCode": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "appVersion": { "type": "string" },
+        "deviceModel": { "type": "string" },
+        "androidVersion": { "type": "string" },
+        "attachmentNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["NEW", "REVIEWING", "PLANNED", "IN_PROGRESS", "DONE", "WONT_FIX"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "referenceCode", "category", "description", "appVersion", "deviceModel", "androidVersion", "attachmentNote", "status", "adminReply", "createdAt", "updatedAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Abuse report submitted by a signed-in user for admin moderation.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["OPINION", "COMMENT", "SUGGESTION"] },
+        "targetId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetType", "targetId", "parentId", "reason", "createdAt"]
+    },
+    "UserNotificationItem": {
+      "title": "UserNotificationItem",
+      "description": "Status update notification delivered to a user's own inbox.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "status", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/Admin" }, "description": "Admin allowlist." },
+    "/app_ratings/{userId}": { "schema": { "$ref": "#/entities/AppRating" }, "description": "One rating per user." },
+    "/community_opinions/{opinionId}": { "schema": { "$ref": "#/entities/CommunityOpinion" }, "description": "Community opinions." },
+    "/community_opinions/{opinionId}/likes/{userId}": { "schema": { "$ref": "#/entities/OpinionLike" }, "description": "Opinion likes." },
+    "/community_opinions/{opinionId}/comments/{commentId}": { "schema": { "$ref": "#/entities/OpinionComment" }, "description": "Opinion comments." },
+    "/feature_suggestions/{suggestionId}": { "schema": { "$ref": "#/entities/FeatureSuggestion" }, "description": "Feature suggestions." },
+    "/feature_suggestions/{suggestionId}/votes/{userId}": { "schema": { "$ref": "#/entities/SuggestionVote" }, "description": "Anti-duplicate votes." },
+    "/bug_reports/{reportId}": { "schema": { "$ref": "#/entities/BugReport" }, "description": "Bug reports (owner/admin only)." },
+    "/content_reports/{reportId}": { "schema": { "$ref": "#/entities/ContentReport" }, "description": "Abuse reports." },
+    "/user_notifications/{userId}/items/{notifId}": { "schema": { "$ref": "#/entities/UserNotificationItem" }, "description": "Status change notifications." }
+  }
+}
