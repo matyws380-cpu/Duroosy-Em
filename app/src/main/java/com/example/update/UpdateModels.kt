@@ -18,7 +18,7 @@ object UpdateConfig {
 
   val latestJsonUrl: String
     get() =
-      "https://raw.githubusercontent.com/$GITHUB_OWNER/$GITHUB_REPO/$LATEST_JSON_BRANCH/latest.json"
+      "https://github.com/$GITHUB_OWNER/$GITHUB_REPO/releases/latest/download/latest.json"
 }
 
 data class UpdateInfo(
