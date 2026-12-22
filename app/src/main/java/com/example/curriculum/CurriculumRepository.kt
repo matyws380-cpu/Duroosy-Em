@@ -267,7 +267,164 @@ object CurriculumRepository {
           CurriculumTerm(
             term = t.optString("term", ""),
             definition = t.optString("definition", ""),
-            englishTerm = t.optString("en", ""),
+            englishTerm = t.optString("en", t.optString("english_term", "")),
+            simpleExplanation = t.optString("simple_explanation", ""),
+            example = t.optString("example", ""),
+            relatedTerms = t.optJSONArray("related_terms").toStringList(),
+          )
+        )
+      }
+    }
+
+    val summarySecArr = obj.optJSONArray("summary_sections") ?: JSONArray()
+    val summarySections = buildList {
+      for (i in 0 until summarySecArr.length()) {
+        val s = summarySecArr.optJSONObject(i) ?: continue
+        add(
+          CurriculumSection(
+            heading = s.optString("heading", ""),
+            body = s.optString("body", ""),
+            isOfficialDistinction = s.optBoolean("is_official", false),
+          )
+        )
+      }
+    }
+
+    val formulasArr = obj.optJSONArray("formulas") ?: JSONArray()
+    val formulas = buildList {
+      for (i in 0 until formulasArr.length()) {
+        val f = formulasArr.optJSONObject(i) ?: continue
+        add(
+          CurriculumFormula(
+            title = f.optString("title", ""),
+            formula = f.optString("formula", ""),
+            meaning = f.optString("meaning", ""),
+            symbolsAndUnits = f.optJSONArray("symbols_and_units").toStringList(),
+            whenToUse = f.optString("when_to_use", ""),
+            conditions = f.optString("conditions", ""),
+            derivation = f.optString("derivation", ""),
+            commonMistake = f.optString("common_mistake", ""),
+          )
+        )
+      }
+    }
+
+    val workedArr = obj.optJSONArray("worked_problems") ?: JSONArray()
+    val workedProblems = buildList {
+      for (i in 0 until workedArr.length()) {
+        val wp = workedArr.optJSONObject(i) ?: continue
+        add(
+          CurriculumWorkedProblem(
+            title = wp.optString("title", "مسألة محلولة"),
+            givens = wp.optJSONArray("givens").toStringList(),
+            required = wp.optString("required", ""),
+            formula = wp.optString("formula", ""),
+            formulaReason = wp.optString("formula_reason", ""),
+            substitution = wp.optString("substitution", ""),
+            steps = wp.optJSONArray("steps").toStringList(),
+            finalAnswer = wp.optString("final_answer", ""),
+            unit = wp.optString("unit", ""),
+            sanityCheck = wp.optString("sanity_check", ""),
+            difficulty = wp.optString("difficulty", "متوسط"),
+          )
+        )
+      }
+    }
+
+    val expArr = obj.optJSONArray("experiments") ?: JSONArray()
+    val experiments = buildList {
+      for (i in 0 until expArr.length()) {
+        val ex = expArr.optJSONObject(i) ?: continue
+        add(
+          CurriculumExperiment(
+            title = ex.optString("title", "تجربة عملية"),
+            goal = ex.optString("goal", ""),
+            tools = ex.optJSONArray("tools").toStringList(),
+            steps = ex.optJSONArray("steps").toStringList(),
+            observation = ex.optString("observation", ""),
+            result = ex.optString("result", ""),
+          )
+        )
+      }
+    }
+
+    val timelineArr = obj.optJSONArray("timeline_events") ?: JSONArray()
+    val timelineEvents = buildList {
+      for (i in 0 until timelineArr.length()) {
+        val ev = timelineArr.optJSONObject(i) ?: continue
+        add(
+          CurriculumTimelineEvent(
+            dateText = ev.optString("date_text", ""),
+            event = ev.optString("event", ""),
+            people = ev.optJSONArray("people").toStringList(),
+            place = ev.optString("place", ""),
+            causes = ev.optString("causes", ""),
+            results = ev.optString("results", ""),
+            beforeAndAfter = ev.optString("before_and_after", ""),
+          )
+        )
+      }
+    }
+
+    val placesArr = obj.optJSONArray("places") ?: JSONArray()
+    val places = buildList {
+      for (i in 0 until placesArr.length()) {
+        val pl = placesArr.optJSONObject(i) ?: continue
+        add(
+          CurriculumPlace(
+            name = pl.optString("name", ""),
+            type = pl.optString("type", ""),
+            significance = pl.optString("significance", ""),
+          )
+        )
+      }
+    }
+
+    val peopleArr = obj.optJSONArray("people") ?: JSONArray()
+    val people = buildList {
+      for (i in 0 until peopleArr.length()) {
+        val pe = peopleArr.optJSONObject(i) ?: continue
+        add(
+          CurriculumPerson(
+            name = pe.optString("name", ""),
+            period = pe.optString("period", ""),
+            role = pe.optString("role", ""),
+            achievements = pe.optString("achievements", ""),
+            impact = pe.optString("impact", ""),
+          )
+        )
+      }
+    }
+
+    val compArr = obj.optJSONArray("comparisons") ?: JSONArray()
+    val comparisons = buildList {
+      for (i in 0 until compArr.length()) {
+        val c = compArr.optJSONObject(i) ?: continue
+        val rowsArr = c.optJSONArray("rows") ?: JSONArray()
+        val rows = buildList {
+          for (r in 0 until rowsArr.length()) {
+            add(rowsArr.optJSONArray(r).toStringList())
+          }
+        }
+        add(
+          CurriculumComparisonTable(
+            title = c.optString("title", "مقارنة"),
+            headers = c.optJSONArray("headers").toStringList(),
+            rows = rows,
+          )
+        )
+      }
+    }
+
+    val diagArr = obj.optJSONArray("diagrams") ?: JSONArray()
+    val diagrams = buildList {
+      for (i in 0 until diagArr.length()) {
+        val d = diagArr.optJSONObject(i) ?: continue
+        add(
+          CurriculumDiagramInfo(
+            title = d.optString("title", ""),
+            caption = d.optString("caption", ""),
+            elements = d.optJSONArray("elements").toStringList(),
           )
         )
       }
@@ -353,6 +510,21 @@ object CurriculumRepository {
       codeSnippet = obj.optNullableString("code_snippet"),
       codeLanguage = obj.optNullableString("code_language"),
       contentStage = LessonContentStage.fromKey(obj.optString("content_stage")),
+      textbookSource = obj.optString("textbook_source", ""),
+      textbookContentStatus = obj.optString("textbook_content_status", ""),
+      summarySource = obj.optString("summary_source", ""),
+      summaryContentStatus = obj.optString("summary_content_status", ""),
+      summarySections = summarySections,
+      formulas = formulas,
+      workedProblems = workedProblems,
+      experiments = experiments,
+      timelineEvents = timelineEvents,
+      places = places,
+      people = people,
+      comparisons = comparisons,
+      diagrams = diagrams,
+      finalReviewPoints = obj.optJSONArray("final_review_points").toStringList(),
+      examTips = obj.optJSONArray("exam_tips").toStringList(),
     )
   }
 

@@ -168,7 +168,12 @@ fun GlowingGlassCard(
   content: @Composable ColumnScope.() -> Unit,
 ) {
   val cosmic = LocalCosmicColors.current
-  val borderColor = accentColor?.copy(alpha = if (cosmic.isDark) 0.48f else 0.35f) ?: cosmic.glassBorder
+  val topBorder =
+    if (cosmic.isDark) (accentColor ?: Color.White).copy(alpha = 0.42f)
+    else (accentColor ?: MaterialTheme.colorScheme.outline).copy(alpha = 0.42f)
+  val bottomBorder =
+    accentColor?.copy(alpha = if (cosmic.isDark) 0.16f else 0.14f)
+      ?: cosmic.glassBorder.copy(alpha = if (cosmic.isDark) 0.45f else 0.6f)
   val cardModifier =
     if (onClick != null) modifier.clip(RoundedCornerShape(24.dp)).clickable(onClick = onClick)
     else modifier
@@ -177,10 +182,274 @@ fun GlowingGlassCard(
     modifier = cardModifier.fillMaxWidth(),
     shape = RoundedCornerShape(24.dp),
     color = cosmic.glassSurface,
-    border = BorderStroke(1.dp, borderColor),
-    shadowElevation = if (cosmic.isDark) 8.dp else 2.dp,
+    border = BorderStroke(1.dp, Brush.linearGradient(listOf(topBorder, bottomBorder))),
+    shadowElevation = if (cosmic.isDark) 10.dp else 3.dp,
   ) {
     Column(modifier = Modifier.padding(contentPadding), content = content)
+  }
+}
+
+/**
+ * Dramatic atmospheric banner (deep Royal Blue -> Deep Navy + subtle orbital arcs & gold glow).
+ * Gives key entry screens (Home, Curriculum Hub) an unmistakable flagship EdTech presence.
+ */
+@Composable
+fun HeroCommandBanner(
+  modifier: Modifier = Modifier,
+  onClick: (() -> Unit)? = null,
+  gradientColors: List<Color> = listOf(Color(0xFF0A2454), Color(0xFF1247A8), Color(0xFF0B357A)),
+  contentPadding: PaddingValues = PaddingValues(16.dp),
+  content: @Composable ColumnScope.() -> Unit,
+) {
+  val clickMod =
+    if (onClick != null) modifier.clip(RoundedCornerShape(26.dp)).clickable(onClick = onClick)
+    else modifier
+  Surface(
+    modifier = clickMod.fillMaxWidth(),
+    shape = RoundedCornerShape(26.dp),
+    color = Color.Transparent,
+    border =
+      BorderStroke(
+        1.dp,
+        Brush.linearGradient(
+          listOf(CosmicGold.copy(alpha = 0.55f), Color.White.copy(alpha = 0.25f), CosmicCyan.copy(alpha = 0.35f))
+        ),
+      ),
+    shadowElevation = 12.dp,
+  ) {
+    Box(modifier = Modifier.fillMaxWidth().background(Brush.linearGradient(gradientColors))) {
+      Canvas(modifier = Modifier.matchParentSize()) {
+        // Warm golden halo top-start
+        drawCircle(
+          brush =
+            Brush.radialGradient(
+              colors = listOf(CosmicGold.copy(alpha = 0.22f), Color.Transparent),
+              center = Offset(size.width * 0.12f, size.height * 0.12f),
+              radius = size.minDimension * 0.95f,
+            ),
+          radius = size.minDimension * 0.95f,
+          center = Offset(size.width * 0.12f, size.height * 0.12f),
+        )
+        // Cyan glow bottom-end
+        drawCircle(
+          brush =
+            Brush.radialGradient(
+              colors = listOf(CosmicCyan.copy(alpha = 0.20f), Color.Transparent),
+              center = Offset(size.width * 0.92f, size.height * 0.88f),
+              radius = size.minDimension * 0.85f,
+            ),
+          radius = size.minDimension * 0.85f,
+          center = Offset(size.width * 0.92f, size.height * 0.88f),
+        )
+        // Subtle architectural orbital arcs
+        drawArc(
+          color = Color.White.copy(alpha = 0.08f),
+          startAngle = -60f,
+          sweepAngle = 210f,
+          useCenter = false,
+          topLeft = Offset(size.width * 0.58f, -size.height * 0.45f),
+          size = Size(size.height * 1.55f, size.height * 1.55f),
+          style = Stroke(width = 1.5.dp.toPx()),
+        )
+        drawArc(
+          color = CosmicGold.copy(alpha = 0.14f),
+          startAngle = 110f,
+          sweepAngle = 160f,
+          useCenter = false,
+          topLeft = Offset(-size.height * 0.45f, size.height * 0.28f),
+          size = Size(size.height * 1.2f, size.height * 1.2f),
+          style = Stroke(width = 1.2.dp.toPx()),
+        )
+      }
+      Column(modifier = Modifier.fillMaxWidth().padding(contentPadding), content = content)
+    }
+  }
+}
+
+@Composable
+fun HeroStatPill(
+  text: String,
+  icon: ImageVector? = null,
+  accentColor: Color = CosmicGold,
+  modifier: Modifier = Modifier,
+) {
+  Surface(
+    modifier = modifier,
+    shape = RoundedCornerShape(50),
+    color = Color.White.copy(alpha = 0.14f),
+    border = BorderStroke(0.75.dp, Color.White.copy(alpha = 0.24f)),
+  ) {
+    Row(
+      modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+      if (icon != null) {
+        Icon(icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(13.dp))
+      }
+      Text(
+        text = text,
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.Bold,
+        color = Color.White,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+      )
+    }
+  }
+}
+
+/**
+ * Bold gradient Bento card for primary spotlight destinations on the Home dashboard.
+ */
+@Composable
+fun BentoSpotlightCard(
+  title: String,
+  subtitle: String,
+  icon: ImageVector,
+  gradientColors: List<Color>,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+  badgeText: String? = null,
+  badgeColor: Color = CosmicGold,
+  testTag: String = "",
+) {
+  Surface(
+    onClick = onClick,
+    shape = RoundedCornerShape(22.dp),
+    color = Color.Transparent,
+    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f)),
+    shadowElevation = 8.dp,
+    modifier = modifier.height(114.dp).then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier),
+  ) {
+    Box(modifier = Modifier.fillMaxSize().background(Brush.linearGradient(gradientColors))) {
+      Canvas(modifier = Modifier.matchParentSize()) {
+        drawCircle(
+          color = Color.White.copy(alpha = 0.11f),
+          radius = size.minDimension * 0.62f,
+          center = Offset(size.width * 0.92f, size.height * 0.10f),
+        )
+        drawCircle(
+          color = Color.Black.copy(alpha = 0.10f),
+          radius = size.minDimension * 0.52f,
+          center = Offset(size.width * 0.08f, size.height * 1.05f),
+        )
+      }
+      Column(
+        modifier = Modifier.fillMaxSize().padding(13.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
+      ) {
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.SpaceBetween,
+          verticalAlignment = Alignment.Top,
+        ) {
+          Box(
+            modifier =
+              Modifier.size(38.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(Color.White.copy(alpha = 0.20f))
+                .border(0.75.dp, Color.White.copy(alpha = 0.34f), RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center,
+          ) {
+            Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(21.dp))
+          }
+          if (!badgeText.isNullOrBlank()) {
+            Surface(
+              shape = RoundedCornerShape(50),
+              color = badgeColor.copy(alpha = 0.92f),
+            ) {
+              Text(
+                text = badgeText,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color(0xFF0A1D3B),
+                maxLines = 1,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+              )
+            }
+          }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+          Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.ExtraBold,
+            color = Color.White,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+          )
+          Text(
+            text = subtitle,
+            style = MaterialTheme.typography.labelSmall,
+            color = Color.White.copy(alpha = 0.88f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+          )
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Compact rounded chip card for the scrollable fast-tools rail on the Home dashboard.
+ */
+@Composable
+fun QuickActionChipCard(
+  title: String,
+  icon: ImageVector,
+  accentColor: Color,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+  badgeText: String? = null,
+  testTag: String = "",
+) {
+  val cosmic = LocalCosmicColors.current
+  Surface(
+    onClick = onClick,
+    shape = RoundedCornerShape(18.dp),
+    color = cosmic.glassSurface,
+    border = BorderStroke(1.dp, accentColor.copy(alpha = if (cosmic.isDark) 0.42f else 0.25f)),
+    shadowElevation = if (cosmic.isDark) 4.dp else 1.5.dp,
+    modifier = modifier.then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier),
+  ) {
+    Row(
+      modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Box(
+        modifier =
+          Modifier.size(32.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(Brush.linearGradient(listOf(accentColor, accentColor.copy(alpha = 0.72f)))),
+        contentAlignment = Alignment.Center,
+      ) {
+        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(17.dp))
+      }
+      Text(
+        text = title,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+      )
+      if (!badgeText.isNullOrBlank()) {
+        Surface(
+          shape = RoundedCornerShape(50),
+          color = accentColor.copy(alpha = if (cosmic.isDark) 0.26f else 0.14f),
+        ) {
+          Text(
+            text = badgeText,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.ExtraBold,
+            color = if (cosmic.isDark) Color.White else accentColor,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+          )
+        }
+      }
+    }
   }
 }
 
@@ -397,7 +666,7 @@ fun CosmicAiBotAvatar(modifier: Modifier = Modifier) {
     )
     // Visor screen
     drawRoundRect(
-      color = Color(0xFF0E0B29),
+      color = Color(0xFF071B3A),
       topLeft = Offset(w * 0.25f, h * 0.34f),
       size = Size(w * 0.50f, h * 0.26f),
       cornerRadius = CornerRadius(w * 0.10f, w * 0.10f),

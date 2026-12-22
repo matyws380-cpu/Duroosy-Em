@@ -265,7 +265,7 @@ fun DuroosyDrawerContent(
       DrawerMenuItem(
         label = stringResource(R.string.memorization_helper_title),
         icon = Icons.Filled.PsychologyAlt,
-        accent = Color(0xFF8B5CF6),
+        accent = primary,
         onClick = { onOpenOverlay(AppOverlayRoute.MEMORIZATION) },
         testTag = "drawer_memorization_item",
       )

@@ -1,0 +1,626 @@
+{
+  "subject_id": "english",
+  "version": 1,
+  "lessons": {
+    "en_u1_l1": [
+      {
+        "question_id": "en_b_u1_1",
+        "type": "mcq",
+        "prompt": "The photos _____ online are often heavily edited.",
+        "options": [
+          "posting",
+          "posted",
+          "post",
+          "to post"
+        ],
+        "correct_index": 1,
+        "model_answer": "posted",
+        "explanation": "أصلها which are posted (مبني للمجهول) فتُختصر بـ V3 = posted.",
+        "difficulty": "متوسط",
+        "skill": "Participial Phrases",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u1_2",
+        "type": "mcq",
+        "prompt": "My uncle, _____ lives in Alexandria, is a doctor.",
+        "options": [
+          "that",
+          "which",
+          "who",
+          "whose"
+        ],
+        "correct_index": 2,
+        "model_answer": "who",
+        "explanation": "لا نستخدم that بعد الفاصلة في جمل الوصل غير المحددة؛ للعاقل نستخدم who.",
+        "difficulty": "سهل",
+        "skill": "Non-defining Clauses",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u1_3",
+        "type": "mcq",
+        "prompt": "What does the 'E' stand for in the JRE writing model?",
+        "options": [
+          "Emotion",
+          "Evidence",
+          "Ending",
+          "Essay"
+        ],
+        "correct_index": 1,
+        "model_answer": "Evidence",
+        "explanation": "JRE = Judgement, Reason, Evidence.",
+        "difficulty": "سهل",
+        "skill": "JRE Writing",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u1l1_ext1",
+        "type": "mcq",
+        "prompt": "Choose the correct relative pronoun: The researcher _____ study explored digital well-being won an award.",
+        "options": [
+          "who",
+          "whose",
+          "which",
+          "where"
+        ],
+        "correct_index": 1,
+        "model_answer": "whose",
+        "explanation": "We use 'whose' to show possession before the noun 'study'.",
+        "difficulty": "متوسط",
+        "skill": "Relative Clauses",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u1l1_ext2",
+        "type": "mcq",
+        "prompt": "Choose the correct participial phrase: _____ constantly at bright screens before bed can disturb your sleep.",
+        "options": [
+          "Stare",
+          "Staring",
+          "Stared",
+          "To staring"
+        ],
+        "correct_index": 1,
+        "model_answer": "Staring",
+        "explanation": "A gerund/present participle phrase can act as the subject of a sentence.",
+        "difficulty": "سهل",
+        "skill": "Participial & Gerund Phrases",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u1l1_ext3",
+        "type": "mcq",
+        "prompt": "Which word best means 'excessive use of something'?",
+        "options": [
+          "moderation",
+          "overuse",
+          "balance",
+          "privacy"
+        ],
+        "correct_index": 1,
+        "model_answer": "overuse",
+        "explanation": "'Overuse' refers to using something too much, such as social media overuse.",
+        "difficulty": "سهل",
+        "skill": "Vocabulary",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "en_u2_l1": [
+      {
+        "question_id": "en_b_u2_1",
+        "type": "mcq",
+        "prompt": "If I _____ more free time, I would practice chess daily.",
+        "options": [
+          "have",
+          "had",
+          "will have",
+          "has"
+        ],
+        "correct_index": 1,
+        "model_answer": "had",
+        "explanation": "وجود would practice يدل على الحالة الثانية (Second Conditional) ⇒ ماضي بسيط had.",
+        "difficulty": "سهل",
+        "skill": "Conditionals",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u2_2",
+        "type": "mcq",
+        "prompt": "If water reaches 100°C, it _____.",
+        "options": [
+          "boils",
+          "would boil",
+          "boiled",
+          "will boiling"
+        ],
+        "correct_index": 0,
+        "model_answer": "boils",
+        "explanation": "حقيقة علمية ثابتة (Zero Conditional) ⇒ مضارع بسيط boils.",
+        "difficulty": "سهل",
+        "skill": "Zero Conditional",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u2_3",
+        "type": "mcq",
+        "prompt": "Which word is best for softening an absolute claim (hedging)?",
+        "options": [
+          "always",
+          "never",
+          "tend to",
+          "definitely"
+        ],
+        "correct_index": 2,
+        "model_answer": "tend to",
+        "explanation": "tend to تخفف التعميم وتجعل الأسلوب أكاديمياً.",
+        "difficulty": "سهل",
+        "skill": "Hedging",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u2l1_ext1",
+        "type": "mcq",
+        "prompt": "Choose the correct conditional: If people spent more time outdoors, they _____ less stressed.",
+        "options": [
+          "feel",
+          "will feel",
+          "would feel",
+          "felt"
+        ],
+        "correct_index": 2,
+        "model_answer": "would feel",
+        "explanation": "Second conditional structure: If + past simple, ... would + base verb.",
+        "difficulty": "متوسط",
+        "skill": "Conditionals",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u2l1_ext2",
+        "type": "mcq",
+        "prompt": "Which sentence uses hedging language appropriately for academic writing?",
+        "options": [
+          "Video games always destroy grades.",
+          "Video games may affect study habits if played excessively.",
+          "Nobody should ever play games.",
+          "Playing games definitely guarantees failure."
+        ],
+        "correct_index": 1,
+        "model_answer": "Video games may affect study habits if played excessively.",
+        "explanation": "Hedging uses cautious verbs like 'may', 'might', 'tend to' instead of absolute claims.",
+        "difficulty": "متوسط",
+        "skill": "Hedging Language",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u2l1_ext3",
+        "type": "mcq",
+        "prompt": "What is the opposite of 'passive' leisure?",
+        "options": [
+          "inactive",
+          "active",
+          "idle",
+          "silent"
+        ],
+        "correct_index": 1,
+        "model_answer": "active",
+        "explanation": "Active leisure involves physical or creative engagement, unlike passive scrolling.",
+        "difficulty": "سهل",
+        "skill": "Vocabulary",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "en_u3_l1": [
+      {
+        "question_id": "en_b_u3_1",
+        "type": "mcq",
+        "prompt": "_____ the heavy rain, the festival continued on time.",
+        "options": [
+          "Although",
+          "Because",
+          "Despite",
+          "However"
+        ],
+        "correct_index": 2,
+        "model_answer": "Despite",
+        "explanation": "جاء بعدها اسم (the heavy rain) ومعنى التباين ⇒ Despite.",
+        "difficulty": "متوسط",
+        "skill": "Prepositional Phrases",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u3_2",
+        "type": "mcq",
+        "prompt": "Ancient Egyptian monuments are a lasting _____ to humanity.",
+        "options": [
+          "legacy",
+          "receipt",
+          "password",
+          "salary"
+        ],
+        "correct_index": 0,
+        "model_answer": "legacy",
+        "explanation": "إرث باقٍ = lasting legacy.",
+        "difficulty": "سهل",
+        "skill": "Vocabulary",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u3l1_ext1",
+        "type": "mcq",
+        "prompt": "Choose the right preposition: Ancient Egyptian monuments are famous _____ their engineering precision.",
+        "options": [
+          "of",
+          "for",
+          "at",
+          "on"
+        ],
+        "correct_index": 1,
+        "model_answer": "for",
+        "explanation": "The adjective 'famous' collocates with the preposition 'for'.",
+        "difficulty": "سهل",
+        "skill": "Prepositional Phrases",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u3l1_ext2",
+        "type": "mcq",
+        "prompt": "Choose the best word: Preserving cultural _____ helps future generations understand their identity.",
+        "options": [
+          "heritage",
+          "traffic",
+          "pollution",
+          "budget"
+        ],
+        "correct_index": 0,
+        "model_answer": "heritage",
+        "explanation": "'Cultural heritage' covers monuments, traditions, and shared historical legacy.",
+        "difficulty": "سهل",
+        "skill": "Vocabulary",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u3l1_ext3",
+        "type": "mcq",
+        "prompt": "While archaeologists _____ the site, they discovered pottery from the Middle Kingdom.",
+        "options": [
+          "excavate",
+          "were excavating",
+          "have excavated",
+          "will excavate"
+        ],
+        "correct_index": 1,
+        "model_answer": "were excavating",
+        "explanation": "Use past continuous for a longer background action interrupted by a past simple event.",
+        "difficulty": "متوسط",
+        "skill": "Historical Narrative Tenses",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "en_u4_l1": [
+      {
+        "question_id": "en_b_u4_1",
+        "type": "mcq",
+        "prompt": "She has worked at this hospital _____ five years.",
+        "options": [
+          "since",
+          "for",
+          "ago",
+          "yet"
+        ],
+        "correct_index": 1,
+        "model_answer": "for",
+        "explanation": "مدة زمنية كاملة (five years) تأخذ for.",
+        "difficulty": "سهل",
+        "skill": "since vs for",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u4_2",
+        "type": "mcq",
+        "prompt": "Rarely _____ such careful planning in a student project.",
+        "options": [
+          "we see",
+          "do we see",
+          "we saw",
+          "we seen"
+        ],
+        "correct_index": 1,
+        "model_answer": "do we see",
+        "explanation": "التقديم بكلمة نفي/ندرة Rarely يتطلب Inversion: do we see.",
+        "difficulty": "متوسط",
+        "skill": "Fronting",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u4l1_ext1",
+        "type": "mcq",
+        "prompt": "Choose the correct tense: Consumers _____ much more aware of food waste since the campaign began.",
+        "options": [
+          "become",
+          "became",
+          "have become",
+          "were becoming"
+        ],
+        "correct_index": 2,
+        "model_answer": "have become",
+        "explanation": "Present perfect links a past starting point ('since...') to the present state.",
+        "difficulty": "متوسط",
+        "skill": "Present Perfect",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u4l1_ext2",
+        "type": "mcq",
+        "prompt": "Which sentence uses fronting for emphasis?",
+        "options": [
+          "We rarely ignore local products.",
+          "Rarely do we ignore local products.",
+          "We ignore local products rarely.",
+          "Local products are ignored by us."
+        ],
+        "correct_index": 1,
+        "model_answer": "Rarely do we ignore local products.",
+        "explanation": "Negative adverbs like 'rarely' placed at the start trigger subject-auxiliary inversion.",
+        "difficulty": "صعب",
+        "skill": "Fronting & Inversion",
+        "marks": 2,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u4l1_ext3",
+        "type": "mcq",
+        "prompt": "A 'smart consumer' carefully compares quality and price before making a _____.",
+        "options": [
+          "purchase",
+          "mistake",
+          "rumor",
+          "complaint"
+        ],
+        "correct_index": 0,
+        "model_answer": "purchase",
+        "explanation": "'Make a purchase' is a common natural collocation meaning 'buy something'.",
+        "difficulty": "سهل",
+        "skill": "Vocabulary",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "en_u5_l1": [
+      {
+        "question_id": "en_b_u5_1",
+        "type": "mcq",
+        "prompt": "He is carrying an umbrella in dry sunny weather; he _____ have seen the forecast.",
+        "options": [
+          "must",
+          "can't",
+          "should",
+          "mustn't"
+        ],
+        "correct_index": 1,
+        "model_answer": "can't",
+        "explanation": "الاستنتاج المنفي المؤكد يستخدم can't have + V3.",
+        "difficulty": "متوسط",
+        "skill": "Modal Deduction",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u5_2",
+        "type": "mcq",
+        "prompt": "The match was delayed _____ thick fog.",
+        "options": [
+          "because",
+          "due to",
+          "although",
+          "so"
+        ],
+        "correct_index": 1,
+        "model_answer": "due to",
+        "explanation": "اسم مباشر (thick fog) ⇒ due to.",
+        "difficulty": "سهل",
+        "skill": "Connectors",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u5l1_ext1",
+        "type": "mcq",
+        "prompt": "Choose the best connector: Rising global temperatures occur _____ greenhouse gas emissions.",
+        "options": [
+          "although",
+          "as a result of",
+          "despite",
+          "whereas"
+        ],
+        "correct_index": 1,
+        "model_answer": "as a result of",
+        "explanation": "'As a result of' introduces a cause followed by a noun phrase.",
+        "difficulty": "سهل",
+        "skill": "Cause & Effect Connectors",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u5l1_ext2",
+        "type": "mcq",
+        "prompt": "Modal deduction: The streets are completely dry, so it _____ have rained heavily last night.",
+        "options": [
+          "must",
+          "can't",
+          "should",
+          "needn't"
+        ],
+        "correct_index": 1,
+        "model_answer": "can't",
+        "explanation": "'Can't have + V3' expresses strong certainty that something did NOT happen in the past.",
+        "difficulty": "متوسط",
+        "skill": "Modal Deduction",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u5l1_ext3",
+        "type": "mcq",
+        "prompt": "Which renewable energy source uses sunlight directly?",
+        "options": [
+          "coal",
+          "solar power",
+          "natural gas",
+          "diesel"
+        ],
+        "correct_index": 1,
+        "model_answer": "solar power",
+        "explanation": "Solar power converts sunlight into electricity cleanly.",
+        "difficulty": "سهل",
+        "skill": "Vocabulary",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "en_u6_l1": [
+      {
+        "question_id": "en_b_u6_1",
+        "type": "mcq",
+        "prompt": "Five hundred trees _____ in our neighborhood last month.",
+        "options": [
+          "planted",
+          "were planted",
+          "are planting",
+          "plant"
+        ],
+        "correct_index": 1,
+        "model_answer": "were planted",
+        "explanation": "ماضي بسيط مبني للمجهول (last month) ⇒ were planted.",
+        "difficulty": "سهل",
+        "skill": "Passive Voice",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u6_2",
+        "type": "mcq",
+        "prompt": "Wetlands help _____ rainwater before it reaches rivers.",
+        "options": [
+          "filter",
+          "pollute",
+          "waste",
+          "burn"
+        ],
+        "correct_index": 0,
+        "model_answer": "filter",
+        "explanation": "الأراضي الرطبة تنقي وتُرشّح المياه (filter).",
+        "difficulty": "سهل",
+        "skill": "Vocabulary",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي لمنهج اللغة الإنجليزية — البكالوريا المصرية 2026–2027",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u6l1_ext1",
+        "type": "mcq",
+        "prompt": "Convert to passive: Volunteers planted fifty trees in the community park.",
+        "options": [
+          "Fifty trees planted in the park.",
+          "Fifty trees were planted in the community park by volunteers.",
+          "Fifty trees are planting in the park.",
+          "Fifty trees have planted by volunteers."
+        ],
+        "correct_index": 1,
+        "model_answer": "Fifty trees were planted in the community park by volunteers.",
+        "explanation": "Past simple passive uses 'were/was + past participle'.",
+        "difficulty": "سهل",
+        "skill": "Passive Voice",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u6l1_ext2",
+        "type": "mcq",
+        "prompt": "A persuasive essay should support its main claim with _____.",
+        "options": [
+          "personal insults",
+          "clear evidence and logical examples",
+          "random rumors",
+          "unrelated jokes"
+        ],
+        "correct_index": 1,
+        "model_answer": "clear evidence and logical examples",
+        "explanation": "Evidence and examples make an argument credible and convincing.",
+        "difficulty": "سهل",
+        "skill": "Persuasive Writing",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "en_b_u6l1_ext3",
+        "type": "mcq",
+        "prompt": "Public spaces thrive when citizens share a sense of _____ responsibility.",
+        "options": [
+          "collective",
+          "selfish",
+          "invisible",
+          "accidental"
+        ],
+        "correct_index": 0,
+        "model_answer": "collective",
+        "explanation": "'Collective responsibility' means everyone in a community contributes together.",
+        "difficulty": "سهل",
+        "skill": "Vocabulary",
+        "marks": 1,
+        "source_ref": "Original Duroosy practice aligned with Grade 11 English (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ]
+  }
+}

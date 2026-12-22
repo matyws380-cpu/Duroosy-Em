@@ -1,0 +1,846 @@
+{
+  "subject_id": "physics",
+  "version": 1,
+  "lessons": {
+    "phys_u1_l1": [
+      {
+        "question_id": "phys_b_u1l1_1",
+        "type": "mcq",
+        "prompt": "أي من الوحدات التالية يُعد وحدة أساسية في SI لقياس كمية المادة؟",
+        "options": [
+          "كيلوجرام",
+          "مول",
+          "كانديلا",
+          "كلفن"
+        ],
+        "correct_index": 1,
+        "model_answer": "مول",
+        "explanation": "وحدة كمية المادة هي المول (mol).",
+        "difficulty": "سهل",
+        "skill": "وحدات SI",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l1_2",
+        "type": "mcq",
+        "prompt": "الزمن بالثانية يُقاس بنفس الوحدة في:",
+        "options": [
+          "النظام المتري فقط",
+          "الفرنسي فقط",
+          "الأنظمة الثلاثة (CGS و FPS و MKS)",
+          "البريطاني فقط"
+        ],
+        "correct_index": 2,
+        "model_answer": "الأنظمة الثلاثة (CGS و FPS و MKS)",
+        "explanation": "الثانية (s) موحّدة في جميع الأنظمة الثلاثة.",
+        "difficulty": "سهل",
+        "skill": "أنظمة الوحدات",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l1_3",
+        "type": "numeric",
+        "prompt": "أحمد زويل استخدم الفيمتو ثانية، فكم ثانية تساوي 5 فيمتو ثانية؟",
+        "model_answer": "5 × 10⁻¹⁵ s",
+        "explanation": "الفيمتو = 10⁻¹⁵.",
+        "difficulty": "سهل",
+        "skill": "البادئات الزمنية",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l1_4",
+        "type": "true_false",
+        "prompt": "تُكتب وحدة درجة الحرارة المطلقة في النظام الدولي على الصورة °K.",
+        "options": [
+          "صح",
+          "خطأ"
+        ],
+        "correct_index": 1,
+        "model_answer": "خطأ",
+        "explanation": "خطأ؛ تُكتب K بدون علامة الدرجة.",
+        "difficulty": "متوسط",
+        "skill": "دقة الوحدات",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l1_5",
+        "type": "mcq",
+        "prompt": "أي مما يلي يُعد من الكميات الفيزيائية المشتقة؟",
+        "options": [
+          "الطول",
+          "الزمن",
+          "السرعة",
+          "الكتلة"
+        ],
+        "correct_index": 2,
+        "model_answer": "السرعة",
+        "explanation": "السرعة مشتقة من المسافة مقسومة على الزمن (v = d/t)، أما الطول والزمن والكتلة فكميات أساسية.",
+        "difficulty": "سهل",
+        "skill": "الكميات الأساسية والمشتقة",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l1_6",
+        "type": "mcq",
+        "prompt": "كم نانومتر يساوي 2.5 متر؟",
+        "options": [
+          "2.5 × 10⁶ nm",
+          "2.5 × 10⁹ nm",
+          "2.5 × 10⁻⁹ nm",
+          "2.5 × 10³ nm"
+        ],
+        "correct_index": 1,
+        "model_answer": "2.5 × 10⁹ nm",
+        "explanation": "1 m = 10⁹ nm لأن البادئة نانو تساوي 10⁻⁹، لذا 2.5 m = 2.5 × 10⁹ nm.",
+        "difficulty": "متوسط",
+        "skill": "التحويل بين البادئات",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l1_7",
+        "type": "mcq",
+        "prompt": "ما وحدة قياس شدة الإضاءة في النظام الدولي SI؟",
+        "options": [
+          "الأمبير (A)",
+          "الكانديلا (cd)",
+          "الوات (W)",
+          "الأوم (Ω)"
+        ],
+        "correct_index": 1,
+        "model_answer": "الكانديلا (cd)",
+        "explanation": "الكانديلا أو الشمعة القياسية هي الوحدة الأساسية لشدة الإضاءة في SI.",
+        "difficulty": "سهل",
+        "skill": "وحدات SI السبع",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "phys_u1_l2": [
+      {
+        "question_id": "phys_b_u1l2_1",
+        "type": "mcq",
+        "prompt": "صيغة أبعاد العجلة (Acceleration) هي:",
+        "options": [
+          "L T⁻¹",
+          "L T⁻²",
+          "M L T⁻²",
+          "L² T⁻²"
+        ],
+        "correct_index": 1,
+        "model_answer": "L T⁻²",
+        "explanation": "a = Δv / t ⇒ (L T⁻¹)/T = L T⁻².",
+        "difficulty": "سهل",
+        "skill": "صيغة الأبعاد",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l2_2",
+        "type": "mcq",
+        "prompt": "صيغة أبعاد الشغل والطاقة (W = F · d) هي:",
+        "options": [
+          "M L T⁻²",
+          "M L² T⁻²",
+          "M L² T⁻¹",
+          "M L⁻¹ T⁻²"
+        ],
+        "correct_index": 1,
+        "model_answer": "M L² T⁻²",
+        "explanation": "(M L T⁻²) × L = M L² T⁻².",
+        "difficulty": "متوسط",
+        "skill": "صيغة الأبعاد",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l2_3",
+        "type": "mcq",
+        "prompt": "أي الأداة التالية هي الأدق لقياس سُمك سلك رفيع؟",
+        "options": [
+          "شريط القياس",
+          "المسطرة",
+          "الميكرومتر",
+          "الساعة الرملية"
+        ],
+        "correct_index": 2,
+        "model_answer": "الميكرومتر",
+        "explanation": "الميكرومتر مصمم لقياس السُمك والأقطار الدقيقة جداً.",
+        "difficulty": "سهل",
+        "skill": "أدوات القياس",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l2_4",
+        "type": "numeric",
+        "prompt": "طالبان قاسا كتلة 10 kg فكانت أخطاؤهما المطلقة 0.2 kg و 0.5 kg. أي القياسين أدق وما خطؤه النسبي؟",
+        "model_answer": "الأول (2%)",
+        "explanation": "r₁ = 0.2/10 = 0.02 (2%) < r₂ = 0.5/10 = 0.05 (5%).",
+        "difficulty": "سهل",
+        "skill": "المقارنة بالخطأ النسبي",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l2_5",
+        "type": "true_false",
+        "prompt": "يمكن جمع كميتين فيزيائيتين لهما صيغتا أبعاد مختلفتين.",
+        "options": [
+          "صح",
+          "خطأ"
+        ],
+        "correct_index": 1,
+        "model_answer": "خطأ",
+        "explanation": "خطأ؛ الجمع والطرح لا يجوز إلا للكميات المتماثلة في الأبعاد والوحدات.",
+        "difficulty": "سهل",
+        "skill": "تجانس الأبعاد",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l2_6",
+        "type": "mcq",
+        "prompt": "ما صيغة أبعاد القوة (F = m·a)؟",
+        "options": [
+          "M L T⁻¹",
+          "M L T⁻²",
+          "M L² T⁻²",
+          "L T⁻²"
+        ],
+        "correct_index": 1,
+        "model_answer": "M L T⁻²",
+        "explanation": "الكتلة M × العجلة (L T⁻²) = M L T⁻².",
+        "difficulty": "سهل",
+        "skill": "صيغة الأبعاد",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l2_7",
+        "type": "mcq",
+        "prompt": "قيس طول سلك فكان (10 ± 0.2) cm. ما الخطأ النسبي في هذا القياس؟",
+        "options": [
+          "0.2",
+          "0.02",
+          "2",
+          "0.05"
+        ],
+        "correct_index": 1,
+        "model_answer": "0.02",
+        "explanation": "الخطأ النسبي r = Δx / x₀ = 0.2 / 10 = 0.02 (أي 2%).",
+        "difficulty": "متوسط",
+        "skill": "الخطأ النسبي",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u1l2_8",
+        "type": "true_false",
+        "prompt": "يمكن جمع كميتين فيزيائيتين لهما صيغتا أبعاد مختلفتان إذا كانتا بوحدات SI.",
+        "options": [
+          "صح",
+          "خطأ"
+        ],
+        "correct_index": 1,
+        "model_answer": "خطأ",
+        "explanation": "لا يمكن جمع أو طرح إلا الكميات المتجانسة التي تمتلك صيغة الأبعاد نفسها.",
+        "difficulty": "سهل",
+        "skill": "تجانس الأبعاد",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "phys_u2_l1": [
+      {
+        "question_id": "phys_b_u2l1_1",
+        "type": "numeric",
+        "prompt": "حوّل سرعة 108 km/h إلى وحدة m/s.",
+        "model_answer": "30 m/s",
+        "explanation": "108 ÷ 3.6 = 30 m/s.",
+        "difficulty": "سهل",
+        "skill": "تحويل الوحدات",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l1_2",
+        "type": "numeric",
+        "prompt": "جسم قطع 4000 m خلال 20 min. احسب سرعته المتوسطة بوحدة m/s.",
+        "model_answer": "3.33 m/s",
+        "explanation": "الزمن = 20 × 60 = 1200 s، v = 4000/1200 ≈ 3.33 m/s.",
+        "difficulty": "متوسط",
+        "skill": "السرعة المتوسطة",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l1_3",
+        "type": "mcq",
+        "prompt": "المساحة المحصورة تحت منحنى (السرعة–الزمن) تمثّل:",
+        "options": [
+          "العجلة",
+          "القوة",
+          "الإزاحة",
+          "الكتلة"
+        ],
+        "correct_index": 2,
+        "model_answer": "الإزاحة",
+        "explanation": "d = v × t تمثل المساحة تحت المنحنى.",
+        "difficulty": "متوسط",
+        "skill": "الرسوم البيانية",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l1_4",
+        "type": "true_false",
+        "prompt": "يمكن أن يتحرك جسم بسرعة منتظمة ويكون له عجلة غير صفرية في خط مستقيم.",
+        "options": [
+          "صح",
+          "خطأ"
+        ],
+        "correct_index": 1,
+        "model_answer": "خطأ",
+        "explanation": "خطأ؛ السرعة المنتظمة في خط مستقيم تعني Δv = 0 ⇒ a = 0.",
+        "difficulty": "سهل",
+        "skill": "العجلة",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l1_5",
+        "type": "mcq",
+        "prompt": "يمثل ميل المماس لمنحنى (الإزاحة – الزمن) مقدار:",
+        "options": [
+          "العجلة اللحظية",
+          "السرعة اللحظية",
+          "القوة المحصلة",
+          "المسافة الكلية"
+        ],
+        "correct_index": 1,
+        "model_answer": "السرعة اللحظية",
+        "explanation": "الميل Δd / Δt عند نقطة محددة يساوي السرعة اللحظية.",
+        "difficulty": "سهل",
+        "skill": "الرسوم البيانية للحركة",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l1_6",
+        "type": "mcq",
+        "prompt": "إذا تحرك جسم من السكون بعجلة منتظمة 3 m/s² لمدة 4 s، فما سرعته النهائية؟",
+        "options": [
+          "7 m/s",
+          "12 m/s",
+          "24 m/s",
+          "1.33 m/s"
+        ],
+        "correct_index": 1,
+        "model_answer": "12 m/s",
+        "explanation": "vf = vi + a·t = 0 + 3 × 4 = 12 m/s.",
+        "difficulty": "سهل",
+        "skill": "معادلات الحركة",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l1_7",
+        "type": "mcq",
+        "prompt": "المساحة تحت منحنى (السرعة – الزمن) تمثّل:",
+        "options": [
+          "العجلة",
+          "الإزاحة",
+          "الزمن",
+          "القوة"
+        ],
+        "correct_index": 1,
+        "model_answer": "الإزاحة",
+        "explanation": "المساحة = حاصل ضرب السرعة × الزمن وهي تعطي الإزاحة خلال الفترة.",
+        "difficulty": "متوسط",
+        "skill": "تفسير منحنى v-t",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "phys_u2_l2": [
+      {
+        "question_id": "phys_b_u2l2_1",
+        "type": "numeric",
+        "prompt": "صندوق كتلته 10 kg أثرت عليه قوة دفع 50 N وقوة احتكاك 20 N. احسب عجلته.",
+        "model_answer": "3 m/s²",
+        "explanation": "ΣF = 50 − 20 = 30 N، a = 30/10 = 3 m/s².",
+        "difficulty": "متوسط",
+        "skill": "محصلة القوى",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l2_2",
+        "type": "mcq",
+        "prompt": "إذا تضاعفت الكتلة وثبتت القوة المحصلة، فإن العجلة:",
+        "options": [
+          "تتضاعف",
+          "تقل للنصف",
+          "تظل ثابتة",
+          "تزيد 4 مرات"
+        ],
+        "correct_index": 1,
+        "model_answer": "تقل للنصف",
+        "explanation": "a = F/m؛ علاقة عكسية مع الكتلة عند ثبوت F.",
+        "difficulty": "سهل",
+        "skill": "التناسبات",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l2_3",
+        "type": "mcq",
+        "prompt": "الصاروخ يندفع للأعلى عند خروج الغازات للأسفل تطبيقاً لـ:",
+        "options": [
+          "قانون نيوتن الأول",
+          "قانون نيوتن الثاني",
+          "قانون نيوتن الثالث",
+          "قانون بويل"
+        ],
+        "correct_index": 2,
+        "model_answer": "قانون نيوتن الثالث",
+        "explanation": "لكل فعل رد فعل مساوٍ في المقدار ومضاد في الاتجاه.",
+        "difficulty": "سهل",
+        "skill": "قانون نيوتن الثالث",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l2_4",
+        "type": "numeric",
+        "prompt": "جسم كتلته 2 kg يتحرك بسرعة ثابتة 15 m/s على طريق أفقي أملس. ما قيمة محصلة القوى المؤثرة عليه؟",
+        "model_answer": "0 N",
+        "explanation": "السرعة الثابتة تعني العجلة = 0، إذن ΣF = m·a = 0.",
+        "difficulty": "متوسط",
+        "skill": "قانون نيوتن الأول",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l2_5",
+        "type": "mcq",
+        "prompt": "جسم كتلته 5 kg أثّرت عليه قوة محصلة 20 N، فتكون عجلته:",
+        "options": [
+          "100 m/s²",
+          "4 m/s²",
+          "0.25 m/s²",
+          "15 m/s²"
+        ],
+        "correct_index": 1,
+        "model_answer": "4 m/s²",
+        "explanation": "a = F / m = 20 / 5 = 4 m/s² حسب قانون نيوتن الثاني.",
+        "difficulty": "سهل",
+        "skill": "قانون نيوتن الثاني",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l2_6",
+        "type": "true_false",
+        "prompt": "قوتا الفعل وردّ الفعل في قانون نيوتن الثالث متساويتان مقداراً ومتعاكستان اتجاهاً وتؤثران في جسمين مختلفين.",
+        "options": [
+          "صح",
+          "خطأ"
+        ],
+        "correct_index": 0,
+        "model_answer": "صح",
+        "explanation": "لهذا السبب لا تُلغي قوتا الفعل وردّ الفعل بعضهما البعض لأن كلاً منهما يؤثر على جسم مختلف.",
+        "difficulty": "متوسط",
+        "skill": "قانون نيوتن الثالث",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u2l2_7",
+        "type": "mcq",
+        "prompt": "تُعبّر خاصية القصور الذاتي في قانون نيوتن الأول عن ميل الجسم إلى:",
+        "options": [
+          "زيادة سرعته تلقائياً",
+          "الاحتفاظ بحالته من السكون أو الحركة المنتظمة",
+          "التوقف الفوري دائماً",
+          "فقدان كتلته"
+        ],
+        "correct_index": 1,
+        "model_answer": "الاحتفاظ بحالته من السكون أو الحركة المنتظمة",
+        "explanation": "القصور الذاتي هو مقاومة الجسم لتغيير حالته الحركية وتزداد كلما زادت كتلته.",
+        "difficulty": "سهل",
+        "skill": "قانون نيوتن الأول",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "phys_u3_l1": [
+      {
+        "question_id": "phys_b_u3l1_1",
+        "type": "numeric",
+        "prompt": "كثافة جسم كتلته 600 kg وحجمه 0.5 m³ تساوي:",
+        "model_answer": "1200 kg/m³",
+        "explanation": "ρ = m/V = 600/0.5 = 1200 kg/m³.",
+        "difficulty": "سهل",
+        "skill": "الكثافة",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l1_2",
+        "type": "numeric",
+        "prompt": "مادة كثافتها 2700 kg/m³. احسب كثافتها النسبية علماً بأن كثافة الماء 1000 kg/m³.",
+        "model_answer": "2.7",
+        "explanation": "2700 ÷ 1000 = 2.7 (بلا وحدة).",
+        "difficulty": "سهل",
+        "skill": "الكثافة النسبية",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l1_3",
+        "type": "mcq",
+        "prompt": "عند رفع درجة حرارة زيت لزج، فإن لزوجته:",
+        "options": [
+          "تزداد",
+          "تقل",
+          "تنعدم",
+          "لا تتغير"
+        ],
+        "correct_index": 1,
+        "model_answer": "تقل",
+        "explanation": "الحرارة تُضعف قوى التماسك بين جزيئات السائل فتقل اللزوجة.",
+        "difficulty": "سهل",
+        "skill": "اللزوجة والحرارة",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l1_4",
+        "type": "numeric",
+        "prompt": "أنبوب يجري به ماء بسرعة 2 m/s، فإذا ضاق إلى ثلث مساحة مقطعه، فما السرعة الجديدة؟",
+        "model_answer": "6 m/s",
+        "explanation": "v₂ = v₁ × (A₁/A₂) = 2 × 3 = 6 m/s.",
+        "difficulty": "سهل",
+        "skill": "معادلة الاستمرارية",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l1_5",
+        "type": "mcq",
+        "prompt": "في أنبوبة سريان مستقر ضاقت مساحتها إلى النصف، فإن سرعة السائل المثالي عند الجزء الضيق:",
+        "options": [
+          "تقل إلى النصف",
+          "تزداد إلى الضعف",
+          "تظل ثابتة",
+          "تزداد أربع مرات"
+        ],
+        "correct_index": 1,
+        "model_answer": "تزداد إلى الضعف",
+        "explanation": "من معادلة الاستمرارية A₁v₁ = A₂v₂؛ العلاقة بين المساحة والسرعة عكسية.",
+        "difficulty": "متوسط",
+        "skill": "معادلة الاستمرارية",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l1_6",
+        "type": "mcq",
+        "prompt": "ما وحدة معامل اللزوجة في النظام الدولي SI؟",
+        "options": [
+          "N/m",
+          "N·s/m² (Pa·s)",
+          "kg/m³",
+          "J/s"
+        ],
+        "correct_index": 1,
+        "model_answer": "N·s/m² (Pa·s)",
+        "explanation": "من η = F·d / (A·v) نجد الوحدة N·m / (m²·m/s) = N·s/m² = Pa·s.",
+        "difficulty": "متوسط",
+        "skill": "وحدة معامل اللزوجة",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l1_7",
+        "type": "mcq",
+        "prompt": "بارتفاع درجة حرارة السائل (مثل العسل أو الزيت) فإن لزوجته غالباً:",
+        "options": [
+          "تزداد",
+          "تقل",
+          "تظل ثابتة دائماً",
+          "تصبح لا نهائية"
+        ],
+        "correct_index": 1,
+        "model_answer": "تقل",
+        "explanation": "تقل قوى التماسك بين جزيئات السائل بارتفاع الحرارة فينساب بسهولة أكبر.",
+        "difficulty": "سهل",
+        "skill": "أثر الحرارة على اللزوجة",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "phys_u3_l2": [
+      {
+        "question_id": "phys_b_u3l2_1",
+        "type": "numeric",
+        "prompt": "أنبوبة ذات شعبتين بها ماء (ρ=1000) وزيت (ρ=800). إذا كان ارتفاع الماء 16 cm فوق السطح الفاصل، احسب ارتفاع الزيت.",
+        "model_answer": "20 cm",
+        "explanation": "ρ_o·h_o = ρ_w·h_w ⇒ 800×h_o = 1000×16 ⇒ h_o = 20 cm.",
+        "difficulty": "متوسط",
+        "skill": "الأنبوبة ذات الشعبتين",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l2_2",
+        "type": "numeric",
+        "prompt": "في مكبس هيدروليكي A₁ = 2 cm² و A₂ = 50 cm². احسب الفائدة الآلية (تكبير القوة).",
+        "model_answer": "25",
+        "explanation": "A₂/A₁ = 50/2 = 25.",
+        "difficulty": "سهل",
+        "skill": "الفائدة الآلية",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l2_3",
+        "type": "mcq",
+        "prompt": "الوحدة المكافئة للباسكال (Pa) هي:",
+        "options": [
+          "N·m",
+          "N/m²",
+          "kg·m/s²",
+          "J/m²"
+        ],
+        "correct_index": 1,
+        "model_answer": "N/m²",
+        "explanation": "P = F/A ⇒ N/m².",
+        "difficulty": "سهل",
+        "skill": "الوحدات",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l2_4",
+        "type": "numeric",
+        "prompt": "مكبس هيدروليكي إذا تحرك مكبسه الصغير مسافة 40 cm وكانت الفائدة الآلية 10، فكم يتحرك الكبير؟",
+        "model_answer": "4 cm",
+        "explanation": "y₂ = y₁ / (A₂/A₁) = 40 / 10 = 4 cm.",
+        "difficulty": "متوسط",
+        "skill": "المسافة في المكبس",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l2_5",
+        "type": "mcq",
+        "prompt": "يتوقف الضغط عند نقطة في باطن سائل ساكن على:",
+        "options": [
+          "شكل الإناء فقط",
+          "مساحة قاعدة الإناء فقط",
+          "عمق النقطة وكثافة السائل وعجلة الجاذبية",
+          "كتلة السائل الكلية"
+        ],
+        "correct_index": 2,
+        "model_answer": "عمق النقطة وكثافة السائل وعجلة الجاذبية",
+        "explanation": "P = ρ·g·h، وبالتالي لا يتوقف الضغط على شكل الإناء ولا حجم السائل.",
+        "difficulty": "سهل",
+        "skill": "الضغط في باطن سائل",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l2_6",
+        "type": "mcq",
+        "prompt": "مكبس هيدروليكي فائدته الآلية 10، أثّرنا على مكبسه الصغير بقوة 50 N. ما أكبر وزن يرفعه المكبس الكبير؟",
+        "options": [
+          "5 N",
+          "60 N",
+          "500 N",
+          "5000 N"
+        ],
+        "correct_index": 2,
+        "model_answer": "500 N",
+        "explanation": "η = F / f ⇒ F = 10 × 50 = 500 N وفق مبدأ باسكال.",
+        "difficulty": "متوسط",
+        "skill": "مبدأ باسكال",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u3l2_7",
+        "type": "true_false",
+        "prompt": "في الأنبوبة ذات الشعبتين، يتساوى الضغط عند جميع النقاط الواقعة في مستوى أفقي واحد داخل السائل الساكن المتجانس.",
+        "options": [
+          "صح",
+          "خطأ"
+        ],
+        "correct_index": 0,
+        "model_answer": "صح",
+        "explanation": "هذه هي القاعدة الأساسية لحساب الكثافة النسبية للسوائل في الأنبوبة ذات الشعبتين.",
+        "difficulty": "سهل",
+        "skill": "الأنبوبة ذات الشعبتين",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ],
+    "phys_u4_l1": [
+      {
+        "question_id": "phys_b_u4l1_1",
+        "type": "numeric",
+        "prompt": "حوّل درجة حرارة 127°C إلى تدريج كلفن.",
+        "model_answer": "400 K",
+        "explanation": "127 + 273 = 400 K.",
+        "difficulty": "سهل",
+        "skill": "الكلفن",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u4l1_2",
+        "type": "numeric",
+        "prompt": "غاز حجمه 6 L عند 300 K. احسب حجمه عند 450 K مع ثبوت الضغط.",
+        "model_answer": "9 L",
+        "explanation": "V₂ = 6 × (450/300) = 9 L.",
+        "difficulty": "متوسط",
+        "skill": "قانون شارل",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u4l1_3",
+        "type": "numeric",
+        "prompt": "غاز محبوس في حجم ثابت ضغطه 2 atm عند 27°C. احسب ضغطه عند 327°C.",
+        "model_answer": "4 atm",
+        "explanation": "T₁=300 K, T₂=600 K ⇒ P₂ = 2 × (600/300) = 4 atm.",
+        "difficulty": "متوسط",
+        "skill": "قانون الضغط",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u4l1_4",
+        "type": "mcq",
+        "prompt": "إذا ضُغط غاز إلى ثلث حجمه عند ثبوت درجة حرارته، فإن ضغطه:",
+        "options": [
+          "يقل للثلث",
+          "يزداد 3 أمثال",
+          "يبقى ثابتاً",
+          "ينعدم"
+        ],
+        "correct_index": 1,
+        "model_answer": "يزداد 3 أمثال",
+        "explanation": "قانون بويل: علاقة عكسية بين P و V.",
+        "difficulty": "سهل",
+        "skill": "قانون بويل",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق الكتاب الرسمي للوزارة (Physics Term 1, 2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u4l1_5",
+        "type": "mcq",
+        "prompt": "طبقاً لقانون شارل عند ثبوت الضغط، يتناسب حجم كمية معينة من الغاز طردياً مع:",
+        "options": [
+          "درجة الحرارة بالسيليزيوس فقط",
+          "درجة الحرارة المطلقة (بالكلفن)",
+          "الكتلة فقط",
+          "الجذر التربيعي للضغط"
+        ],
+        "correct_index": 1,
+        "model_answer": "درجة الحرارة المطلقة (بالكلفن)",
+        "explanation": "V₁/T₁ = V₂/T₂ بشرط قياس T بمقياس كلفن (T = t°C + 273).",
+        "difficulty": "سهل",
+        "skill": "قانون شارل",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u4l1_6",
+        "type": "mcq",
+        "prompt": "إذا ضُغط غاز عند درجة حرارة ثابتة ليقل حجمه إلى الثلث، فإن ضغطه:",
+        "options": [
+          "يقل إلى الثلث",
+          "يزداد إلى ثلاثة أمثاله",
+          "يبقى ثابتاً",
+          "يقل إلى النصف"
+        ],
+        "correct_index": 1,
+        "model_answer": "يزداد إلى ثلاثة أمثاله",
+        "explanation": "وفق قانون بويل P₁V₁ = P₂V₂ العلاقة عكسية بين الضغط والحجم عند ثبوت الحرارة.",
+        "difficulty": "متوسط",
+        "skill": "قانون بويل",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "phys_b_u4l1_7",
+        "type": "numeric",
+        "prompt": "كم تساوي درجة الحرارة 27°C على مقياس كلفن؟",
+        "model_answer": "300 K",
+        "explanation": "T(K) = t(°C) + 273 = 27 + 273 = 300 K.",
+        "difficulty": "سهل",
+        "skill": "التحويل إلى مقياس كلفن",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج الفيزياء (2026–2027)",
+        "stage_tag": "lesson_quiz"
+      }
+    ]
+  }
+}

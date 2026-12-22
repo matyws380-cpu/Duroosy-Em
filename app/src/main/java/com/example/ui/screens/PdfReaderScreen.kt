@@ -110,11 +110,15 @@ fun PdfReaderScreen(
   onBack: () -> Unit,
   onAskTutorOnPage: ((file: SubjectFileEntity, pageNumber1Based: Int) -> Unit)? = null,
   allowBookmarksOverride: Boolean = false,
+  initialPageOverride1Based: Int? = null,
 ) {
   BackHandler(onBack = onBack)
 
-  var restoredInitialPage by remember(file.id) { mutableStateOf(false) }
-  var currentPage by remember(file.id) { mutableIntStateOf((bookmark?.lastPage ?: 0).coerceAtLeast(0)) }
+  var restoredInitialPage by remember(file.id, initialPageOverride1Based) { mutableStateOf(false) }
+  var currentPage by remember(file.id, initialPageOverride1Based) {
+    val start0 = initialPageOverride1Based?.let { (it - 1).coerceAtLeast(0) } ?: (bookmark?.lastPage ?: 0).coerceAtLeast(0)
+    mutableIntStateOf(start0)
+  }
   var totalPages by remember(file.id) { mutableIntStateOf(max(1, file.pageCount)) }
   var pageBitmap by remember(file.id) { mutableStateOf<Bitmap?>(null) }
   var isLoading by remember { mutableStateOf(true) }
@@ -162,9 +166,11 @@ fun PdfReaderScreen(
   val isCurrentBookmarked = bookmarkedPages.contains(currentPage1)
   val currentPageNote = notesMap[currentPage1].orEmpty()
 
-  LaunchedEffect(file.id, bookmark?.lastPage) {
-    if (!restoredInitialPage && bookmark != null) {
+  LaunchedEffect(file.id, bookmark?.lastPage, initialPageOverride1Based) {
+    if (!restoredInitialPage && initialPageOverride1Based == null && bookmark != null) {
       currentPage = bookmark.lastPage.coerceIn(0, max(0, totalPages - 1))
+      restoredInitialPage = true
+    } else if (initialPageOverride1Based != null && !restoredInitialPage) {
       restoredInitialPage = true
     }
   }

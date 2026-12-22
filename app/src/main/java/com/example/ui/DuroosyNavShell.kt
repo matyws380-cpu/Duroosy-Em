@@ -106,7 +106,29 @@ fun DuroosyApp(
   val scope = rememberCoroutineScope()
   var updateState by remember { mutableStateOf<UpdateState>(UpdateState.Idle) }
   val activeCurriculumPdfAssetId by viewModel.activeCurriculumPdfAssetId.collectAsStateWithLifecycle()
+  val pdfReaderInitialPage1Based by viewModel.pdfReaderInitialPage1Based.collectAsStateWithLifecycle()
   val curriculumProgress by com.example.curriculum.CurriculumProgressStore.progress.collectAsStateWithLifecycle()
+  var didRunAutoUpdateCheck by remember { mutableStateOf(false) }
+
+  // Automatic silent update check on app launch (app APK + optional cloud curriculum manifest)
+  LaunchedEffect(prefs.hasCompletedOnboarding, prefs.autoCheckUpdates) {
+    if (!prefs.hasCompletedOnboarding || didRunAutoUpdateCheck) return@LaunchedEffect
+    didRunAutoUpdateCheck = true
+    if (prefs.autoCheckUpdates) {
+      val result = UpdateRepository.checkForUpdatesDetailed(context.applicationContext, com.example.BuildConfig.VERSION_CODE)
+      viewModel.recordUpdateCheck()
+      if (result is com.example.update.UpdateCenterState.Available) {
+        val info = result.info
+        if (result.isForced || info.versionCode > prefs.skippedUpdateVersionCode) {
+          updateState = UpdateState.Available(info)
+        }
+      }
+    }
+    val cmsResult = com.example.curriculum.CurriculumCmsSync.syncManifestIfAvailable(context.applicationContext)
+    if (cmsResult is com.example.curriculum.CmsSyncResult.Updated) {
+      snackbarHostState.showSnackbar("تم تحديث المنهج تلقائياً (${cmsResult.versionTag} • ${cmsResult.lessonsCount} درساً)")
+    }
+  }
 
   fun completeLessonWithFeedback(lessonId: Long) {
     viewModel.setLessonStatus(lessonId, LessonStatus.DONE)
@@ -272,6 +294,17 @@ fun DuroosyApp(
       updateState = UpdateState.Idle
     },
     onDismiss = { updateState = UpdateState.Idle },
+    onOpenUpdateCenter = {
+      updateState = UpdateState.Idle
+      viewModel.openOverlay(AppOverlayRoute.UPDATE_CENTER)
+    },
+    onRetryCheck = {
+      updateState = UpdateState.Checking
+      scope.launch {
+        updateState = UpdateRepository.checkForUpdates(com.example.BuildConfig.VERSION_CODE)
+        viewModel.recordUpdateCheck()
+      }
+    },
   )
 
   val focusLesson = uiState.focusTimer.lessonWithSubject
@@ -365,6 +398,7 @@ fun DuroosyApp(
           bookmark = if (officialAssetId != null) officialBookmark else roomBookmark,
           pageAiState = pageAiState,
           allowBookmarksOverride = officialAssetId != null,
+          initialPageOverride1Based = pdfReaderInitialPage1Based,
           onSaveBookmark = { updated ->
             if (officialAssetId != null) {
               val pages =
@@ -535,6 +569,25 @@ fun DuroosyApp(
           onNavigateToLesson = { nextId -> viewModel.openCurriculumLesson(nextId, returnRoute = AppOverlayRoute.CURRICULUM_BROWSER) },
           onOpenPdfLibrary = { subjId ->
             viewModel.openPdfLibrary(subjId, returnRoute = AppOverlayRoute.LESSON_STUDY)
+          },
+          onOpenPdfAssetDirectly = { asset, localPath, sizeBytes, initialPage ->
+            val transientId = -((asset.assetId.hashCode().toLong().absoluteValue) + 1L)
+            val entity =
+              SubjectFileEntity(
+                id = transientId,
+                subjectId = 0L,
+                title = asset.title,
+                filePath = localPath,
+                pageCount = 1,
+                sizeBytes = sizeBytes,
+                sourceType = "OFFICIAL_CURRICULUM_PDF",
+              )
+            viewModel.openOfficialCurriculumPdf(
+              assetId = asset.assetId,
+              file = entity,
+              returnRoute = AppOverlayRoute.LESSON_STUDY,
+              initialPage1Based = initialPage,
+            )
           },
           onOpenInAppVideoSearch = { query ->
             val matchedSubject =

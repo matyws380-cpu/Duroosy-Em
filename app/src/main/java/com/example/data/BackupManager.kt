@@ -956,10 +956,6 @@ object BackupManager {
         onRestoreCurriculumProgress?.invoke(cp.toString())
       }
 
-      root.optJSONObject("curriculumProgress")?.let { cp ->
-        onRestoreCurriculumProgress?.invoke(cp.toString())
-      }
-
       RestoreSummary(
         subjectsCount = restoredSubjects,
         lessonsCount = restoredLessons,

@@ -163,6 +163,17 @@ object CurriculumProgressStore {
     }
   }
 
+  suspend fun savePersonalNote(context: Context, lessonId: String, note: String) {
+    if (lessonId.isBlank()) return
+    val trimmed = note.trim()
+    updateAndPersist(context) { cur ->
+      val next =
+        if (trimmed.isEmpty()) cur.personalNotes - lessonId
+        else cur.personalNotes + (lessonId to trimmed)
+      cur.copy(personalNotes = next, lastSyncedMillis = System.currentTimeMillis())
+    }
+  }
+
   suspend fun saveVideoPosition(context: Context, videoKey: String, seconds: Int) {
     if (videoKey.isBlank() || seconds < 0) return
     updateAndPersist(context) { cur ->
@@ -290,6 +301,10 @@ object CurriculumProgressStore {
     state.bookmarkedLessonIds.forEach { bookmarkArr.put(it) }
     root.put("bookmarkedLessonIds", bookmarkArr)
 
+    val notesMapObj = JSONObject()
+    state.personalNotes.forEach { (k, v) -> if (v.isNotBlank()) notesMapObj.put(k, v) }
+    root.put("personalNotes", notesMapObj)
+
     root.put("readingFontScale", state.readingFontScale.toDouble())
     root.put("nightReadingMode", state.nightReadingMode)
 
@@ -399,6 +414,17 @@ object CurriculumProgressStore {
       }
     }
 
+    val personalNotes = mutableMapOf<String, String>()
+    val pNotesObj = root.optJSONObject("personalNotes")
+    if (pNotesObj != null) {
+      val keys = pNotesObj.keys()
+      while (keys.hasNext()) {
+        val k = keys.next()
+        val v = pNotesObj.optString(k, "").trim()
+        if (v.isNotEmpty()) personalNotes[k] = v
+      }
+    }
+
     val fontScale = root.optDouble("readingFontScale", 1.0).toFloat().coerceIn(0.85f, 1.35f)
     val nightMode = root.optBoolean("nightReadingMode", false)
 
@@ -413,6 +439,7 @@ object CurriculumProgressStore {
       nightReadingMode = nightMode,
       lessonScrollPositions = scrollPositions,
       pdfBookmarks = pdfBookmarks,
+      personalNotes = personalNotes,
       lastOpenedLessonId = lastOpened,
       lastSyncedMillis = lastSynced,
     )

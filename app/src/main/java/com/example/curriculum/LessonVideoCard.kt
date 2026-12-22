@@ -130,19 +130,35 @@ internal fun LessonVideoCard(
         }
       } else if (currentVideo != null) {
         val ytId = currentVideo.youtubeId ?: YouTubePlaylistHelper.extractYouTubeVideoId(currentVideo.url)
+        val safeVideoUrl =
+          currentVideo.url.trim().ifBlank {
+            ytId?.let { "https://www.youtube.com/watch?v=$it" }.orEmpty()
+          }
         if (ytId != null) {
           EmbeddedYouTubeFrame(
             youtubeId = ytId,
             startSeconds = savedVideoSec,
-            videoUrl = currentVideo.url,
+            videoUrl = safeVideoUrl,
             modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(14.dp)),
           )
         }
+        val metaParts = buildList {
+          if (currentVideo.channelName.isNotBlank()) add(currentVideo.channelName)
+          currentVideo.teacherName.takeIf { it.isNotBlank() && it != currentVideo.channelName }?.let { add(it) }
+          currentVideo.durationText?.takeIf { it.isNotBlank() }?.let { add(it) }
+        }
         Text(
-          "${currentVideo.title} • ${currentVideo.channelName}",
+          currentVideo.title,
           style = MaterialTheme.typography.bodyMedium,
           fontWeight = FontWeight.Bold,
         )
+        if (metaParts.isNotEmpty()) {
+          Text(
+            metaParts.joinToString(" • "),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        }
         Text(
           "${currentVideo.role.labelAr} • ${currentVideo.matchLevel.labelAr}",
           style = MaterialTheme.typography.labelSmall,
@@ -158,12 +174,14 @@ internal fun LessonVideoCard(
             Spacer(Modifier.width(4.dp))
             Text(if (videoWatched) "تمت المشاهدة" else "تسجيل مشاهدة")
           }
-          OutlinedButton(
-            onClick = { openSafeExternalUrl(context, currentVideo.url) },
-            shape = RoundedCornerShape(12.dp),
-            modifier = Modifier.minimumInteractiveComponentSize(),
-          ) {
-            Icon(Icons.Filled.OpenInNew, contentDescription = "فتح في يوتيوب", modifier = Modifier.size(18.dp))
+          if (safeVideoUrl.isNotBlank()) {
+            OutlinedButton(
+              onClick = { openSafeExternalUrl(context, safeVideoUrl) },
+              shape = RoundedCornerShape(12.dp),
+              modifier = Modifier.minimumInteractiveComponentSize(),
+            ) {
+              Icon(Icons.Filled.OpenInNew, contentDescription = "فتح في يوتيوب", modifier = Modifier.size(18.dp))
+            }
           }
         }
         if (lesson.videos.size > 1) {
@@ -182,6 +200,15 @@ internal fun LessonVideoCard(
               enabled = selectedVideoIndex < lesson.videos.lastIndex,
             ) { Text("الفيديو التالي") }
           }
+        }
+        val query = lesson.suggestedVideoSearchQuery.ifBlank { "${subject.titleAr} ${lesson.title} بكالوريا" }
+        TextButton(
+          onClick = { onOpenInAppVideoSearch(query) },
+          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("lesson_search_more_videos_btn"),
+        ) {
+          Icon(Icons.Filled.Search, contentDescription = null, modifier = Modifier.size(16.dp))
+          Spacer(Modifier.width(6.dp))
+          Text("تبحث عن شرح آخر؟ تصفّح القنوات التعليمية", fontWeight = FontWeight.SemiBold)
         }
       }
     }
@@ -302,43 +329,45 @@ internal fun EmbeddedYouTubeFrame(
 
   val safeStart = startSeconds.coerceAtLeast(0)
   val embedUrl = "https://www.youtube-nocookie.com/embed/$youtubeId?rel=0&playsinline=1&start=$safeStart"
-  AndroidView(
-    factory = { ctx ->
-      WebView(ctx).apply {
-        layoutParams =
-          ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.MATCH_PARENT,
-          )
-        settings.javaScriptEnabled = true
-        settings.domStorageEnabled = true
-        settings.mediaPlaybackRequiresUserGesture = false
-        settings.cacheMode = WebSettings.LOAD_DEFAULT
-        webChromeClient = WebChromeClient()
-        webViewClient =
-          object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(
-              view: WebView?,
-              request: WebResourceRequest?,
-            ): Boolean {
-              val host = request?.url?.host.orEmpty().lowercase()
-              return !(host.contains("youtube-nocookie.com") || host.contains("youtube.com"))
-            }
+  androidx.compose.runtime.key(youtubeId, retryKey) {
+    AndroidView(
+      factory = { ctx ->
+        WebView(ctx).apply {
+          layoutParams =
+            ViewGroup.LayoutParams(
+              ViewGroup.LayoutParams.MATCH_PARENT,
+              ViewGroup.LayoutParams.MATCH_PARENT,
+            )
+          settings.javaScriptEnabled = true
+          settings.domStorageEnabled = true
+          settings.mediaPlaybackRequiresUserGesture = false
+          settings.cacheMode = WebSettings.LOAD_DEFAULT
+          webChromeClient = WebChromeClient()
+          webViewClient =
+            object : WebViewClient() {
+              override fun shouldOverrideUrlLoading(
+                view: WebView?,
+                request: WebResourceRequest?,
+              ): Boolean {
+                val host = request?.url?.host.orEmpty().lowercase()
+                return !(host.contains("youtube-nocookie.com") || host.contains("youtube.com") || host.contains("youtu.be"))
+              }
 
-            override fun onReceivedError(
-              view: WebView?,
-              request: WebResourceRequest?,
-              error: WebResourceError?,
-            ) {
-              if (request?.isForMainFrame == true) {
-                loadError = true
+              override fun onReceivedError(
+                view: WebView?,
+                request: WebResourceRequest?,
+                error: WebResourceError?,
+              ) {
+                if (request?.isForMainFrame == true) {
+                  loadError = true
+                }
               }
             }
-          }
-        loadUrl(embedUrl)
-        webViewRef = this
-      }
-    },
-    modifier = modifier,
-  )
+          loadUrl(embedUrl)
+          webViewRef = this
+        }
+      },
+      modifier = modifier,
+    )
+  }
 }

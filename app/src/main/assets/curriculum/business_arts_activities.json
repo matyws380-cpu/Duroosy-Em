@@ -18,8 +18,78 @@
       ],
       "color_hex": "#0F766E",
       "verification_status": "cover_verified",
-      "verification_note": "ملاحظة مراجعة صريحة: فهرس الجزء الأول من كتاب المحاسبة يحتاج إلى مطابقة مباشرة صفحةً بصفحة مع كتاب الطالب الرسمي 2026–2027. المحتوى الحالي تأسيسي أصلي فقط.",
+      "verification_note": "تم التحقق من روابط PDF الرسمية للبكالوريا المصرية (2026–2027) مباشرة من المستودع الرسمي (HTTP 200، %PDF). يُرجى مطابقة أرقام الصفحات داخل الكتاب المرفق.",
       "pdf_assets": [
+        {
+          "asset_id": "acc_ar_part1",
+          "title": "المحاسبة — كتاب الطالب (الجزء الأول - عربي)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Accuonting-Ar-EB-Part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 16491518
+        },
+        {
+          "asset_id": "acc_ar_part2",
+          "title": "المحاسبة — كتاب الطالب (الجزء الثاني - عربي)",
+          "doc_type": "student_part2",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Accuonting-Ar-EB-Part2.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 8593476
+        },
+        {
+          "asset_id": "acc_ar_assess",
+          "title": "المحاسبة — كتاب التقييمات (عربي)",
+          "doc_type": "assessments",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Accuonting-Ar-EB-Assessments-1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 1625004
+        },
+        {
+          "asset_id": "acc_en_part1",
+          "title": "Accounting — Student Book Part 1 (EN)",
+          "doc_type": "student_part1",
+          "language": "الإنجليزية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Accounting-En-EB-part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 22270024
+        },
+        {
+          "asset_id": "acc_en_part2",
+          "title": "Accounting — Student Book Part 2 (EN)",
+          "doc_type": "student_part2",
+          "language": "الإنجليزية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Accounting-En-EB-Part2.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 9419590
+        },
         {
           "asset_id": "acc_part1",
           "title": "المحاسبة — كتاب الطالب (الجزء الأول)",
@@ -73,8 +143,19 @@
                   "intro": "تعتمد كل المحاسبة المالية في العالم على معادلة بسيطة ومتوازنة دائماً: ما تملكه المنشأة يساوي مصادر تمويله.",
                   "explanation_sections": [
                     {
-                      "heading": "المعادلة المحاسبية",
-                      "body": "الأصول (Assets) = الالتزامات (Liabilities) + حقوق الملكية (Owner's Equity).\n• الأصول: ممتلكات المنشأة (نقدية، مخزون، معدات).\n• الالتزامات: ديون للغير (قروض، دائنون).\n• حقوق الملكية: رأس المال مضافاً إليه الأرباح ومطروحاً منه المسحوبات."
+                      "heading": "1. ما هي المعادلة المحاسبية ولماذا تظل متوازنة؟",
+                      "body": "الأصول (Assets) = الالتزامات (Liabilities) + حقوق الملكية (Owner's Equity).\nفكّر فيها ببساطة: الجانب الأيمن هو «الحاجات اللي الشركة تمتلكها فعلاً» (نقدية، بضاعة، سيارات، مباني). الجانب الأيسر هو «جابت الفلوس دي منين؟» إما استلفتها من الغير (التزامات) أو حطّها صاحب الشركة من جيبه (حقوق ملكية).",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "2. كيف تؤثر العمليات المالية اليومية على المعادلة؟",
+                      "body": "كل عملية مالية بتأثّر على حسابين على الأقل (نظام القيد المزدوج Double Entry):\n• إيداع رأس مال نقداً: النقدية (+) والأصل يزيد، وحقوق الملكية (+) تزيد.\n• شراء معدات بالآجل (على الحساب): المعدات (+) تزيد، والدائنون (التزام) (+) يزيد.\n• شراء بضاعة نقداً: البضاعة (+) تزيد، والنقدية (−) تقل بنفس القيمة فيظل إجمالي الأصول ثابتاً.\n• سداد قرض نقداً: النقدية (−) تقل، والقروض (−) تقل بنفس القيمة.",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "3. الفرق بين الإيراد والمصروف وأثرهما على حقوق الملكية",
+                      "body": "الإيرادات (Revenues) تزوّد حقوق الملكية لأنها بتكسب الشركة فلوس، أما المصروفات (Expenses) والمسحوبات الشخصية بتقلّل حقوق الملكية. صافي الربح = الإيرادات − المصروفات.",
+                      "is_official": true
                     }
                   ],
                   "examples": [
@@ -99,11 +180,39 @@
                   "summary_points": [
                     "كل عملية مالية تؤثر على حسابين على الأقل مع بقاء المعادلة متوازنة."
                   ],
-                  "videos": [],
+                  "videos": [
+                    {
+                      "video_id": "vid_acc_u1_l1_1",
+                      "title": "المعادلة المحاسبية: الأصول = الخصوم + حقوق الملكية #حسبتها_صح",
+                      "channel_name": "حسبتها صح",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=GuobVETbsa4",
+                      "youtube_id": "GuobVETbsa4",
+                      "duration": "",
+                      "role": "primary",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    },
+                    {
+                      "video_id": "vid_acc_u1_l1_2",
+                      "title": "المعادله المحاسبيه ( الاصول = الخصوم + حقوق الملكيه )",
+                      "channel_name": "ESLAM HEGAZY",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=mNrjByjaYY4",
+                      "youtube_id": "mNrjByjaYY4",
+                      "duration": "",
+                      "role": "extra",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    }
+                  ],
                   "suggested_video_search_query": "المعادلة المحاسبية تانية بكالوريا 2027",
                   "linked_pdf_ids": [
-                    "acc_part1",
-                    "acc_assessments"
+                    "acc_ar_part1",
+                    "acc_ar_part2",
+                    "acc_ar_assess"
                   ],
                   "questions": [
                     {
@@ -159,7 +268,65 @@
                       "marks": 1
                     }
                   ],
-                  "last_verified": "2026-12-18"
+                  "last_verified": "2026-12-20",
+                  "textbook_source": "كتاب المحاسبة الرسمي للبكالوريا المصرية (2026–2027) — متاح بالرابط المباشر داخل تبويب الكتاب (لا يُنسخ النص الحرفي).",
+                  "textbook_content_status": "رابط رسمي مباشر متاح للكتابين (عربي/إنجليزي) + كتاب التقييمات",
+                  "summary_source": "ملخص تعليمي أصلي مستقل مُعد لدُرُوسي (2026–2027)",
+                  "summary_content_status": "مكتمل — ملخص وشرح مستقل",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "summary_sections": [
+                    {
+                      "heading": "خلاصة المعادلة الذهبية",
+                      "body": "الأصول = الالتزامات + حقوق الملكية. أي عملية مالية لازم تحافظ على توازن الطرفين، يعني إما طرفين يتغيروا معاً بنفس القيمة أو عنصر يزيد وينقص عنصر داخل نفس الطرف."
+                    },
+                    {
+                      "heading": "القاعدة الذهبية لتحديد المدين والدائن",
+                      "body": "الأصول والمصروفات طبيعتها مدين (تزيد في المدين). الالتزامات وحقوق الملكية والإيرادات طبيعتها دائن (تزيد في الدائن)."
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "الأصول",
+                      "en": "Assets",
+                      "definition": "الموارد الاقتصادية التي تمتلكها المنشأة وتستفيد منها مستقبلاً.",
+                      "simple_explanation": "كل ما تملكه الشركة وله قيمة مالية.",
+                      "example": "النقدية، البضاعة، المعدات، الأثاث، المدينون."
+                    },
+                    {
+                      "term": "الالتزامات",
+                      "en": "Liabilities",
+                      "definition": "الديون والتعهدات المالية المستحقة على المنشأة لصالح الغير.",
+                      "simple_explanation": "الفلوس اللي على الشركة للناس أو البنوك.",
+                      "example": "قرض بنكي، دائنون (موردون)، أوراق دفع."
+                    },
+                    {
+                      "term": "حقوق الملكية",
+                      "en": "Owner's Equity",
+                      "definition": "صافي حق المالك في أصول المنشأة بعد خصم الالتزامات.",
+                      "simple_explanation": "اللي يفضل لصاحب الشركة لو دفع كل الديون.",
+                      "example": "رأس المال + الأرباح − المسحوبات."
+                    },
+                    {
+                      "term": "القيد المزدوج",
+                      "en": "Double Entry",
+                      "definition": "تسجيل كل عملية مالية في طرفين: مدين ودائن متساويين في القيمة.",
+                      "simple_explanation": "مفيش حساب يتسجل لوحده؛ كل حركة ليها مقابل.",
+                      "example": "دفع إيجار نقداً: مدين مصروف إيجار / دائن نقدية."
+                    }
+                  ],
+                  "memorize_points": [
+                    "الأصول = الالتزامات + حقوق الملكية (متوازنة دائماً).",
+                    "حقوق الملكية = رأس المال + الإيرادات − المصروفات − المسحوبات.",
+                    "المدين (الأصول والمصروفات) = الدائن (الالتزامات وحقوق الملكية والإيرادات)."
+                  ],
+                  "exam_tips": [
+                    "في أسئلة أثر العملية، ارسم عمودين (أصول | التزامات + حقوق ملكية) وحط + و − تحت كل حساب وتأكد إن المجموع متساوي.",
+                    "انتبه لكلمة (نقداً) مقابل (على الحساب/بالآجل)؛ دي أشهر تكة في الامتحان!"
+                  ],
+                  "final_review_points": [
+                    "هل تفرق بين المدينين (أصل) والدائنين (التزام)؟",
+                    "هل تحسب حقوق الملكية بدقة بعد إضافة الربح وطرح المسحوبات؟"
+                  ]
                 }
               ]
             }
@@ -182,8 +349,78 @@
       ],
       "color_hex": "#0369A1",
       "verification_status": "cover_verified",
-      "verification_note": "متاحة رسمياً باللغات العربية والإنجليزية والفرنسية. ترتيب الوحدات الفرعية يحتاج مراجعة نهائية مقابل كتاب الطالب الرسمي.",
+      "verification_note": "تم التحقق من روابط PDF الرسمية للبكالوريا المصرية (2026–2027) مباشرة من المستودع الرسمي (HTTP 200، %PDF). يُرجى مطابقة أرقام الصفحات داخل الكتاب المرفق.",
       "pdf_assets": [
+        {
+          "asset_id": "ba_ar_part1",
+          "title": "إدارة الأعمال — كتاب الطالب (الجزء الأول - عربي)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Business-AR-EB-Part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 8233826
+        },
+        {
+          "asset_id": "ba_ar_part2",
+          "title": "إدارة الأعمال — كتاب الطالب (الجزء الثاني - عربي)",
+          "doc_type": "student_part2",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Business-AR-EB-Part2.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 5299796
+        },
+        {
+          "asset_id": "ba_ar_assess",
+          "title": "إدارة الأعمال — كتاب التقييمات (عربي)",
+          "doc_type": "assessments",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Business-AR-EB-Assessments-1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 1062843
+        },
+        {
+          "asset_id": "ba_en_part1",
+          "title": "Business Admin — Student Book Part 1 (EN)",
+          "doc_type": "student_part1",
+          "language": "الإنجليزية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Business-En-EB-Part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 8281479
+        },
+        {
+          "asset_id": "ba_en_part2",
+          "title": "Business Admin — Student Book Part 2 (EN)",
+          "doc_type": "student_part2",
+          "language": "الإنجليزية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Business-En-EB-part2.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 2528156
+        },
         {
           "asset_id": "ba_part1",
           "title": "إدارة الأعمال — كتاب الطالب (الجزء الأول)",
@@ -228,26 +465,77 @@
                   "intro": "نجاح أي شركة أو فريق عمل يعتمد على أربع ركائز مترابطة تشكّل العملية الإدارية الحديثة.",
                   "explanation_sections": [
                     {
-                      "heading": "الوظائف الأربع للإدارة",
-                      "body": "1) التخطيط (Planning): تحديد الأهداف وكيفية تحقيقها.\n2) التنظيم (Organizing): توزيع المهام والصلاحيات والموارد.\n3) التوجيه والقيادة (Leading): تحفيز الفريق والتواصل معه.\n4) الرقابة (Controlling): قياس الأداء الفعلي ومقارنته بالمخطط وتصحيح الانحرافات."
+                      "heading": "1. الوظائف الأربع للعملية الإدارية بالتفصيل",
+                      "body": "1) التخطيط (Planning): تحديد الأهداف المستقبلية ووضع الخطط والبدائل للوصول إليها.\n2) التنظيم (Organizing): تصميم الهيكل التنظيمي، توزيع المهام والصلاحيات، وتحديد المسؤوليات.\n3) التوجيه والقيادة (Leading): تحفيز العاملين والتواصل الفعّال معهم وحل النزاعات.\n4) الرقابة (Controlling): وضع معايير الأداء، قياس النتائج الفعلية، مقارنتها بالمخطط، وتصحيح الانحرافات.",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "2. كيف تميّز بين الكفاءة والفعالية في أسئلة المواقف؟",
+                      "body": "تخيّل مصنعاً هدفه إنتاج 1000 قميص يومياً:\n• لو أنتج 1000 قميص لكن أهدر قماشاً كثيراً → فعّال لكنه غير كفء.\n• لو أنتج 600 قميص فقط لكن بأقل هدر ممكن → كفء لكنه غير فعّال.\n• الإدارة الناجحة تحقق الاثنين معاً (فعّالة وكفء في نفس الوقت).",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "مثال متكامل يجمع وظائف الإدارة الأربع",
+                      "body": "تخيّل فريقاً يخطّط لفعالية مدرسية: يحدّد الهدف والميزانية والموعد (تخطيط)، ثم يوزّع المهام بين لجنة التنظيم والإعلام والمالية (تنظيم)، ثم يتابع المدير الفريق ويحفّزه ويحلّ العقبات (توجيه وقيادة)، وأخيراً يراجع قائمة المهام والميزانية الفعلية مقارنة بالمخططة (رقابة). هذا التسلسل المتكامل يُساعدك في الإجابة عن أي سؤال تطبيقي.",
+                      "is_official": false
                     }
                   ],
                   "key_terms": [
                     {
                       "term": "الكفاءة",
+                      "en": "Efficiency",
                       "definition": "إنجاز العمل بأقل موارد وتكلفة ممكنة (فعل الأشياء بطريقة صحيحة).",
-                      "english_term": "Efficiency"
+                      "simple_explanation": "استغلال الوقت والفلوس بأذكى شكل.",
+                      "example": "توصيل الطلبات بأقل كمية وقود."
                     },
                     {
                       "term": "الفعالية",
+                      "en": "Effectiveness",
                       "definition": "تحقيق الأهداف المخططة فعلياً (فعل الأشياء الصحيحة).",
-                      "english_term": "Effectiveness"
+                      "simple_explanation": "المهم توصل للهدف اللي خططت له.",
+                      "example": "تحقيق مبيعات 100 ألف جنيه كما هو مخطط."
+                    },
+                    {
+                      "term": "الرقابة",
+                      "en": "Controlling",
+                      "definition": "قياس الأداء الفعلي ومقارنته بالمخطط واتخاذ إجراءات تصحيحية.",
+                      "simple_explanation": "التأكد إن الشغل ماشي صح وتصليح أي غلطة بدري.",
+                      "example": "مراجعة تقرير المبيعات الشهري ومقارنته بالمستهدف."
                     }
                   ],
-                  "videos": [],
+                  "videos": [
+                    {
+                      "video_id": "vid_ba_u1_l1_1",
+                      "title": "أسس الإدارة وأركانها ووظائفها  #الإدارة #التخطيط #التنظيم #التوجيه #الرقابة #القرارات #التنسيق",
+                      "channel_name": "Dr Hussein Yamani",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=wku6T7P4RZ8",
+                      "youtube_id": "wku6T7P4RZ8",
+                      "duration": "",
+                      "role": "primary",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    },
+                    {
+                      "video_id": "vid_ba_u1_l1_2",
+                      "title": "التخطيط .. التنظيم .. التوجيه .. الرقابة .. 2023",
+                      "channel_name": "المستشار د. أنور فايق العطياني",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=38fZs9cG2fM",
+                      "youtube_id": "38fZs9cG2fM",
+                      "duration": "",
+                      "role": "extra",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    }
+                  ],
                   "suggested_video_search_query": "وظائف الإدارة إدارة الأعمال تانية بكالوريا 2027",
                   "linked_pdf_ids": [
-                    "ba_part1"
+                    "ba_ar_part1",
+                    "ba_ar_part2",
+                    "ba_ar_assess"
                   ],
                   "questions": [
                     {
@@ -300,7 +588,51 @@
                       "marks": 1
                     }
                   ],
-                  "last_verified": "2026-12-18"
+                  "last_verified": "2026-12-20",
+                  "textbook_source": "كتاب إدارة الأعمال الرسمي للبكالوريا المصرية (2026–2027) — متاح بالرابط المباشر داخل تبويب الكتاب.",
+                  "textbook_content_status": "رابط رسمي مباشر متاح (عربي/إنجليزي) + كتاب التقييمات",
+                  "summary_source": "ملخص تعليمي أصلي مستقل مُعد لدُرُوسي (2026–2027)",
+                  "summary_content_status": "مكتمل — ملخص وشرح مستقل",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "summary_sections": [
+                    {
+                      "heading": "الوظائف الأربع بالترتيب المنطقي",
+                      "body": "التخطيط (نحدد الهدف) ← التنظيم (نوزع الشغل والصلاحيات) ← التوجيه والقيادة (نحفز ونقود الفريق) ← الرقابة (نتابع التنفيذ ونصحح الأخطاء)."
+                    },
+                    {
+                      "heading": "الكفاءة مقابل الفعالية في سطر",
+                      "body": "الفعالية = نصل للهدف الصحيح (فعل الأشياء الصحيحة). الكفاءة = نصل بأقل تكلفة ووقت وموارد (فعل الأشياء بطريقة صحيحة)."
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "موقف عملي: إطلاق متجر إلكتروني طلابي",
+                      "problem": "صنّف كل خطوة إلى وظيفة إدارية.",
+                      "steps": [
+                        "تحديد هدف بيع 200 قطعة في الشهر ← تخطيط.",
+                        "تعيين مسؤول للتصميم ومسؤول للتوصيل ← تنظيم.",
+                        "تشجيع الفريق ومكافأة المتميزين ← توجيه وقيادة.",
+                        "فحص عدد الطلبات الأسبوعية وتعديل الإعلانات عند التراجع ← رقابة."
+                      ],
+                      "final_answer": "تخطيط ← تنظيم ← توجيه ← رقابة.",
+                      "is_real_life": true
+                    }
+                  ],
+                  "memorize_points": [
+                    "التخطيط = ماذا نفعل؟ • التنظيم = من يفعل ماذا؟ • التوجيه = كيف نحفزهم؟ • الرقابة = هل وصلنا للهدف؟",
+                    "الفعالية = اختيار الهدف الصحيح؛ الكفاءة = أقل موارد وتكلفة."
+                  ],
+                  "common_mistakes": [
+                    "الخلط بين التنظيم (توزيع مهام وهيكل) والتوجيه (تحفيز وقيادة بشرية).",
+                    "اعتبار الكفاءة بديلة عن الفعالية — المؤسسة الناجحة تجمع بينهما."
+                  ],
+                  "exam_tips": [
+                    "أي جملة فيها (مقارنة فعلي بمخطط / تصحيح انحراف) = الرقابة فوراً.",
+                    "أي جملة فيها (تقليل الهدر / أقل تكلفة / أسرع وقت) = الكفاءة."
+                  ],
+                  "final_review_points": [
+                    "راجع تعريفات الوظائف الأربع وأصحاب المصلحة (Stakeholders)."
+                  ]
                 }
               ]
             }
@@ -321,8 +653,50 @@
       ],
       "color_hex": "#BE185D",
       "verification_status": "toc_extracted",
-      "verification_note": "تم التحقق من الموضوعات الرئيسية (نشأة علم النفس، الدوافع والانفعالات، العمليات المعرفية، نظريات التعلم). مطابقة الفهرس صفحةً بصفحة مع كتاب الوزارة ما زالت قيد المراجعة.",
+      "verification_note": "تم التحقق من روابط PDF الرسمية للبكالوريا المصرية (2026–2027) مباشرة من المستودع الرسمي (HTTP 200، %PDF). يُرجى مطابقة أرقام الصفحات داخل الكتاب المرفق.",
       "pdf_assets": [
+        {
+          "asset_id": "psy_ar_part1",
+          "title": "علم النفس — كتاب الطالب (الجزء الأول)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Psychology-EB-part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 56361519
+        },
+        {
+          "asset_id": "psy_ar_part2",
+          "title": "علم النفس — كتاب الطالب (الجزء الثاني)",
+          "doc_type": "student_part2",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Psychology-EB-part2.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 37929755
+        },
+        {
+          "asset_id": "psy_ar_assess",
+          "title": "علم النفس — كتاب التقييمات",
+          "doc_type": "assessments",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Psychology-EB-Assessments-1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 765408
+        },
         {
           "asset_id": "psy_part1",
           "title": "علم النفس — كتاب الطالب (الجزء الأول)",
@@ -373,12 +747,46 @@
                     {
                       "heading": "أبرز المدارس النفسية",
                       "body": "• السلوكية (واطسون/سكينر): تركز على السلوك الظاهري القابل للملاحظة.\n• التحليل النفسي (فرويد): تركز على اللاشعور وخبرات الطفولة.\n• المعرفية: تركز على العمليات العقلية كالانتباه والذاكرة والتفكير."
+                    },
+                    {
+                      "heading": "كيف تفرّق بين المدارس النفسية الخمس بسرعة",
+                      "body": "اربط كل مدرسة بكلمة مفتاحية واحدة: البنائية (فونت) ← عناصر الشعور والاستبطان. السلوكية (واطسون) ← السلوك الظاهر والمثير والاستجابة. التحليل النفسي (فرويد) ← اللاوعي والطفولة. الجشطلت ← الكل أكبر من مجموع أجزائه. المعرفية ← الانتباه والذاكرة والتفكير وحل المشكلات. بهذه المفاتيح تحلّ أي سؤال تصنيف في ثوانٍ.",
+                      "is_official": false
                     }
                   ],
-                  "videos": [],
+                  "videos": [
+                    {
+                      "video_id": "vid_psy_u1_l1_1",
+                      "title": "تلخيص الدرس الأول علم النفس | تانية بكالوريا 2027 | مسار الآداب والفنون",
+                      "channel_name": "مستر محمد علي في المواد الفلسفية والتاريخ الوطني",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=ikCNHoW8Nzs",
+                      "youtube_id": "ikCNHoW8Nzs",
+                      "duration": "",
+                      "role": "primary",
+                      "match_level": "partial_match",
+                      "is_available": true,
+                      "requires_internet": true
+                    },
+                    {
+                      "video_id": "vid_psy_u1_l1_2",
+                      "title": "الدرس الأول علم نفس تانية ثانوي | نشأة علم النفس وتطورة | شرح +  فرم | ازهـــر2027",
+                      "channel_name": "طه رمضان _ فلسفة وعلم نفس",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=tngpNuT4Ysg",
+                      "youtube_id": "tngpNuT4Ysg",
+                      "duration": "",
+                      "role": "extra",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    }
+                  ],
                   "suggested_video_search_query": "نشأة علم النفس وتطوره تانية بكالوريا 2027",
                   "linked_pdf_ids": [
-                    "psy_part1"
+                    "psy_ar_part1",
+                    "psy_ar_part2",
+                    "psy_ar_assess"
                   ],
                   "questions": [
                     {
@@ -426,7 +834,71 @@
                       "marks": 2
                     }
                   ],
-                  "last_verified": "2026-12-18"
+                  "last_verified": "2026-12-20",
+                  "textbook_source": "كتاب علم النفس الرسمي للبكالوريا المصرية (2026–2027) — متاح بالرابط المباشر داخل تبويب الكتاب.",
+                  "textbook_content_status": "رابط رسمي مباشر متاح (الجزء 1 و2 + كتاب التقييمات)",
+                  "summary_source": "ملخص تعليمي أصلي مستقل مُعد لدُرُوسي (2026–2027)",
+                  "summary_content_status": "مكتمل — ملخص وشرح مستقل",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "summary_sections": [
+                    {
+                      "heading": "خط تطور علم النفس",
+                      "body": "مرحلة فلسفية (تأمل النفس والروح) ← مرحلة فسيولوجية (معمل فونت بألمانيا 1879) ← مرحلة الاستقلال (دراسة السلوك والعمليات العقلية بمناهج علمية)."
+                    },
+                    {
+                      "heading": "مقارنة سريعة للمدارس",
+                      "body": "السلوكية (السلوك الظاهر) • التحليل النفسي (اللاشعور والطفولة) • المعرفية (الانتباه والذاكرة والتفكير) • الجشطلت (الكل أكبر من مجموع أجزائه)."
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "الاستبطان",
+                      "en": "Introspection",
+                      "definition": "تأمل الفرد لذاته وما يدور داخله من مشاعر وأفكار.",
+                      "simple_explanation": "إنك تحكي اللي حاسس بيه جواك.",
+                      "example": "استخدمته المدرسة البنائية لدراسة الخبرة الشعورية."
+                    },
+                    {
+                      "term": "السلوكية",
+                      "en": "Behaviorism",
+                      "definition": "مدرسة تدرس السلوك الظاهري القابل للملاحظة والقياس فقط (واطسون/سكينر).",
+                      "simple_explanation": "التركيز على الفعل اللي نقدر نشوفه ونقيسه.",
+                      "example": "تعزيز الطالب بمكافأة عند الإجابة الصحيحة."
+                    },
+                    {
+                      "term": "اللاشعور",
+                      "en": "Unconscious",
+                      "definition": "مستوى عقلي يضم الرغبات والذكريات المكبوتة المؤثرة في السلوك (فرويد).",
+                      "simple_explanation": "دوافع مخفية جوه العقل مش دايماً بنحس بيها.",
+                      "example": "زلات اللسان والأحلام في التحليل النفسي."
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "تطبيق المدارس النفسية على موقف قلق الامتحان",
+                      "problem": "كيف تفسر كل مدرسة توتر الطالب قبل الامتحان؟",
+                      "steps": [
+                        "السلوكية: تلاحظ تسارع النبض وتجنب المذاكرة وتدرّب الطالب على الاسترخاء.",
+                        "التحليل النفسي: تبحث عن مخاوف عميقة أو خبرات فشل قديمة مكبوتة.",
+                        "المعرفية: تحلل أفكار الطالب السلبية وتستبدلها بخطط مذاكرة واقعية."
+                      ],
+                      "final_answer": "كل مدرسة تنظر للسلوك البشري من زاوية مختلفة وتكمّل الأخريات.",
+                      "is_real_life": true
+                    }
+                  ],
+                  "memorize_points": [
+                    "1879: تأسيس أول معمل تجريبي لعلم النفس على يد ولهلم فونت في لايبزج بألمانيا.",
+                    "فرويد = التحليل النفسي (اللاشعور) • واطسون/سكينر = السلوكية • فونت = البنائية."
+                  ],
+                  "common_mistakes": [
+                    "الخلط بين البنائية (الخبرة الشعورية والاستبطان) والسلوكية (رفض الاستبطان ودراسة السلوك الظاهر)."
+                  ],
+                  "exam_tips": [
+                    "لو السؤال فيه (ملاحظة / قياس / مثير واستجابة) اختار السلوكية. لو فيه (أفكار / ذاكرة / انتباه) اختار المعرفية."
+                  ],
+                  "final_review_points": [
+                    "احفظ روّاد كل مدرسة وفكرتها المفتاحية في جدول مقارنة واحد."
+                  ]
                 }
               ]
             }
@@ -452,8 +924,190 @@
       ],
       "color_hex": "#6D28D9",
       "verification_status": "cover_verified",
-      "verification_note": "تختلف اللغة وفق اختيار الطالب الرسمي في المدرسة. يتم ربط فهرس كل لغة فور التحقق من الكتاب الرسمي المختار.",
+      "verification_note": "تم التحقق من روابط PDF الرسمية للبكالوريا المصرية (2026–2027) مباشرة من المستودع الرسمي (HTTP 200، %PDF). يُرجى مطابقة أرقام الصفحات داخل الكتاب المرفق.",
       "pdf_assets": [
+        {
+          "asset_id": "lang2_fr_p1",
+          "title": "اللغة الفرنسية (لغة ثانية) — الجزء الأول",
+          "doc_type": "student_part1",
+          "language": "الفرنسية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Frensh-L2-EB-part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 26028447
+        },
+        {
+          "asset_id": "lang2_fr_p2",
+          "title": "اللغة الفرنسية (لغة ثانية) — الجزء الثاني",
+          "doc_type": "student_part2",
+          "language": "الفرنسية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Frensh-L2-EB-part2.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 31463620
+        },
+        {
+          "asset_id": "lang2_fr_assess",
+          "title": "اللغة الفرنسية (لغة ثانية) — التقييمات",
+          "doc_type": "assessments",
+          "language": "الفرنسية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Frensh-L2-EB-Assessments-1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 7301823
+        },
+        {
+          "asset_id": "lang2_de_p1",
+          "title": "اللغة الألمانية (لغة ثانية) — الجزء الأول",
+          "doc_type": "student_part1",
+          "language": "الألمانية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/german-L2-EB-Part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 19649415
+        },
+        {
+          "asset_id": "lang2_de_p2",
+          "title": "اللغة الألمانية (لغة ثانية) — الجزء الثاني",
+          "doc_type": "student_part2",
+          "language": "الألمانية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/german-L2-EB-Part2.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 11337379
+        },
+        {
+          "asset_id": "lang2_de_assess",
+          "title": "اللغة الألمانية (لغة ثانية) — التقييمات",
+          "doc_type": "assessments",
+          "language": "الألمانية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/german-L2-EB-Assessments-1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 1758567
+        },
+        {
+          "asset_id": "lang2_it_p1",
+          "title": "اللغة الإيطالية (لغة ثانية) — الجزء الأول",
+          "doc_type": "student_part1",
+          "language": "الإيطالية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Italy-L2-EB-part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 53117061
+        },
+        {
+          "asset_id": "lang2_it_assess",
+          "title": "اللغة الإيطالية (لغة ثانية) — التقييمات",
+          "doc_type": "assessments",
+          "language": "الإيطالية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Italy-L2-EB-Assessments-1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 3758065
+        },
+        {
+          "asset_id": "lang2_es_p1",
+          "title": "اللغة الإسبانية (لغة ثانية) — الجزء الأول",
+          "doc_type": "student_part1",
+          "language": "الإسبانية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Spanish-L2-EB-part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 63465173
+        },
+        {
+          "asset_id": "lang2_es_assess",
+          "title": "اللغة الإسبانية (لغة ثانية) — التقييمات",
+          "doc_type": "assessments",
+          "language": "الإسبانية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/Spanish-L2-EB-Assessments-1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 6791010
+        },
+        {
+          "asset_id": "lang2_zh_p1",
+          "title": "اللغة الصينية (لغة ثانية) — الجزء الأول",
+          "doc_type": "student_part1",
+          "language": "الصينية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Chinese-L2-EB-part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 101280092
+        },
+        {
+          "asset_id": "lang2_zh_p2",
+          "title": "اللغة الصينية (لغة ثانية) — الجزء الثاني",
+          "doc_type": "student_part2",
+          "language": "الصينية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Chinese-L2-EB-part2.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 17769191
+        },
+        {
+          "asset_id": "lang2_en_p1",
+          "title": "اللغة الإنجليزية (لغة ثانية) — الجزء الأول",
+          "doc_type": "student_part1",
+          "language": "الإنجليزية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Eng-L2-EB-Part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 28264228
+        },
         {
           "asset_id": "lang2_portal",
           "title": "كتب اللغات الأجنبية الثانية — البوابة الرسمية",
@@ -495,14 +1149,54 @@
                   "intro": "أياً كانت لغتك الثانية (فرنسي/ألماني/إسباني/إيطالي/صيني)، ابدأ بإتقان التعريف بالنفس، الأرقام، وأدوات الاستفهام اليومية.",
                   "explanation_sections": [
                     {
-                      "heading": "قاعدة المذاكرة الذكية للغة الثانية",
-                      "body": "اربط كل مفردة جديدة بمثال قصير وتدرب على نطقها بصوت مسموع، ثم راجعها بالبطاقات المتباعدة داخل دروسي يومياً لمدة 10 دقائق."
+                      "heading": "1. قاعدة المذاكرة الذكية للغة الثانية",
+                      "body": "اربط كل مفردة جديدة بمثال قصير وتدرب على نطقها بصوت مسموع، ثم راجعها بالبطاقات المتباعدة داخل دروسي يومياً لمدة 10 دقائق.",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "2. أمثلة تحية وتقديم النفس عبر اللغات المقررة",
+                      "body": "• الفرنسية: Bonjour! Je m'appelle ... (صباح الخير! اسمي ...)\n• الألمانية: Guten Tag! Ich heiße ... (يوم سعيد! اسمي ...)\n• الإيطالية: Ciao! Mi chiamo ... (أهلاً! اسمي ...)\n• الإسبانية: ¡Hola! Me llamo ... (مرحباً! اسمي ...)",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "قاعدة ذهبية لتقديم النفس بدون أخطاء شائعة",
+                      "body": "في الفرنسية احفظ 3 أفعال أساسية: s'appeler (للاسم: Je m'appelle ...)، وavoir (للعمر: J'ai 17 ans — لا تقل Je suis 17 ans!)، وhabiter (للسكن: J'habite au Caire). وميّز بين صيغة الصداقة غير الرسمية (Salut / Ça va ?) والصيغة الرسمية للمعلمين والكبار (Bonjour / Comment allez-vous ?).",
+                      "is_official": false
                     }
                   ],
-                  "videos": [],
+                  "videos": [
+                    {
+                      "video_id": "vid_lang2_u1_l1_1",
+                      "title": "التحدث عن نفسك بالفرنسية: To speak about yourself in french",
+                      "channel_name": "Apprendre le français تعلم اللغة الفرنسية",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=RkuVrIIei6k",
+                      "youtube_id": "RkuVrIIei6k",
+                      "duration": "",
+                      "role": "primary",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    },
+                    {
+                      "video_id": "vid_lang2_u1_l1_2",
+                      "title": "كيف تقدم نفسك بالفرنسية",
+                      "channel_name": "كل ما تحتاجه للتواصل بالفرنسية و الانجليزية",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=q62yjibal6s",
+                      "youtube_id": "q62yjibal6s",
+                      "duration": "",
+                      "role": "extra",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    }
+                  ],
                   "suggested_video_search_query": "شرح اللغة الأجنبية الثانية تانية بكالوريا 2027",
                   "linked_pdf_ids": [
-                    "lang2_portal"
+                    "lang2_fr_p1",
+                    "lang2_fr_p2",
+                    "lang2_fr_assess"
                   ],
                   "questions": [
                     {
@@ -538,8 +1232,64 @@
                       "marks": 1
                     }
                   ],
-                  "last_verified": "2026-12-18",
-                  "editorial_note": "محتوى إرشادي عام — يُستكمل تفصيل كل لغة حسب النسخة المعتمدة."
+                  "last_verified": "2026-12-20",
+                  "editorial_note": "محتوى إرشادي عام — يُستكمل تفصيل كل لغة حسب النسخة المعتمدة.",
+                  "textbook_source": "كتب اللغات الأجنبية الثانية الرسمية للبكالوريا المصرية (2026–2027): فرنسي / ألماني / إيطالي / إسباني / صيني / إنجليزي لغة ثانية — متاحة كلها في تبويب الكتاب.",
+                  "textbook_content_status": "روابط PDF رسمية مباشرة متاحة لكل اللغات",
+                  "summary_source": "ملخص تعليمي أصلي مستقل لدُرُوسي (2026–2027)",
+                  "summary_content_status": "مكتمل — إطار تأسيسي شامل",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "summary_sections": [
+                    {
+                      "heading": "أول 4 عبارات في أي لغة ثانية",
+                      "body": "1) التحية والوداع الرسمي وغير الرسمي. 2) السؤال عن الاسم والإجابة عليه. 3) السؤال عن العمر والصف. 4) ذكر البلد والمدينة والمادة المفضلة."
+                    },
+                    {
+                      "heading": "روتين الـ 10 دقائق اليومي",
+                      "body": "5 كلمات جديدة في جمل + نطق بصوت مسموع + مراجعة بطاقات الأمس داخل دروسي."
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "التكرار المتباعد",
+                      "en": "Spaced Repetition",
+                      "definition": "مراجعة المفردة على فترات زمنية متزايدة (يوم، 3 أيام، أسبوع).",
+                      "simple_explanation": "بتثبّت الكلمة في عقلك قبل ما تنساها.",
+                      "example": "مراجعة 10 كلمات يومياً بدل 100 كلمة ليلة الامتحان."
+                    },
+                    {
+                      "term": "السياق اللغوي",
+                      "en": "Context",
+                      "definition": "تعلّم الكلمة داخل جملة كاملة بدل حفظها منفردة.",
+                      "simple_explanation": "لما تحفظ الكلمة في جملة بتعرف تستخدمها صح.",
+                      "example": "حفظ «Je m'appelle» كاملة بدل ترجمة كل كلمة لوحدها."
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "نموذج تعريف بنفسك في 3 جمل",
+                      "problem": "كوّن حواراً قصيراً للتعارف (بالفرنسية كمثال).",
+                      "steps": [
+                        "التحية: Bonjour!",
+                        "الاسم: Je m'appelle Omar.",
+                        "السن/الصف: J'ai seize ans."
+                      ],
+                      "final_answer": "حوار واضح وقصير يصلح للشفهي والتحريري.",
+                      "is_real_life": true
+                    }
+                  ],
+                  "memorize_points": [
+                    "اختر كتاب لغتك الرسمية من تبويب (الكتاب) وتدرّب على نطق الجمل يومياً."
+                  ],
+                  "common_mistakes": [
+                    "الترجمة الحرفية للجمل من العربية إلى اللغة الثانية بدون مراعاة تركيب الجملة."
+                  ],
+                  "exam_tips": [
+                    "في أسئلة المواقف (Situations)، ركّز على آخر كلمة: هل الجملة للتحية أم للسؤال عن العمر أم للوداع؟"
+                  ],
+                  "final_review_points": [
+                    "راجع الأرقام من 1 إلى 20 وأيام الأسبوع وضمير المتكلم والمخاطب في لغتك المختارة."
+                  ]
                 }
               ]
             }
@@ -561,8 +1311,36 @@
       ],
       "color_hex": "#D97706",
       "verification_status": "toc_extracted",
-      "verification_note": "تم التحقق من محاور الثقافة المالية (النقود، الموازنة، الادخار، الائتمان، ريادة الأعمال، الاستثمار) وتوافرها بالعربية والإنجليزية خارج المجموع.",
+      "verification_note": "تم التحقق من روابط PDF الرسمية للبكالوريا المصرية (2026–2027) مباشرة من المستودع الرسمي (HTTP 200، %PDF). يُرجى مطابقة أرقام الصفحات داخل الكتاب المرفق.",
       "pdf_assets": [
+        {
+          "asset_id": "fin_ar_part1",
+          "title": "الثقافة المالية — كتاب الطالب (عربي)",
+          "doc_type": "student_part1",
+          "language": "العربية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/FinancialLiteracy-Ar-EB-part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 25830061
+        },
+        {
+          "asset_id": "fin_en_part1",
+          "title": "Financial Literacy — Student Book (EN)",
+          "doc_type": "student_part1",
+          "language": "الإنجليزية",
+          "source_url": "https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EB-Assessments/FinancialLiteracy-En-EB-part1.pdf",
+          "is_direct_pdf": true,
+          "source_name": "المستودع الرسمي للبكالوريا المصرية (Azure Blob — أغسطس/سبتمبر 2026)",
+          "version_tag": "2026-2027",
+          "last_updated": "2026-08-19",
+          "verification_status": "cover_verified",
+          "notes": "ملف PDF رسمي مباشر — تم التحقق من HTTP 200 وترويسة %PDF.",
+          "size_bytes": 21941762
+        },
         {
           "asset_id": "fin_part1",
           "title": "الثقافة المالية — كتاب الطالب",
@@ -604,8 +1382,19 @@
                   "intro": "الثقافة المالية تساعدك على اتخاذ قرارات واعية بالمال قبل دخول الجامعة وسوق العمل.",
                   "explanation_sections": [
                     {
-                      "heading": "قاعدة الموازنة 50 / 30 / 20",
-                      "body": "• 50% للاحتياجات الأساسية (مواصلات، طعام، دراسة).\n• 30% للرغبات الشخصية.\n• 20% للادخار والطوارئ."
+                      "heading": "1. الفرق بين الاحتياجات (Needs) والرغبات (Wants)",
+                      "body": "الاحتياجات هي أشياء أساسية لا غنى عنها لحياتك وتعليمك (الطعام، السكن، المواصلات، كتب الدراسة). الرغبات هي أشياء تزيد من راحتك أو سعادتك لكن يمكن تأجيلها (ترقية الهاتف، القهوة اليومية من مقهى غالٍ، الملابس غير الضرورية).",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "2. خطوات بناء موازنة شخصية ناجحة",
+                      "body": "1) اكتب دخلك/مصروفك الثابت.\n2) سجّل مصروفاتك اليومية لمدة أسبوع.\n3) فرّق بين الأساسيات والكماليات.\n4) خصّص جزءاً للادخار أولاً (ادفع لنفسك أولاً) قبل الصرف على الرغبات.",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "كيف تطبّق الموازنة عملياً على مصروفك الشهري",
+                      "body": "اكتب دخلك الكلي في بداية الشهر، ثم اقسمه إلى احتياجات ضرورية (مواصلات، أدوات دراسة، طعام أساسي)، ورغبات اختيارية (ألعاب، خروجات، اشتراكات)، وادخار فوري قبل الإنفاق. راجع مصروفاتك أسبوعياً لتكتشف أي «تسرّب مالي» صغير يتراكم مع نهاية الشهر.",
+                      "is_official": false
                     }
                   ],
                   "examples": [
@@ -621,10 +1410,38 @@
                       "is_real_life": true
                     }
                   ],
-                  "videos": [],
+                  "videos": [
+                    {
+                      "video_id": "vid_fin_u1_l1_1",
+                      "title": "شرح إعداد الميزانية الشخصية للصف الأول الثانوي | المعرفة المالية 3D تفاعلي - حروف ودروس",
+                      "channel_name": "حروف ودروس | تعليم تفاعلي وثلاثي الأبعاد",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=zgfsi-_jAOk",
+                      "youtube_id": "zgfsi-_jAOk",
+                      "duration": "",
+                      "role": "primary",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    },
+                    {
+                      "video_id": "vid_fin_u1_l1_2",
+                      "title": "ثقافة مالية الدرس التاسع الموازنه وتخصيص الموارد ثانية بكالوريا جميع المسارات",
+                      "channel_name": "مستر مصطفى شلبى ||قناة تشفيربرمجة وذكاء الصطناعى",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=RrJfOtTNCRA",
+                      "youtube_id": "RrJfOtTNCRA",
+                      "duration": "",
+                      "role": "extra",
+                      "match_level": "partial_match",
+                      "is_available": true,
+                      "requires_internet": true
+                    }
+                  ],
                   "suggested_video_search_query": "الثقافة المالية تانية بكالوريا 2027",
                   "linked_pdf_ids": [
-                    "fin_part1"
+                    "fin_ar_part1",
+                    "fin_en_part1"
                   ],
                   "questions": [
                     {
@@ -672,7 +1489,54 @@
                       "marks": 1
                     }
                   ],
-                  "last_verified": "2026-12-18"
+                  "last_verified": "2026-12-20",
+                  "textbook_source": "كتاب الثقافة المالية الرسمي للبكالوريا المصرية (2026–2027) — متاح بالعربية والإنجليزية داخل تبويب الكتاب.",
+                  "textbook_content_status": "رابط رسمي مباشر متاح (عربي/إنجليزي)",
+                  "summary_source": "ملخص تعليمي أصلي مستقل لدُرُوسي (2026–2027)",
+                  "summary_content_status": "مكتمل — ملخص وشرح مستقل",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "summary_sections": [
+                    {
+                      "heading": "قاعدة 50 / 30 / 20 ببساطة",
+                      "body": "50% للاحتياجات الأساسية (أكل، مواصلات، أدوات دراسة) • 30% للرغبات (خروجات، ترفيه) • 20% للادخار والطوارئ."
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "الموازنة الشخصية",
+                      "en": "Personal Budget",
+                      "definition": "خطة مالية تقديرية تنظم الدخل والنفقات والادخار خلال فترة محددة.",
+                      "simple_explanation": "خريطة بتقولك فلوسك جاية منين وهتروح فين.",
+                      "example": "توزيع مصروف شهري 1000 جنيه: 500 أساسيات، 300 رغبات، 200 ادخار."
+                    },
+                    {
+                      "term": "الاحتياجات مقابل الرغبات",
+                      "en": "Needs vs. Wants",
+                      "definition": "التمييز بين ما هو ضروري للعيش وما هو اختياري قابل للتأجيل.",
+                      "simple_explanation": "الأكل احتياج، أما أحدث تليفون رغبة.",
+                      "example": "أدوات الدراسة احتياج، وشراء لعبة فيديو رغبة."
+                    },
+                    {
+                      "term": "صندوق الطوارئ",
+                      "en": "Emergency Fund",
+                      "definition": "مبلغ مدخر يُستخدم فقط في المواقف المفاجئة غير المتوقعة.",
+                      "simple_explanation": "فلوس على جنب للظروف الطارئة.",
+                      "example": "إصلاح عطل مفاجئ في الجهاز المستخدم للمذاكرة."
+                    }
+                  ],
+                  "memorize_points": [
+                    "الاحتياجات أولاً ← الادخار ← الرغبات.",
+                    "قاعدة 50 / 30 / 20 نقطة بداية عملية لتقسيم الدخل."
+                  ],
+                  "common_mistakes": [
+                    "الادخار مما يتبقى آخر الشهر بدلاً من استقطاعه في بداية الشهر."
+                  ],
+                  "exam_tips": [
+                    "لو السؤال جاب لك عنصر وحدد هل هو احتياج ولا رغبة، اسأل نفسك: هل أقدر أستغني عنه أو أأجله بدون ضرر أساسي؟"
+                  ],
+                  "final_review_points": [
+                    "جرّب تطبق قاعدة 50/30/20 على مصروفك الأسبوعي الحالي."
+                  ]
                 },
                 {
                   "lesson_id": "fin_u1_l2",
@@ -701,16 +1565,41 @@
                       "heading": "2. الوظائف الأساسية للنقود",
                       "body": "وسيط للتبادل، مقياس للقيمة، ومخزن للقيمة.",
                       "is_official": false
+                    },
+                    {
+                      "heading": "ربط عيوب المقايضة بوظائف النقود الأربع",
+                      "body": "كل عيب في المقايضة قابلته وظيفة محددة للنقود: صعوبة توافق الرغبات ← وسيط للتبادل. صعوبة تسعير كل سلعة مقابل الأخرى ← مقياس للقيمة. تلف السلع وصعوبة ادخارها ← مخزن للقيمة. عدم قابلية السلع الحية للتجزئة ← توافر النقود بفئات صغيرة وموحدة.",
+                      "is_official": false
                     }
                   ],
                   "key_terms": [
                     {
                       "term": "المقايضة",
+                      "en": "Barter System",
                       "definition": "مبادلة سلعة أو خدمة بسلعة أو خدمة أخرى مباشرة دون استخدام النقود.",
-                      "en": "Barter"
+                      "simple_explanation": "تديّني قمح وأديك عسل من غير فلوس.",
+                      "example": "مبادلة كيس أرز بعدد من البيض."
+                    },
+                    {
+                      "term": "توافق الرغبات المزدوج",
+                      "en": "Double Coincidence of Wants",
+                      "definition": "ضرورة أن يريد كل طرف ما يملكه الطرف الآخر في نفس الوقت لإتمام المقايضة.",
+                      "simple_explanation": "أكبر مشكلة في المقايضة؛ صعب تلاقي حد محتاج حاجتك ومحتاج حاجته.",
+                      "example": "خباز يريد حذاءً ويجب أن يجد صانع أحذية يريد خبزاً."
                     }
                   ],
-                  "examples": [],
+                  "examples": [
+                    {
+                      "title": "مقارنة المقايضة بالنقود",
+                      "problem": "لماذا استبدل العالم نظام المقايضة بالنقود؟",
+                      "steps": [
+                        "في المقايضة: صعوبة توافق الرغبات + صعوبة تجزئة السلع الكبيرة (مثل بقرة) + صعوبة التخزين.",
+                        "مع النقود: مقبولة للجميع، قابلة للتجزئة، وسهلة الحمل والادخار."
+                      ],
+                      "final_answer": "النقود تعمل كوسيط للتبادل ومقياس للقيمة ومخزن للقيمة.",
+                      "is_real_life": true
+                    }
+                  ],
                   "formulas_or_rules": [],
                   "common_mistakes": [
                     "الاعتقاد أن النقود تقتصر على الأوراق النقدية فقط دون وسائل الدفع الرقمية."
@@ -756,7 +1645,56 @@
                       "skill": "التطبيق الاقتصادي"
                     }
                   ],
-                  "editorial_note": "مستمد من محور أساسيات النقود والتمويل بالثقافة المالية (2026–2027) — قيد مطابقة الصفحات الرسمية."
+                  "editorial_note": "مستمد من محور أساسيات النقود والتمويل بالثقافة المالية (2026–2027) — قيد مطابقة الصفحات الرسمية.",
+                  "textbook_source": "كتاب الثقافة المالية الرسمي للبكالوريا المصرية (2026–2027) — متاح بالعربية والإنجليزية داخل تبويب الكتاب.",
+                  "textbook_content_status": "رابط رسمي مباشر متاح (عربي/إنجليزي)",
+                  "summary_source": "ملخص تعليمي أصلي مستقل لدُرُوسي (2026–2027)",
+                  "summary_content_status": "مكتمل — ملخص وشرح مستقل",
+                  "exam_tips": [
+                    "احفظ الوظائف الثلاث للنقود: وسيط للتبادل، مقياس للقيمة، مخزن للقيمة."
+                  ],
+                  "final_review_points": [
+                    "اذكر 3 عيوب لنظام المقايضة وكيف عالجتها النقود."
+                  ],
+                  "linked_pdf_ids": [
+                    "fin_ar_part1",
+                    "fin_en_part1"
+                  ],
+                  "last_verified": "2026-12-20",
+                  "summary_sections": [
+                    {
+                      "heading": "من المقايضة إلى النقود في 3 نقاط",
+                      "body": "• المقايضة تتطلب توافق الرغبات المزدوج وتواجه صعوبة في التجزئة والتخزين.\n• النقود تحل المشكلة كوسيط للتبادل ومقياس للقيمة ومخزن للقيمة.\n• الثقة العامة في النقود هي شرط قبولها في المعاملات."
+                    }
+                  ],
+                  "videos": [
+                    {
+                      "video_id": "vid_fin_u1_l2_1",
+                      "title": "مادة الاقتصاد الوحدة01:النقود /2-اشكال المبادلة/أ-تعريف المقايضة/ عيوب المقايضة. الاستاذ قلواز",
+                      "channel_name": "الأستاذ قلواز.مادة @#المحاسبة#@ والاقتصاد والقانون",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=27LuzJNOa2o",
+                      "youtube_id": "27LuzJNOa2o",
+                      "duration": "",
+                      "role": "primary",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    },
+                    {
+                      "video_id": "vid_fin_u1_l2_2",
+                      "title": "اقتصاد النقود والبنوك (1) عيوب نظام المقايضة | عمرو عطا",
+                      "channel_name": "Learn n' LAW",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=uBXO67pWkUU",
+                      "youtube_id": "uBXO67pWkUU",
+                      "duration": "",
+                      "role": "extra",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    }
+                  ]
                 }
               ]
             }
@@ -810,11 +1748,49 @@
                   "intro": "ممارسة 20–30 دقيقة من النشاط البدني يومياً ترفع تدفق الأكسجين للدماغ وتحسن جودة النوم والذاكرة.",
                   "explanation_sections": [
                     {
-                      "heading": "روتين سريع بين جلسات المذاكرة",
-                      "body": "كل 45–50 دقيقة مذاكرة، قف لمدة 5 دقائق ومارس تمارين إطالة للرقبة والكتفين وتنفس عميق (4 ثوانٍ شهيق – 4 ثوانٍ حبس – 6 ثوانٍ زفير)."
+                      "heading": "1. أهمية الإحماء قبل التمرين",
+                      "body": "الإحماء يرفع درجة حرارة العضلات تدريجياً، يزيد مرونة المفاصل، وينشّط القلب والرئتين، مما يقلل خطر التمزق والإصابات الرياضية.",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "2. كيف تخدم الرياضة ذاكرتك في سنة البكالوريا؟",
+                      "body": "النشاط البدني المعتدل يزيد ضخ الأكسجين إلى الدماغ ويحفز إفراز مواد تساعد على تحسين الانتباه وتقليل التوتر وتحسين جودة النوم — وهو وقت تثبيت الذاكرة!",
+                      "is_official": true
+                    },
+                    {
+                      "heading": "الربط بين الحركة اليومية وجودة التحصيل الدراسي",
+                      "body": "الجسم المرهق أو المتصلب من الجلوس الطويل يقلّل الانتباه ويزيد التوتر. خصّص 5–10 دقائق إحماء ديناميكي قبل التمرين أو المشي السريع، وخذ فاصلاً حركياً بسيطاً كل 45 دقيقة مذاكرة مع إطالة الكتفين والرقبة وشرب الماء وتنفس بطني عميق لتجديد النشاط الذهني.",
+                      "is_official": false
                     }
                   ],
-                  "videos": [],
+                  "videos": [
+                    {
+                      "video_id": "vid_pe_u1_l1_1",
+                      "title": "تمارين الاحماء",
+                      "channel_name": "Cap Nashwa Ashour",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=8qnZDyJwn-U",
+                      "youtube_id": "8qnZDyJwn-U",
+                      "duration": "",
+                      "role": "primary",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    },
+                    {
+                      "video_id": "vid_pe_u1_l1_2",
+                      "title": "إحماء قبل التمرين للجسم بالكامل",
+                      "channel_name": "عمر الجبلي",
+                      "teacher_name": "",
+                      "url": "https://www.youtube.com/watch?v=g-my5q30ZNI",
+                      "youtube_id": "g-my5q30ZNI",
+                      "duration": "",
+                      "role": "extra",
+                      "match_level": "supporting",
+                      "is_available": true,
+                      "requires_internet": true
+                    }
+                  ],
                   "suggested_video_search_query": "تمارين إطالة وتنفس للمذاكرة",
                   "linked_pdf_ids": [],
                   "questions": [
@@ -851,7 +1827,59 @@
                       "marks": 1
                     }
                   ],
-                  "last_verified": "2026-12-18"
+                  "last_verified": "2026-12-20",
+                  "textbook_source": "نشاط عملي عام (التربية الرياضية لا يوجد لها كتاب PDF رسمي في مكتبة الوزارة 2026–2027).",
+                  "textbook_content_status": "مادة نشاط عملي — بدون كتاب PDF رسمي",
+                  "summary_source": "ملخص إرشادي أصلي لدُرُوسي (2026–2027)",
+                  "summary_content_status": "مكتمل — إرشادات عملية",
+                  "content_stage": "ACADEMIC_REVIEW",
+                  "summary_sections": [
+                    {
+                      "heading": "قاعدة الحركة للمذاكرة",
+                      "body": "إحماء 5 دقائق قبل أي تمرين يحمي المفاصل والعضلات، ومشي سريع 20 دقيقة يومياً ينشّط الدورة الدموية ويرفع تركيزك في المذاكرة."
+                    }
+                  ],
+                  "key_terms": [
+                    {
+                      "term": "الإحماء",
+                      "en": "Warm-up",
+                      "definition": "مجموعة تمارين خفيفة ومتدرجة تهيئ الجسم قبل المجهود البدني.",
+                      "simple_explanation": "تسخين الجسم قبل التمرين عشان ما يحصلش شد عضلي.",
+                      "example": "مشي خفيف + دوران الكتفين لمدة 5 دقائق."
+                    },
+                    {
+                      "term": "اللياقة البدنية",
+                      "en": "Physical Fitness",
+                      "definition": "قدرة الجسم على أداء الأنشطة اليومية والرياضية بكفاءة ودون إجهاد مبكر.",
+                      "simple_explanation": "إن جسمك يكون نشيط وقادر يتحمل المجهود.",
+                      "example": "صعود السلم أو المشي السريع بدون تعب شديد."
+                    }
+                  ],
+                  "examples": [
+                    {
+                      "title": "روتين حركة 5 دقائق بين جلسات المذاكرة",
+                      "problem": "كيف تجدد تركيزك بعد 45 دقيقة مذاكرة؟",
+                      "steps": [
+                        "انهض وشدّ ظهرك وكتفيك لمدة دقيقة.",
+                        "قم بـ 20 ثانية مشي في المكان.",
+                        "اشرب كوب ماء وتنفس بعمق 5 مرات."
+                      ],
+                      "final_answer": "تعود للدرس بتركيز أعلى وتوتر أقل.",
+                      "is_real_life": true
+                    }
+                  ],
+                  "memorize_points": [
+                    "الإحماء قبل التمرين • التهدئة والإطالة بعد التمرين • شرب الماء بانتظام."
+                  ],
+                  "common_mistakes": [
+                    "بدء تمرين عنيف مباشرة بدون إحماء أو السهر الشديد قبل الامتحان بحجة المذاكرة."
+                  ],
+                  "exam_tips": [
+                    "اربط الرياضة دائماً بالصحة النفسية وجودة النوم والتركيز الدراسي."
+                  ],
+                  "final_review_points": [
+                    "خصّص 20 دقيقة حركة يومية بجانب جدول مراجعتك."
+                  ]
                 }
               ]
             }

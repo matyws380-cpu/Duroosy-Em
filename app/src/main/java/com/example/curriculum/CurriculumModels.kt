@@ -182,6 +182,101 @@ data class CurriculumTerm(
   val term: String,
   val definition: String,
   val englishTerm: String = "",
+  val simpleExplanation: String = "",
+  val example: String = "",
+  val relatedTerms: List<String> = emptyList(),
+)
+
+@Immutable
+data class CurriculumFormula(
+  val title: String = "",
+  val formula: String,
+  val meaning: String = "",
+  val symbolsAndUnits: List<String> = emptyList(),
+  val whenToUse: String = "",
+  val conditions: String = "",
+  val derivation: String = "",
+  val commonMistake: String = "",
+)
+
+@Immutable
+data class CurriculumWorkedProblem(
+  val title: String,
+  val givens: List<String> = emptyList(),
+  val required: String = "",
+  val formula: String = "",
+  val formulaReason: String = "",
+  val substitution: String = "",
+  val steps: List<String> = emptyList(),
+  val finalAnswer: String = "",
+  val unit: String = "",
+  val sanityCheck: String = "",
+  val difficulty: String = "متوسط",
+)
+
+@Immutable
+data class CurriculumExperiment(
+  val title: String,
+  val goal: String = "",
+  val tools: List<String> = emptyList(),
+  val steps: List<String> = emptyList(),
+  val observation: String = "",
+  val result: String = "",
+)
+
+@Immutable
+data class CurriculumTimelineEvent(
+  val dateText: String,
+  val event: String,
+  val people: List<String> = emptyList(),
+  val place: String = "",
+  val causes: String = "",
+  val results: String = "",
+  val beforeAndAfter: String = "",
+)
+
+@Immutable
+data class CurriculumPlace(
+  val name: String,
+  val type: String = "",
+  val significance: String = "",
+)
+
+@Immutable
+data class CurriculumPerson(
+  val name: String,
+  val period: String = "",
+  val role: String = "",
+  val achievements: String = "",
+  val impact: String = "",
+)
+
+@Immutable
+data class CurriculumComparisonTable(
+  val title: String,
+  val headers: List<String> = emptyList(),
+  val rows: List<List<String>> = emptyList(),
+)
+
+@Immutable
+data class CurriculumDiagramInfo(
+  val title: String,
+  val caption: String = "",
+  val elements: List<String> = emptyList(),
+)
+
+@Immutable
+data class LessonCompletenessReport(
+  val percent: Int,
+  val hasTextbookSource: Boolean,
+  val hasSummaryLevel: Boolean,
+  val hasDetailedExplanation: Boolean,
+  val hasKeyTerms: Boolean,
+  val hasKeyInfo: Boolean,
+  val hasExamplesOrProblems: Boolean,
+  val hasQuestions: Boolean,
+  val qualityStatusLabelAr: String,
+  val missingItemsAr: List<String>,
 )
 
 @Immutable
@@ -253,7 +348,75 @@ data class CurriculumLesson(
   val codeSnippet: String? = null,
   val codeLanguage: String? = null,
   val contentStage: LessonContentStage = LessonContentStage.ACADEMIC_REVIEW,
-)
+  val textbookSource: String = "",
+  val textbookContentStatus: String = "",
+  val summarySource: String = "",
+  val summaryContentStatus: String = "",
+  val summarySections: List<CurriculumSection> = emptyList(),
+  val formulas: List<CurriculumFormula> = emptyList(),
+  val workedProblems: List<CurriculumWorkedProblem> = emptyList(),
+  val experiments: List<CurriculumExperiment> = emptyList(),
+  val timelineEvents: List<CurriculumTimelineEvent> = emptyList(),
+  val places: List<CurriculumPlace> = emptyList(),
+  val people: List<CurriculumPerson> = emptyList(),
+  val comparisons: List<CurriculumComparisonTable> = emptyList(),
+  val diagrams: List<CurriculumDiagramInfo> = emptyList(),
+  val finalReviewPoints: List<String> = emptyList(),
+  val examTips: List<String> = emptyList(),
+) {
+  /**
+   * Computes an honest structural completeness report for the lesson.
+   * Never auto-promotes contentStage to VERIFIED; that requires explicit human/academic review.
+   */
+  fun completenessReport(subjectHasDirectPdf: Boolean): LessonCompletenessReport {
+    val hasTextbook = textbookSource.isNotBlank() || linkedPdfIds.isNotEmpty() || subjectHasDirectPdf || pageStart != null
+    val hasSummary = summarySections.isNotEmpty() || summaryPoints.isNotEmpty()
+    val hasExplanation = explanationSections.size >= 2 || (explanationSections.isNotEmpty() && explanationSections.sumOf { it.body.length } >= 250)
+    val hasTerms = keyTerms.isNotEmpty()
+    val hasKeyInfo =
+      objectives.isNotEmpty() ||
+        memorizePoints.isNotEmpty() ||
+        commonMistakes.isNotEmpty() ||
+        timelineEvents.isNotEmpty() ||
+        places.isNotEmpty() ||
+        people.isNotEmpty() ||
+        comparisons.isNotEmpty()
+    val hasExamples = examples.isNotEmpty() || workedProblems.isNotEmpty() || experiments.isNotEmpty() || formulas.isNotEmpty()
+    val hasQuiz = questions.size >= 3
+
+    val checks = listOf(hasTextbook, hasSummary, hasExplanation, hasTerms, hasKeyInfo, hasExamples, hasQuiz)
+    val pct = (checks.count { it } * 100) / checks.size
+    val missing = buildList {
+      if (!hasTextbook) add("مصدر الكتاب المدرسي الرسمي")
+      if (!hasSummary) add("الملخص الدراسي المنفصل")
+      if (!hasExplanation) add("شرح تفصيلي كافٍ")
+      if (!hasTerms) add("المصطلحات والتعريفات")
+      if (!hasKeyInfo) add("أهم النقاط/الأحداث/المقارنات")
+      if (!hasExamples) add("الأمثلة أو المسائل أو التجارب")
+      if (!hasQuiz) add("تدريبات كافية (3 أسئلة على الأقل)")
+    }
+    val statusLabel =
+      when {
+        !hasTextbook -> "SOURCE_MISSING • مصدر الكتاب ناقص"
+        contentStage == LessonContentStage.VERIFIED && missing.isEmpty() -> "VERIFIED • موثّق بالكامل"
+        missing.isNotEmpty() -> "CONTENT_INCOMPLETE • محتوى غير مكتمل"
+        contentStage == LessonContentStage.CONTENT_ADDED -> "READY_FOR_APPROVAL • جاهز للاعتماد"
+        else -> "ACADEMIC_REVIEW • قيد المراجعة العلمية"
+      }
+    return LessonCompletenessReport(
+      percent = pct,
+      hasTextbookSource = hasTextbook,
+      hasSummaryLevel = hasSummary,
+      hasDetailedExplanation = hasExplanation,
+      hasKeyTerms = hasTerms,
+      hasKeyInfo = hasKeyInfo,
+      hasExamplesOrProblems = hasExamples,
+      hasQuestions = hasQuiz,
+      qualityStatusLabelAr = statusLabel,
+      missingItemsAr = missing,
+    )
+  }
+}
 
 @Immutable
 data class CurriculumUnit(
@@ -365,6 +528,7 @@ data class StudentCurriculumProgress(
   val nightReadingMode: Boolean = false,
   val lessonScrollPositions: Map<String, Int> = emptyMap(),
   val pdfBookmarks: Map<String, CurriculumPdfBookmark> = emptyMap(),
+  val personalNotes: Map<String, String> = emptyMap(),
   val lastOpenedLessonId: String? = null,
   val lastSyncedMillis: Long = 0L,
 )

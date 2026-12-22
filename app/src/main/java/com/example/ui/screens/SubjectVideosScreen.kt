@@ -206,41 +206,6 @@ fun SubjectVideosScreen(
             }
           }
 
-          if (searchQuery.isNotBlank() || initialSearchQuery.isNotBlank()) {
-            item {
-              GlowingGlassCard(accentColor = CosmicCyan) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                  Text(
-                    "بحث عن شرح الدرس",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                  )
-                  OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    label = { Text("كلمات البحث في يوتيوب") },
-                    singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.fillMaxWidth().testTag("videos_search_input"),
-                  )
-                  Button(
-                    onClick = {
-                      val encoded = java.net.URLEncoder.encode(searchQuery.trim(), "UTF-8")
-                      openSafeExternalUrl(context, "https://www.youtube.com/results?search_query=$encoded")
-                    },
-                    enabled = searchQuery.isNotBlank(),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.fillMaxWidth().testTag("videos_search_youtube_button"),
-                  ) {
-                    Icon(Icons.Filled.Search, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("بحث في يوتيوب عن هذا الدرس")
-                  }
-                }
-              }
-            }
-          }
-
           item {
             GlowingGlassCard(accentColor = CosmicMagenta) {
               Text("قنوات مقترحة لمادة ${activeSubject?.name ?: "الدراسة"}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

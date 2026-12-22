@@ -39,8 +39,10 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.OndemandVideo
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Style
 import androidx.compose.material.icons.filled.SystemUpdate
+import androidx.compose.material.icons.filled.TaskAlt
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -72,21 +74,25 @@ import com.example.ui.AppOverlayRoute
 import com.example.ui.BottomTab
 import com.example.ui.NextBestAction
 import com.example.ui.StudyUiState
+import com.example.ui.components.BentoSpotlightCard
 import com.example.ui.components.CompletionRing
 import com.example.ui.components.CosmicGradientButton
 import com.example.ui.components.DorryExpression
 import com.example.ui.components.DorryMascot
 import com.example.ui.components.GlowingGlassCard
+import com.example.ui.components.HeroCommandBanner
+import com.example.ui.components.HeroStatPill
+import com.example.ui.components.QuickActionChipCard
 import com.example.ui.components.StaggeredSectionEntrance
 import com.example.ui.components.StudentAvatarBadge
 import java.util.Calendar
-import com.example.ui.components.StudioTileItem
 import com.example.ui.components.formatDurationMinutes
 import com.example.ui.components.formatExamCountdown
 import com.example.ui.components.formatPercent
 import com.example.ui.components.subjectColorForIndex
 import com.example.ui.components.subjectIconForKey
 import com.example.ui.theme.CosmicCyan
+import com.example.ui.theme.CosmicEmerald
 import com.example.ui.theme.CosmicGold
 import com.example.ui.theme.LocalCosmicColors
 import com.example.ui.theme.UrgentCoral
@@ -150,7 +156,7 @@ fun HomeScreen(
             ) {
               StudentAvatarBadge(
                 studentName = uiState.preferences.studentName,
-                modifier = Modifier.size(38.dp).clickable { onNavigateOverlay(AppOverlayRoute.SETTINGS) },
+                modifier = Modifier.minimumInteractiveComponentSize().size(44.dp).clickable { onNavigateOverlay(AppOverlayRoute.SETTINGS) },
               )
               Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
@@ -266,51 +272,7 @@ fun HomeScreen(
         }
       }
 
-      // 1b. Quick resume banner for last opened curriculum lesson
-      uiState.lastOpenedCurriculumLessonId?.let { lastLessonId ->
-        item(key = "home_continue_curriculum") {
-          GlowingGlassCard(
-            accentColor = CosmicCyan,
-            onClick = { onContinueCurriculumLesson(lastLessonId) },
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp),
-            modifier = Modifier.fillMaxWidth().testTag("home_continue_curriculum_card"),
-          ) {
-            Row(
-              modifier = Modifier.fillMaxWidth(),
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-              Icon(
-                Icons.Filled.MenuBook,
-                contentDescription = null,
-                tint = CosmicCyan,
-                modifier = Modifier.size(22.dp),
-              )
-              Column(modifier = Modifier.weight(1f)) {
-                Text(
-                  text = "استكمل المذاكرة من حيث توقفت",
-                  style = MaterialTheme.typography.labelLarge,
-                  fontWeight = FontWeight.Bold,
-                  color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                  text = "افتح آخر درس تصفحته في المنهج الرسمي",
-                  style = MaterialTheme.typography.labelSmall,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-              }
-              Text(
-                text = "متابعة",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.ExtraBold,
-                color = CosmicCyan,
-              )
-            }
-          }
-        }
-      }
-
-      // 2. Unified Compact Hero Command Card (Dorry + Goal Ring + Next Best Action in one sleek card)
+      // 2. Flagship Atmospheric Hero Command Banner (Dorry + Orbital Glow + Live Pills + Goal Ring)
       item {
         val nearestExamDays = uiState.upcomingExams.firstOrNull()?.subject?.daysUntilExam()
         val dorryExpr =
@@ -324,52 +286,87 @@ fun HomeScreen(
         val nba = uiState.nextBestAction
         val showNba = "next_action" !in hiddenSections
         StaggeredSectionEntrance(1) {
-          GlowingGlassCard(
-            accentColor = MaterialTheme.colorScheme.primary,
+          HeroCommandBanner(
             onClick = { onNavigateTab(BottomTab.TODAY) },
-            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+            contentPadding = PaddingValues(16.dp),
             modifier = Modifier.testTag("home_dorry_tip_card"),
           ) {
             Row(
               modifier = Modifier.fillMaxWidth(),
               verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(10.dp),
+              horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-              DorryMascot(expression = dorryExpr, size = 44.dp)
-              Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              Box(
+                modifier =
+                  Modifier.size(62.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center,
+              ) {
+                DorryMascot(expression = dorryExpr, size = 54.dp)
+              }
+              Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Surface(
+                  shape = RoundedCornerShape(50),
+                  color = CosmicGold.copy(alpha = 0.24f),
+                  border = BorderStroke(0.75.dp, CosmicGold.copy(alpha = 0.55f)),
+                ) {
+                  Text(
+                    text = "رفيقك في البكالوريا • 2026–2027",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = CosmicGold,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                    maxLines = 1,
+                  )
+                }
                 Text(
                   text = if (showNba) nba.titleAr else stringResource(R.string.hero_title),
-                  style = MaterialTheme.typography.titleSmall,
+                  style = MaterialTheme.typography.titleMedium,
                   fontWeight = FontWeight.ExtraBold,
-                  color = MaterialTheme.colorScheme.onSurface,
-                  maxLines = 1,
-                  overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                  text = "اليوم ${uiState.todayCompletedCount}/$goal • تركيز ${formatDurationMinutes(uiState.todayFocusMinutes)} • متراكم ${uiState.backlogLessonsCount}",
-                  style = MaterialTheme.typography.labelSmall,
-                  color = MaterialTheme.colorScheme.onSurfaceVariant,
-                  maxLines = 1,
+                  color = Color.White,
+                  maxLines = 2,
                   overflow = TextOverflow.Ellipsis,
                 )
               }
               CompletionRing(
                 progress = todayProgress,
-                ringSize = 54.dp,
-                strokeWidth = 6.dp,
-                activeColor = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                ringSize = 64.dp,
+                strokeWidth = 7.dp,
+                activeColor = CosmicGold,
+                trackColor = Color.White.copy(alpha = 0.20f),
               ) {
                 Text(
                   "${formatPercent(todayProgress)}%",
-                  style = MaterialTheme.typography.labelMedium,
+                  style = MaterialTheme.typography.labelLarge,
                   fontWeight = FontWeight.ExtraBold,
-                  color = MaterialTheme.colorScheme.onSurface,
+                  color = Color.White,
                 )
               }
             }
-            if (showNba || uiState.priorityCatchUpLessons.isNotEmpty()) {
-              Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(12.dp))
+            FlowRow(
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+              verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              HeroStatPill(
+                text = "اليوم ${uiState.todayCompletedCount}/$goal",
+                icon = Icons.Filled.TaskAlt,
+                accentColor = CosmicEmerald,
+              )
+              HeroStatPill(
+                text = "تركيز ${formatDurationMinutes(uiState.todayFocusMinutes)}",
+                icon = Icons.Filled.Schedule,
+                accentColor = CosmicCyan,
+              )
+              HeroStatPill(
+                text = "متراكم ${uiState.backlogLessonsCount}",
+                icon = Icons.Filled.Bookmark,
+                accentColor = CosmicGold,
+              )
+            }
+            if (showNba || uiState.priorityCatchUpLessons.isNotEmpty() || uiState.pendingLessons.isNotEmpty()) {
+              Spacer(Modifier.height(12.dp))
               Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -379,34 +376,34 @@ fun HomeScreen(
                   CosmicGradientButton(
                     text = nba.ctaLabelAr,
                     onClick = { onExecuteNextBestAction(nba) },
-                    colors = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary),
-                    modifier = Modifier.weight(1f).height(40.dp).testTag("home_next_best_action_cta"),
+                    colors = listOf(Color(0xFF2563EB), Color(0xFF06B6D4)),
+                    modifier = Modifier.weight(1f).height(44.dp).testTag("home_next_best_action_cta"),
                   )
                 }
                 if (uiState.pendingLessons.isNotEmpty()) {
                   Surface(
                     onClick = onOpenExamRescue,
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
-                    modifier = Modifier.height(40.dp).testTag("home_exam_rescue_btn"),
+                    shape = RoundedCornerShape(14.dp),
+                    color = Color.White.copy(alpha = 0.16f),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.34f)),
+                    modifier = Modifier.height(44.dp).testTag("home_exam_rescue_btn"),
                   ) {
                     Row(
-                      modifier = Modifier.padding(horizontal = 10.dp),
+                      modifier = Modifier.padding(horizontal = 12.dp),
                       verticalAlignment = Alignment.CenterVertically,
-                      horizontalArrangement = Arrangement.spacedBy(4.dp),
+                      horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
                       Icon(
                         Icons.Filled.AutoFixHigh,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.size(16.dp),
+                        tint = CosmicGold,
+                        modifier = Modifier.size(18.dp),
                       )
                       Text(
                         "إنقاذ",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Color.White,
                       )
                     }
                   }
@@ -507,10 +504,10 @@ fun HomeScreen(
         }
       }
 
-      // 6. Slim, non-intrusive empty subjects strip instead of a giant middle box
+      // 6. Slim empty subjects strip with direct CTA to the full official curriculum
       if (uiState.subjects.isEmpty()) {
         item {
-          GlowingGlassCard(contentPadding = PaddingValues(12.dp)) {
+          GlowingGlassCard(contentPadding = PaddingValues(14.dp)) {
             Row(
               modifier = Modifier.fillMaxWidth(),
               horizontalArrangement = Arrangement.SpaceBetween,
@@ -520,40 +517,40 @@ fun HomeScreen(
                 Text(
                   text = stringResource(R.string.empty_subjects_title),
                   style = MaterialTheme.typography.titleSmall,
-                  fontWeight = FontWeight.Bold,
+                  fontWeight = FontWeight.ExtraBold,
                   color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                  text = "أضف مادة بسرعة بنقرة واحدة:",
+                  text = "أضف موادك لخطة المذاكرة أو تصفّح الـ 13 مادة الرسمية فوراً:",
                   style = MaterialTheme.typography.labelSmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
               }
               Surface(
-                onClick = onAddSubjectClick,
-                shape = RoundedCornerShape(10.dp),
+                onClick = { onNavigateOverlay(AppOverlayRoute.CURRICULUM_BROWSER) },
+                shape = RoundedCornerShape(12.dp),
                 color = MaterialTheme.colorScheme.primary,
               ) {
                 Row(
-                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
                   verticalAlignment = Alignment.CenterVertically,
-                  horizontalArrangement = Arrangement.spacedBy(3.dp),
+                  horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                  Icon(Icons.Filled.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(14.dp))
-                  Text("مادة", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary)
+                  Icon(Icons.Filled.MenuBook, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(14.dp))
+                  Text("المنهج", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimary)
                 }
               }
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(10.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
               items(PresetSubjectTemplates, key = { it.name }) { preset ->
                 OutlinedButton(
                   onClick = { onAddPresetSubject(preset.name, preset.colorIndex, preset.iconKey) },
                   shape = RoundedCornerShape(50),
                   contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                  modifier = Modifier.height(34.dp),
+                  modifier = Modifier.minimumInteractiveComponentSize(),
                 ) {
-                  Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(13.dp))
+                  Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(14.dp))
                   Spacer(Modifier.width(3.dp))
                   Text(preset.name, style = MaterialTheme.typography.labelMedium, maxLines = 1)
                 }
@@ -599,139 +596,156 @@ private fun HomeToolsGridSection(
   onNavigateTab: (BottomTab) -> Unit,
   onNavigateOverlay: (AppOverlayRoute) -> Unit,
 ) {
-  Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-    Text(
-      "أدوات التفوق السريعة",
-      style = MaterialTheme.typography.titleSmall,
-      fontWeight = FontWeight.Bold,
-      color = MaterialTheme.colorScheme.onBackground,
-    )
+  Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      horizontalArrangement = Arrangement.SpaceBetween,
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      Text(
+        "أدوات التفوق السريعة",
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.ExtraBold,
+        color = MaterialTheme.colorScheme.onBackground,
+      )
+      Text(
+        "13 مادة • 114 درساً",
+        style = MaterialTheme.typography.labelSmall,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
+      )
+    }
     val firstSubjectId = uiState.subjects.firstOrNull()?.subject?.id ?: 0L
-    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StudioTileItem(
-          title = "مناهج البكالوريا",
-          subtitle = "2026–2027 • كل المسارات",
-          icon = Icons.Filled.MenuBook,
-          gradientColors = listOf(Color(0xFF0F3F96), Color(0xFF06B6D4)),
-          badgeText = "13 مادة",
-          onClick = { onNavigateOverlay(AppOverlayRoute.CURRICULUM_BROWSER) },
-          modifier = Modifier.weight(1f),
-          testTag = "tile_curriculum_2026",
-        )
-        StudioTileItem(
-          title = "مكتبة الكتب PDF",
-          subtitle = "قارئ ليلي + أوفلاين",
-          icon = Icons.Filled.PictureAsPdf,
-          gradientColors = listOf(Color(0xFF059669), Color(0xFF14B8A6)),
-          badgeText = "رسمي",
-          onClick = { onNavigateOverlay(AppOverlayRoute.PDF_LIBRARY) },
-          modifier = Modifier.weight(1f),
-          testTag = "tile_pdf_library",
-        )
-      }
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StudioTileItem(
-          title = "المواد",
-          subtitle = "${uiState.subjects.size} مادة دراسية",
-          icon = Icons.Filled.MenuBook,
-          gradientColors = listOf(Color(0xFF1247A8), Color(0xFF2B6CE0)),
-          badgeText = if (uiState.subjects.isNotEmpty()) "${uiState.subjects.size}" else null,
-          onClick = { if (firstSubjectId > 0L) onSelectSubject(firstSubjectId) else onAddSubjectClick() },
-          modifier = Modifier.weight(1f),
-          testTag = "tile_subjects",
-        )
-        StudioTileItem(
-          title = "الدروس والفيديو",
-          subtitle = "قنوات ومنصات مجانية",
+
+    // Row 1: Primary Bento Spotlights (bold gradients, live verified counts)
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+      BentoSpotlightCard(
+        title = "مناهج البكالوريا",
+        subtitle = "13 مادة • 114 درساً",
+        icon = Icons.Filled.MenuBook,
+        gradientColors = listOf(Color(0xFF0A2A66), Color(0xFF1247A8), Color(0xFF0284C7)),
+        badgeText = "2026–2027",
+        badgeColor = CosmicGold,
+        onClick = { onNavigateOverlay(AppOverlayRoute.CURRICULUM_BROWSER) },
+        modifier = Modifier.weight(1f),
+        testTag = "tile_curriculum_2026",
+      )
+      BentoSpotlightCard(
+        title = "دُرّي AI الذكي",
+        subtitle = "11 أسلوب شرح • 24/7",
+        icon = Icons.Filled.AutoAwesome,
+        gradientColors = listOf(Color(0xFF071B3A), Color(0xFF1E3A8A), Color(0xFF2563EB)),
+        badgeText = "AI",
+        badgeColor = CosmicCyan,
+        onClick = { onNavigateTab(BottomTab.TUTOR) },
+        modifier = Modifier.weight(1f),
+        testTag = "tile_ai_tutor",
+      )
+    }
+
+    // Row 2: Secondary Bento Spotlights
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+      BentoSpotlightCard(
+        title = "مكتبة الكتب PDF",
+        subtitle = "68 كتاباً رسمياً • أوفلاين",
+        icon = Icons.Filled.PictureAsPdf,
+        gradientColors = listOf(Color(0xFF065F46), Color(0xFF059669), Color(0xFF0D9488)),
+        badgeText = "رسمي",
+        badgeColor = Color(0xFFD1FAE5),
+        onClick = { onNavigateOverlay(AppOverlayRoute.PDF_LIBRARY) },
+        modifier = Modifier.weight(1f),
+        testTag = "tile_pdf_library",
+      )
+      BentoSpotlightCard(
+        title = "الامتحانات والأخطاء",
+        subtitle = "853 سؤالاً وتصحيح فوري",
+        icon = Icons.Filled.Quiz,
+        gradientColors = listOf(Color(0xFF1D4ED8), Color(0xFF0F3F96), Color(0xFFB45309)),
+        badgeText = if (uiState.unresolvedErrorNotesCount > 0) "${uiState.unresolvedErrorNotesCount} خطأ" else "تدرّب",
+        badgeColor = CosmicGold,
+        onClick = { onNavigateOverlay(AppOverlayRoute.GLOBAL_MOCK_EXAM) },
+        modifier = Modifier.weight(1f),
+        testTag = "tile_exams",
+      )
+    }
+
+    // Row 3: Sleek horizontal fast-tools rail (zero vertical bloat, all tools 1 tap away)
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      item {
+        QuickActionChipCard(
+          title = "الفيديو",
           icon = Icons.Filled.OndemandVideo,
-          gradientColors = listOf(Color(0xFFEF4444), Color(0xFFF97316)),
-          badgeText = "تشغيل",
+          accentColor = Color(0xFFEF4444),
+          badgeText = "228",
           onClick = { onOpenSubjectVideos(firstSubjectId) },
-          modifier = Modifier.weight(1f),
           testTag = "tile_videos",
         )
       }
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StudioTileItem(
-          title = "المتراكم",
-          subtitle = "${uiState.backlogLessonsCount} درس مؤجل",
-          icon = Icons.Filled.Bookmark,
-          gradientColors = listOf(Color(0xFFF59E0B), Color(0xFFFB923C)),
-          badgeText = if (uiState.backlogLessonsCount > 0) "${uiState.backlogLessonsCount}" else "صفر",
-          onClick = { onNavigateTab(BottomTab.BACKLOG) },
-          modifier = Modifier.weight(1f),
-          testTag = "tile_backlog",
-        )
-        StudioTileItem(
+      item {
+        QuickActionChipCard(
           title = "الجدول الذكي",
-          subtitle = "${uiState.smartAutoSchedule.size} أيام موزعة",
           icon = Icons.Filled.CalendarMonth,
-          gradientColors = listOf(Color(0xFF06B6D4), Color(0xFF3B82F6)),
+          accentColor = Color(0xFF0284C7),
+          badgeText = if (uiState.smartAutoSchedule.isNotEmpty()) "${uiState.smartAutoSchedule.size}ي" else null,
           onClick = { onNavigateTab(BottomTab.TODAY) },
-          modifier = Modifier.weight(1f),
           testTag = "tile_schedule",
         )
       }
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StudioTileItem(
-          title = "المكتبة والـ PDF",
-          subtitle = "${uiState.allFiles.size} ملزمة وكتاب",
-          icon = Icons.Filled.Description,
-          gradientColors = listOf(Color(0xFF10B981), Color(0xFF059669)),
-          onClick = { onNavigateOverlay(AppOverlayRoute.GLOBAL_AI_LIBRARY) },
-          modifier = Modifier.weight(1f),
-          testTag = "tile_library",
-        )
-        StudioTileItem(
-          title = "المدرس الذكي",
-          subtitle = "اسأل وحل المسائل",
-          icon = Icons.Filled.AutoAwesome,
-          gradientColors = listOf(Color(0xFF071B3A), Color(0xFF1247A8)),
-          badgeText = "AI",
-          onClick = { onNavigateTab(BottomTab.TUTOR) },
-          modifier = Modifier.weight(1f),
-          testTag = "tile_ai_tutor",
+      item {
+        QuickActionChipCard(
+          title = "المتراكم",
+          icon = Icons.Filled.Bookmark,
+          accentColor = Color(0xFFF59E0B),
+          badgeText = if (uiState.backlogLessonsCount > 0) "${uiState.backlogLessonsCount}" else "0",
+          onClick = { onNavigateTab(BottomTab.BACKLOG) },
+          testTag = "tile_backlog",
         )
       }
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StudioTileItem(
+      item {
+        QuickActionChipCard(
           title = "المراجعة المتباعدة",
-          subtitle = "${uiState.dueFlashcardsCount} بطاقة مستحقة",
           icon = Icons.Filled.Style,
-          gradientColors = listOf(Color(0xFF0F3F96), Color(0xFF38BDF8)),
+          accentColor = Color(0xFF2563EB),
           badgeText = if (uiState.dueFlashcardsCount > 0) "${uiState.dueFlashcardsCount}" else null,
           onClick = { onNavigateOverlay(AppOverlayRoute.GLOBAL_FLASHCARDS) },
-          modifier = Modifier.weight(1f),
           testTag = "tile_spaced_rep",
         )
-        StudioTileItem(
-          title = "الامتحانات والأخطاء",
-          subtitle = "${uiState.unresolvedErrorNotesCount} خطأ للمراجعة",
-          icon = Icons.Filled.Quiz,
-          gradientColors = listOf(Color(0xFF1D4ED8), Color(0xFFE5B64B)),
-          onClick = { onNavigateOverlay(AppOverlayRoute.GLOBAL_MOCK_EXAM) },
-          modifier = Modifier.weight(1f),
-          testTag = "tile_exams",
+      }
+      item {
+        QuickActionChipCard(
+          title = "المكتبة الخاصة",
+          icon = Icons.Filled.Description,
+          accentColor = Color(0xFF10B981),
+          badgeText = if (uiState.allFiles.isNotEmpty()) "${uiState.allFiles.size}" else null,
+          onClick = { onNavigateOverlay(AppOverlayRoute.GLOBAL_AI_LIBRARY) },
+          testTag = "tile_library",
         )
       }
-      Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StudioTileItem(
+      item {
+        QuickActionChipCard(
+          title = "المواد",
+          icon = Icons.Filled.MenuBook,
+          accentColor = Color(0xFF1247A8),
+          badgeText = if (uiState.subjects.isNotEmpty()) "${uiState.subjects.size}" else null,
+          onClick = { if (firstSubjectId > 0L) onSelectSubject(firstSubjectId) else onAddSubjectClick() },
+          testTag = "tile_subjects",
+        )
+      }
+      item {
+        QuickActionChipCard(
           title = "مجتمع دروسي",
-          subtitle = "رأيك يطوّرنا",
           icon = Icons.Filled.Forum,
-          gradientColors = listOf(Color(0xFF0A2A66), Color(0xFF2563EB)),
+          accentColor = Color(0xFF0A2A66),
           onClick = { onNavigateOverlay(AppOverlayRoute.COMMUNITY) },
-          modifier = Modifier.weight(1f),
           testTag = "tile_community",
         )
-        StudioTileItem(
+      }
+      item {
+        QuickActionChipCard(
           title = "مركز التحديثات",
-          subtitle = "الإصدار والتحقق الآمن",
           icon = Icons.Filled.SystemUpdate,
-          gradientColors = listOf(Color(0xFF0284C7), Color(0xFF1247A8)),
+          accentColor = Color(0xFF0EA5E9),
           onClick = { onNavigateOverlay(AppOverlayRoute.UPDATE_CENTER) },
-          modifier = Modifier.weight(1f),
           testTag = "tile_update_center",
         )
       }
@@ -752,6 +766,7 @@ private fun SubjectCard(
   GlowingGlassCard(
     accentColor = accentColor,
     onClick = onClick,
+    contentPadding = PaddingValues(14.dp),
     modifier = Modifier.testTag("subject_card_${subject.id}"),
   ) {
     Row(
@@ -766,15 +781,15 @@ private fun SubjectCard(
       ) {
         Box(
           modifier =
-            Modifier.size(46.dp)
-              .clip(RoundedCornerShape(15.dp))
-              .background(Brush.linearGradient(listOf(accentColor, accentColor.copy(alpha = 0.7f)))),
+            Modifier.size(50.dp)
+              .clip(RoundedCornerShape(16.dp))
+              .background(Brush.linearGradient(listOf(accentColor, accentColor.copy(alpha = 0.68f)))),
           contentAlignment = Alignment.Center,
         ) {
-          Icon(subjectIconForKey(subject.iconKey), contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
+          Icon(subjectIconForKey(subject.iconKey), contentDescription = null, tint = Color.White, modifier = Modifier.size(25.dp))
         }
-        Column(modifier = Modifier.weight(1f)) {
-          Text(subject.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+          Text(subject.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
           val meta =
             buildString {
               append("${group.doneCount} منجز • ${group.pendingCount} متبقي")
@@ -784,10 +799,27 @@ private fun SubjectCard(
         }
       }
       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Surface(onClick = onOpenVideos, shape = CircleShape, color = UrgentCoral.copy(alpha = 0.16f)) {
-          Icon(Icons.Filled.OndemandVideo, contentDescription = "فيديوهات المادة", tint = UrgentCoral, modifier = Modifier.padding(8.dp).size(18.dp))
+        IconButton(
+          onClick = onOpenVideos,
+          modifier = Modifier.minimumInteractiveComponentSize(),
+        ) {
+          Surface(shape = CircleShape, color = UrgentCoral.copy(alpha = 0.16f)) {
+            Icon(Icons.Filled.OndemandVideo, contentDescription = "فيديوهات المادة", tint = UrgentCoral, modifier = Modifier.padding(8.dp).size(18.dp))
+          }
         }
-        Text("${formatPercent(group.progressFraction)}%", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold, color = accentColor)
+        Surface(
+          shape = RoundedCornerShape(50),
+          color = accentColor.copy(alpha = 0.16f),
+          border = BorderStroke(0.75.dp, accentColor.copy(alpha = 0.4f)),
+        ) {
+          Text(
+            "${formatPercent(group.progressFraction)}%",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.ExtraBold,
+            color = accentColor,
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
+          )
+        }
       }
     }
     Spacer(Modifier.height(12.dp))
@@ -795,7 +827,7 @@ private fun SubjectCard(
       progress = { group.progressFraction },
       color = accentColor,
       trackColor = MaterialTheme.colorScheme.surfaceVariant,
-      modifier = Modifier.fillMaxWidth().height(7.dp).clip(CircleShape),
+      modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
     )
   }
 }

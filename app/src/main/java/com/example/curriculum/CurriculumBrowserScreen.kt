@@ -11,6 +11,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -78,12 +80,15 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ui.components.CosmicBackground
 import com.example.ui.components.GlowingGlassCard
+import com.example.ui.components.HeroCommandBanner
+import com.example.ui.components.HeroStatPill
 import com.example.ui.theme.CosmicCyan
+import com.example.ui.theme.CosmicEmerald
 import com.example.ui.theme.CosmicGold
 import com.example.ui.theme.UrgentCoral
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun CurriculumBrowserScreen(
   onOpenLesson: (lessonId: String) -> Unit,
@@ -257,6 +262,62 @@ fun CurriculumBrowserScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
       ) {
+        // Flagship Live Curriculum Stats Banner
+        if (loadedCatalog != null) {
+          item {
+            val totalLessons = remember(loadedCatalog) { loadedCatalog.allLessons.size }
+            val totalQs = remember(loadedCatalog) { loadedCatalog.allLessons.sumOf { it.questions.size } }
+            val totalVids = remember(loadedCatalog) { loadedCatalog.allLessons.sumOf { it.videos.size } }
+            val totalDirectPdfs = remember(loadedCatalog) { loadedCatalog.allPdfAssets.count { it.isDirectPdf } }
+            HeroCommandBanner(
+              contentPadding = PaddingValues(16.dp),
+              modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth(),
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                  Text(
+                    text = "مكتبة البكالوريا المصرية الشاملة",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color.White,
+                  )
+                  Text(
+                    text = "الصف الثاني الثانوي • جميع المسارات الرسمية 2026–2027",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White.copy(alpha = 0.85f),
+                  )
+                }
+                Surface(
+                  shape = RoundedCornerShape(50),
+                  color = CosmicGold.copy(alpha = 0.92f),
+                ) {
+                  Text(
+                    text = "${loadedCatalog.subjects.size} مادة",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color(0xFF0A1D3B),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                  )
+                }
+              }
+              Spacer(Modifier.height(10.dp))
+              FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+              ) {
+                HeroStatPill("$totalLessons درساً", Icons.Filled.MenuBook, CosmicGold)
+                HeroStatPill("$totalQs سؤالاً", Icons.Filled.Quiz, CosmicCyan)
+                HeroStatPill("$totalVids فيديو", Icons.Filled.PlayCircle, CosmicEmerald)
+                HeroStatPill("$totalDirectPdfs كتاب PDF", Icons.Filled.PictureAsPdf, CosmicGold)
+              }
+            }
+          }
+        }
+
         // Track & specialization selector
         item {
           GlowingGlassCard(
@@ -480,41 +541,69 @@ fun CurriculumBrowserScreen(
 
               Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
               ) {
                 val subjQs = remember(subject) { CurriculumRepository.questionsForSubject(subject) }
                 if (subjQs.isNotEmpty()) {
-                  TextButton(
+                  Surface(
                     onClick = { activeAggregateQuiz = "اختبار شامل: ${subject.titleAr}" to subjQs },
+                    shape = RoundedCornerShape(50),
+                    color = CosmicGold.copy(alpha = 0.16f),
+                    border = BorderStroke(1.dp, CosmicGold.copy(alpha = 0.55f)),
                     modifier = Modifier.minimumInteractiveComponentSize().testTag("curriculum_subject_exam_${subject.subjectId}"),
                   ) {
-                    Icon(Icons.Filled.Quiz, contentDescription = null, modifier = Modifier.size(16.dp), tint = CosmicGold)
-                    Spacer(Modifier.width(4.dp))
-                    Text("اختبار المادة (${subjQs.size})", fontWeight = FontWeight.Bold, color = CosmicGold)
+                    Row(
+                      modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    ) {
+                      Icon(Icons.Filled.Quiz, contentDescription = null, modifier = Modifier.size(16.dp), tint = CosmicGold)
+                      Text("اختبار (${subjQs.size})", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.ExtraBold, color = CosmicGold)
+                    }
                   }
                 }
-                TextButton(
+                Surface(
                   onClick = { onOpenPdfLibrary(subject.subjectId) },
+                  shape = RoundedCornerShape(50),
+                  color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                  border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)),
                   modifier = Modifier.minimumInteractiveComponentSize(),
                 ) {
-                  Icon(Icons.Filled.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-                  Spacer(Modifier.width(4.dp))
-                  Text("ملفات PDF (${subject.pdfAssets.size})")
+                  Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                  ) {
+                    Icon(Icons.Filled.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp), tint = accent)
+                    Text("PDF (${subject.pdfAssets.size})", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                  }
                 }
-                TextButton(
+                Surface(
                   onClick = { expandedSubjectId = if (isExpanded) null else subject.subjectId },
+                  shape = RoundedCornerShape(50),
+                  color = accent.copy(alpha = if (isExpanded) 0.24f else 0.14f),
+                  border = BorderStroke(1.dp, accent.copy(alpha = 0.45f)),
                   modifier = Modifier.minimumInteractiveComponentSize(),
                 ) {
-                  Text(
-                    text = if (isExpanded) "إخفاء الدروس" else "عرض الدروس (${allLessons.size})",
-                    fontWeight = FontWeight.Bold,
-                  )
-                  Spacer(Modifier.width(4.dp))
-                  Icon(
-                    imageVector = if (isExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                    contentDescription = if (isExpanded) "طي الدروس" else "عرض الدروس",
-                  )
+                  Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                  ) {
+                    Text(
+                      text = if (isExpanded) "إخفاء الدروس" else "الدروس (${allLessons.size})",
+                      style = MaterialTheme.typography.labelMedium,
+                      fontWeight = FontWeight.ExtraBold,
+                      color = accent,
+                    )
+                    Icon(
+                      imageVector = if (isExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                      contentDescription = if (isExpanded) "طي الدروس" else "عرض الدروس",
+                      tint = accent,
+                      modifier = Modifier.size(18.dp),
+                    )
+                  }
                 }
               }
 

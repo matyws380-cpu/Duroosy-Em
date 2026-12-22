@@ -78,6 +78,8 @@ private data class NavAndFilterState(
   val readingFile: SubjectFileEntity? = null,
   val activeCurriculumPdfAssetId: String? = null,
   val returnToPdfLibraryAfterReader: Boolean = false,
+  val pdfReaderReturnRoute: AppOverlayRoute? = null,
+  val pdfReaderInitialPage1Based: Int? = null,
   val pdfLibraryReturnRoute: AppOverlayRoute = AppOverlayRoute.NONE,
   val lessonReturnRoute: AppOverlayRoute = AppOverlayRoute.CURRICULUM_BROWSER,
   val activeCurriculumLessonId: String? = null,
@@ -359,6 +361,13 @@ class StudyViewModel(
       }
     }
 
+  val pdfReaderInitialPage1Based: StateFlow<Int?> =
+    MutableStateFlow<Int?>(null).also { stateFlow ->
+      viewModelScope.launch {
+        navAndFilter.collect { stateFlow.value = it.pdfReaderInitialPage1Based }
+      }
+    }
+
   fun openPdfReader(file: SubjectFileEntity) {
     aiCoordinator.resetPageAi()
     navAndFilter.update {
@@ -367,18 +376,27 @@ class StudyViewModel(
         readingFile = file,
         activeCurriculumPdfAssetId = null,
         returnToPdfLibraryAfterReader = false,
+        pdfReaderReturnRoute = null,
+        pdfReaderInitialPage1Based = null,
       )
     }
   }
 
-  fun openOfficialCurriculumPdf(assetId: String, file: SubjectFileEntity) {
+  fun openOfficialCurriculumPdf(
+    assetId: String,
+    file: SubjectFileEntity,
+    returnRoute: AppOverlayRoute = AppOverlayRoute.PDF_LIBRARY,
+    initialPage1Based: Int? = null,
+  ) {
     aiCoordinator.resetPageAi()
     navAndFilter.update {
       it.copy(
         overlayRoute = AppOverlayRoute.PDF_READER,
         readingFile = file,
         activeCurriculumPdfAssetId = assetId,
-        returnToPdfLibraryAfterReader = true,
+        returnToPdfLibraryAfterReader = returnRoute == AppOverlayRoute.PDF_LIBRARY,
+        pdfReaderReturnRoute = returnRoute,
+        pdfReaderInitialPage1Based = initialPage1Based?.takeIf { p -> p >= 1 },
       )
     }
   }
@@ -386,10 +404,12 @@ class StudyViewModel(
   fun closePdfReader() {
     aiCoordinator.resetPageAi()
     navAndFilter.update {
+      val explicitReturn = it.pdfReaderReturnRoute
       val backToLibrary = it.returnToPdfLibraryAfterReader
       it.copy(
         overlayRoute =
           when {
+            explicitReturn != null && explicitReturn != AppOverlayRoute.NONE -> explicitReturn
             backToLibrary -> AppOverlayRoute.PDF_LIBRARY
             it.assistantSubjectId != null -> AppOverlayRoute.NONE
             else -> AppOverlayRoute.GLOBAL_AI_LIBRARY
@@ -397,6 +417,8 @@ class StudyViewModel(
         readingFile = null,
         activeCurriculumPdfAssetId = null,
         returnToPdfLibraryAfterReader = false,
+        pdfReaderReturnRoute = null,
+        pdfReaderInitialPage1Based = null,
       )
     }
   }
@@ -468,10 +490,11 @@ class StudyViewModel(
   fun askDorryAboutLesson(context: Context, subjectTitle: String, lessonTitle: String, summaryHint: String) {
     val prompt =
       buildString {
-        append("اشرح لي درس «").append(lessonTitle).append("» من مادة ").append(subjectTitle)
-        append(" بأسلوب بسيط ومنظم مع مثال محلول وسؤالين للتدريب.")
+        append("أنت مساعد تعليمي موثوق داخل دُرُوسي. اشرح لي درس «").append(lessonTitle).append("» من مادة ").append(subjectTitle)
+        append(" بأسلوب بسيط وواضح باللهجة المصرية المبسطة مع مثال محلول خطوة بخطوة وسؤالين للتدريب.")
+        append("\nتعليمات مهمة: اعتمد على المعلومات الموثّقة المرفقة أدناه، وإذا لم تجد معلومة في المصدر فاذكر ذلك بوضوح ولا تخترع أرقام صفحات أو نصوصاً رسمية.")
         if (summaryHint.isNotBlank()) {
-          append("\nملخص سريع للدرس: ").append(summaryHint.take(400))
+          append("\nالمحتوى الموثّق للدرس:\n").append(summaryHint.take(900))
         }
       }
     selectTab(BottomTab.TUTOR)

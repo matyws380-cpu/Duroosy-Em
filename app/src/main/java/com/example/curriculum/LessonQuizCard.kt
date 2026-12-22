@@ -172,16 +172,46 @@ internal fun LessonQuizCard(
         )
       }
 
-      if (lesson.questions.any { it.questionId in weakQuestionIds }) {
+      if (quizOnlyWrongMode || lesson.questions.any { it.questionId in weakQuestionIds }) {
         TextButton(
           onClick = onToggleOnlyWrongMode,
           modifier = Modifier.minimumInteractiveComponentSize(),
         ) {
           Text(
-            if (quizOnlyWrongMode) "عرض جميع أسئلة الدرس" else "إعادة التدريب على الأخطاء فقط",
+            if (quizOnlyWrongMode) "عرض جميع أسئلة الدرس (${lesson.questions.size})" else "إعادة التدريب على الأخطاء فقط (${lesson.questions.count { it.questionId in weakQuestionIds }})",
             color = UrgentCoral,
             fontWeight = FontWeight.Bold,
           )
+        }
+      }
+
+      Text(
+        "المعروض الآن: ${displayedQuestions.size} من ${lesson.questions.size} سؤالاً",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+
+      if (quizOnlyWrongMode && displayedQuestions.isEmpty()) {
+        Surface(
+          shape = RoundedCornerShape(12.dp),
+          color = Color(0xFF10B981).copy(alpha = 0.14f),
+          modifier = Modifier.fillMaxWidth(),
+        ) {
+          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+              "رائع! لا توجد أخطاء متبقية مسجّلة في هذا الدرس 🎉",
+              style = MaterialTheme.typography.titleSmall,
+              fontWeight = FontWeight.Bold,
+              color = Color(0xFF10B981),
+            )
+            OutlinedButton(
+              onClick = onToggleOnlyWrongMode,
+              shape = RoundedCornerShape(10.dp),
+              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
+            ) {
+              Text("العودة إلى جميع أسئلة الدرس", fontWeight = FontWeight.Bold)
+            }
+          }
         }
       }
 

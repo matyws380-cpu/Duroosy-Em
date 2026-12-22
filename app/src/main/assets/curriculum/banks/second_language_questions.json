@@ -1,0 +1,118 @@
+{
+  "subject_id": "second_language",
+  "version": 1,
+  "lessons": {
+    "lang2_u1_l1": [
+      {
+        "question_id": "lang2_b_u1l1_1",
+        "type": "mcq",
+        "prompt": "في اللغة الفرنسية، ما العبارة المناسبة للتحية في الصباح؟",
+        "options": ["Bonsoir", "Bonjour", "Bonne nuit", "Au revoir"],
+        "correct_index": 1,
+        "model_answer": "Bonjour",
+        "explanation": "Bonjour تُستخدم للتحية في الصباح والنهار، بينما Bonsoir للمساء وAu revoir للوداع.",
+        "difficulty": "سهل",
+        "skill": "التحيات بالفرنسية",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج اللغة الأجنبية الثانية — الصف الثاني الثانوي (بكالوريا)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "lang2_b_u1l1_2",
+        "type": "mcq",
+        "prompt": "كيف تقدم اسمك باللغة الفرنسية؟",
+        "options": ["Je m'appelle Karim.", "J'habite Karim.", "J'ai Karim.", "Je vais Karim."],
+        "correct_index": 0,
+        "model_answer": "Je m'appelle Karim.",
+        "explanation": "يُستخدم الفعل s'appeler لتقديم الاسم: Je m'appelle + الاسم.",
+        "difficulty": "سهل",
+        "skill": "تقديم النفس بالفرنسية",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج اللغة الأجنبية الثانية — الصف الثاني الثانوي (بكالوريا)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "lang2_b_u1l1_3",
+        "type": "mcq",
+        "prompt": "لذكر العمر بالفرنسية نستخدم الفعل:",
+        "options": ["être", "avoir", "aller", "faire"],
+        "correct_index": 1,
+        "model_answer": "avoir",
+        "explanation": "في الفرنسية نقول J'ai 17 ans (أملك 17 عاماً) باستخدام فعل avoir.",
+        "difficulty": "متوسط",
+        "skill": "بناء الجمل اليومية بالفرنسية",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج اللغة الأجنبية الثانية — الصف الثاني الثانوي (بكالوريا)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "lang2_b_u1l1_4",
+        "type": "mcq",
+        "prompt": "أي عبارة تُستخدم للسؤال عن الحال بطريقة مهذّبة رسمية؟",
+        "options": ["Comment allez-vous ?", "Tu vas bien ?", "Salut !", "Ça va ?"],
+        "correct_index": 0,
+        "model_answer": "Comment allez-vous ?",
+        "explanation": "استخدام الضمير vous يعبّر عن الصيغة الرسمية والمهذّبة عند مخاطبة الكبار أو المعلمين.",
+        "difficulty": "متوسط",
+        "skill": "الصيغة الرسمية وغير الرسمية",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج اللغة الأجنبية الثانية — الصف الثاني الثانوي (بكالوريا)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "lang2_b_u1l1_5",
+        "type": "mcq",
+        "prompt": "ما معنى الجملة: «J'habite au Caire»؟",
+        "options": ["أنا أزور الإسكندرية", "أنا أسكن في القاهرة", "أنا أحب القاهرة", "أنا أدرس في باريس"],
+        "correct_index": 1,
+        "model_answer": "أنا أسكن في القاهرة",
+        "explanation": "فعل habiter يعني يسكن، واسم القاهرة المذكر يسبق بحرف الجر au.",
+        "difficulty": "سهل",
+        "skill": "الفهم القرائي الأساسي",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج اللغة الأجنبية الثانية — الصف الثاني الثانوي (بكالوريا)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "lang2_b_u1l1_6",
+        "type": "true_false",
+        "prompt": "في الفرنسية تُكتب كلمة «Merci beaucoup» للتعبير عن الشكر الجزيل.",
+        "options": ["صح", "خطأ"],
+        "correct_index": 0,
+        "model_answer": "صح",
+        "explanation": "Merci تعني شكراً وbeaucoup تعني كثيراً.",
+        "difficulty": "سهل",
+        "skill": "العبارات اليومية",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج اللغة الأجنبية الثانية — الصف الثاني الثانوي (بكالوريا)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "lang2_b_u1l1_7",
+        "type": "mcq",
+        "prompt": "في اللغة الألمانية، ما التحية الشائعة صباحاً؟",
+        "options": ["Gute Nacht", "Guten Morgen", "Auf Wiedersehen", "Danke"],
+        "correct_index": 1,
+        "model_answer": "Guten Morgen",
+        "explanation": "Guten Morgen تعني صباح الخير، بينما Gute Nacht تُقال قبل النوم.",
+        "difficulty": "سهل",
+        "skill": "أساسيات الألمانية كخيار ثانٍ",
+        "marks": 1,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج اللغة الأجنبية الثانية — الصف الثاني الثانوي (بكالوريا)",
+        "stage_tag": "lesson_quiz"
+      },
+      {
+        "question_id": "lang2_b_u1l1_8",
+        "type": "short_answer",
+        "prompt": "اكتب 3 جمل قصيرة تقدم فيها نفسك (الاسم، العمر، مكان السكن) بالفرنسية أو الألمانية.",
+        "model_answer": "فرنسية: Bonjour ! Je m'appelle Sara. J'ai 17 ans. J'habite au Caire. | ألمانية: Hallo! Ich heiße Sara. Ich bin 17 Jahre alt. Ich wohne in Kairo.",
+        "explanation": "التدرّب على هذا القالب البسيط يضمن إتقان مهارة التقديم الشفهي والكتابي في الوحدة الأولى.",
+        "difficulty": "متوسط",
+        "skill": "التعبير الكتابي",
+        "marks": 2,
+        "source_ref": "تأليف أصلي لدُرُوسي وفق منهج اللغة الأجنبية الثانية — الصف الثاني الثانوي (بكالوريا)",
+        "stage_tag": "lesson_quiz"
+      }
+    ]
+  }
+}
