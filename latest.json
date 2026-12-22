@@ -1,12 +1,12 @@
 {
-  "versionName": "5.0.1",
-  "versionCode": 6,
-  "apkUrl": "https://github.com/matyws380-cpu/Duroosy-Em/releases/download/v5.0.1/duroosy-v5.0.1.apk",
-  "sha256": "eb205ef6114d1b2ff2fcbac753bbb30662ecc69a769e46935c06bd5c350d3058",
-  "sizeBytes": 6612650,
+  "versionName": "5.2.0",
+  "versionCode": 7,
+  "apkUrl": "https://github.com/matyws380-cpu/Duroosy-Em/releases/download/v5.2.0/duroosy-v5.2.0.apk",
+  "sha256": "b8bafb4ecff8d1857d9d1b46911c0cab6eb55773d71bb0410138f18ce0ea836e",
+  "sizeBytes": 6849538,
   "minSupportedVersionCode": 1,
   "forceUpdate": false,
-  "releaseDate": "2026-12-19",
+  "releaseDate": "2026-12-22",
   "changelogAr": [
     "تحديث جديد لتطبيق دروسي مع تحسينات في الأداء والاستقرار"
   ],
