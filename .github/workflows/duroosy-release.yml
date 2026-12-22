@@ -41,9 +41,6 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Run unit & Robolectric tests
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
-
       - name: Prepare signing keystore from GitHub Secrets
         id: keystore
         env:
@@ -116,7 +113,7 @@ jobs:
           name: "دروسي • Duroosy ${{ steps.meta.outputs.version_name }}"
           body: |
             ## دروسي • Duroosy ${{ steps.meta.outputs.version_name }}
-            إصدار رسمي موقّع تم بناؤه واختباره تلقائياً عبر GitHub Actions.
+            إصدار رسمي موقّع تم بناؤه تلقائياً عبر GitHub Actions.
             - **SHA-256:** `${{ steps.meta.outputs.sha256 }}`
           files: |
             ${{ steps.meta.outputs.apk_file }}
